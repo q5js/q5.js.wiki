@@ -1,8 +1,100 @@
+## q5.js WebGPU is 14x faster than p5.js WebGL! : July 23, 2024
+
+q5's WebGPU renderer can run sketches up to:
+
+_3x faster than q5's q2d renderer_  
+_4x faster than p5's p2d renderer_  
+_16x faster than p5's webgl renderer_
+
+My goal with q5.js is for it to become a superior alternative to p5.js for real time rendering of interactive art and games. Even thought the q5 WebGPU renderer is still in the "proof of concept" stage of development, these are encouraging results!
+
+Better performance increases accessibility because it enables users to do more on a wide variety of devices.
+
+Let's take a look at "Rainbow Loops", one of the sketches I used to test performance.
+
+### q5.js webgpu renderer
+
+<img width="1680" alt="rainbowLoops_q5-webgpu" src="https://github.com/user-attachments/assets/a17ee407-1f81-4a35-b30f-2b82c8355ab6">
+
+### q5.js q2d renderer
+
+<img width="1680" alt="rainbowLoops_q5-q2d" src="https://github.com/user-attachments/assets/52718259-3034-4b19-80ec-787a0e37352e">
+
+### p5.js p2d renderer
+
+<img width="1680" alt="rainbowLoops_p5-p2d" src="https://github.com/user-attachments/assets/646cd383-cf60-435c-95f5-8ea139e74991">
+
+### p5.js webgl renderer
+
+<img width="1680" alt="rainbowLoops_p5-webgl" src="https://github.com/user-attachments/assets/1ec70235-811d-4fc1-b41b-40b21c0dfb3c">
+
+Here's the p5.js WEBGL version of it.
+
+```js
+let size;
+
+function setup() {
+  createCanvas(windowWidth, windowHeight, WEBGL);
+
+  size = Math.min(width, height) / 2 - 10;
+
+  angleMode('degrees');
+  noStroke();
+}
+
+function draw() {
+  background(0);
+
+  for (let i = 0; i < 720; i++) {
+    let r = cos(frameCount + i * 2) * 128 + 128;
+    let g = sin(frameCount + i * 3) * 128 + 128;
+    let b = cos(frameCount + i) * 128 + 128;
+    fill(r, g, b);
+
+    let x = cos(frameCount + i / 2 + mouseX) * size * sin(frameCount + i);
+    x *= sin(frameCount + i);
+    let y = sin(frameCount + i / 2 + mouseY) * size * cos(frameCount + i);
+    for (let j = -5; j <= 5; j++) {
+      rect(x + j * 20, y, 10, 10);
+    }
+  }
+}
+```
+
+Here's the q5 WebGPU version.
+
+```js
+let q = await Q5.webgpu();
+
+createCanvas();
+
+angleMode('degrees');
+noStroke();
+
+let size = Math.min(canvas.w, canvas.h) / 2 - 10;
+
+q.draw = () => {
+  background(0);
+
+  for (let i = 0; i < 720; i++) {
+    let r = cos(frameCount + i * 2) * 0.5 + 0.5;
+    let g = sin(frameCount + i * 3) * 0.5 + 0.5;
+    let b = cos(frameCount + i) * 0.5 + 0.5;
+    fill(r, g, b);
+
+    let x = cos(frameCount + i / 2 + mouseX) * size * sin(frameCount + i);
+    x *= sin(frameCount + i);
+    let y = sin(frameCount + i / 2 + mouseY) * size * cos(frameCount + i);
+    for (let j = -5; j <= 5; j++) {
+      rect(x + j * 20, y, 10, 10);
+    }
+  }
+};
+```
+
 ## Optimizing Performance in JavaScript : July 23, 2024
 
 WebGPU rendering is so fast that seemingly insignificant differences in JS code can make a sizable difference in render time.
-
-I care about performance in q5 because I'm especially interested in supporting real time rendering of interactive art and games. The better the performance of q5, the more accessible it can be to users with cheaper hardware.
 
 I used Chrome's Dev Tools for Performance testing and let it record for ~5 seconds each test. ChatGPT provided helpful advice and explanations of performance differences.
 
