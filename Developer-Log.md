@@ -2,7 +2,7 @@
 
 WebGPU rendering is so fast that seemingly insignificant differences in JS code can make a sizable difference in render time.
 
-I care about performance in q5 because I'm especially interested in real time rendering of interactive art and games. The better the performance of q5, the more accessible it can be to users with cheaper hardware.
+I care about performance in q5 because I'm especially interested in supporting real time rendering of interactive art and games. The better the performance of q5, the more accessible it can be to users with cheaper hardware.
 
 I used Chrome's Dev Tools for Performance testing and let it record for ~5 seconds each test. ChatGPT provided helpful advice and explanations of performance differences.
 
@@ -39,7 +39,7 @@ Storing a local variable reference to an object property is beneficial if the pr
 let drawStack = $.drawStack;
 ```
 
-This little change brought scripting usage down from 14% to 10%!
+This little change brought scripting usage down from 14% to 10%! I was super surprised by this because I've never even thought of it before.
 
 ### Avoid conditional branching in shader code
 
