@@ -28,6 +28,10 @@ Let's take a look at "Rainbow Loops", one of the sketches I used to test perform
 
 <img width="1680" alt="rainbowLoops_p5-webgl" src="https://github.com/user-attachments/assets/1ec70235-811d-4fc1-b41b-40b21c0dfb3c">
 
+(let's ["optimize" the sketch](https://p5js.org/es/tutorials/how-to-optimize-your-sketches/) by removing over half the rects 🥲)
+
+<img width="840" alt="rainbowLoops_halved_p5-webgl" src="https://github.com/user-attachments/assets/84b9a87c-6544-408e-bc00-cc3aaefaa95a">
+
 Here's the p5.js WEBGL version of it.
 
 ```js
