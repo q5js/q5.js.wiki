@@ -1,10 +1,14 @@
 ## Optimizing Performance in JavaScript : July 23, 2024
 
-WebGPU rendering is so fast that seemingly insignificant differences in JS code can make a real difference in render time.
+WebGPU rendering is so fast that seemingly insignificant differences in JS code can make a sizable difference in render time.
 
 I care about performance in q5 because I'm especially interested in real time rendering of interactive art and games. The better the performance of q5, the more accessible it can be to users with cheaper hardware.
 
 I used Chrome's Dev Tools for Performance testing and let it record for ~5 seconds each test. ChatGPT provided helpful advice and explanations of performance differences.
+
+In general, performance optimization comes down to writing code that instructs the computer to do less. It's about getting a computer to output the same results, with greater efficiency.
+
+Let's take a deep dive into some discoveries I made while developing q5.
 
 ### Use local variables in frequently run JS code
 
