@@ -6,7 +6,7 @@ I care about performance in q5 because I'm especially interested in real time re
 
 I used Chrome's Dev Tools for Performance testing and let it record for ~5 seconds each test. ChatGPT provided helpful advice and explanations of performance differences.
 
-In general, performance optimization comes down to writing code that instructs the computer to do less. It's about getting a computer to output the same results, with greater efficiency.
+In general, performance optimization comes down to writing code that instructs the computer to do less. It's about getting the same results, with greater efficiency.
 
 Let's take a deep dive into some discoveries I made while developing q5.
 
