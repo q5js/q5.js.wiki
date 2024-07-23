@@ -6,7 +6,38 @@ I care about performance in q5 because I'm especially interested in real time re
 
 I used Chrome's Dev Tools for Performance testing and let it record for ~5 seconds each test. ChatGPT provided helpful advice and explanations of performance differences.
 
-### Avoid branching
+### Use local variables in frequently run JS code
+
+Initially, when developing the q5 webgpu renderer I had everything in one file and used local variables for stacks like the `drawStack` which stores vertex counts for each shape.
+
+```js
+// main render loop
+for (let i = 0; i < drawStack.length; i++) {
+  $.pass.draw(drawStack[i], 1, o, 0);
+  o += drawStack[i];
+}
+```
+
+Yet when trying to make the code modular, like the q2d renderer modules, I noticed that nearly the same code was slower. (`$` is a reference to `this`, a q5 instance)
+
+```js
+for (let i = 0; i < $.drawStack.length; i++) {
+  $.pass.draw($.drawStack[i], 1, o, 0);
+  o += $.drawStack[i];
+}
+```
+
+Accessing properties of an object involves more overhead because the JavaScript engine needs to look up the property in the object's prototype chain. But accessing local variables is very fast because they're stored in the function's stack frame and can be accessed directly.
+
+Storing a local variable reference to an object property is beneficial if the property would be accessed very frequently. In my test the main render loop iterates 7920 times.
+
+```js
+let drawStack = $.drawStack;
+```
+
+This little change brought scripting usage down from 14% to 10%!
+
+### Avoid conditional branching in shader code
 
 Which is faster? This bit of wgsl shader code always calculates the mix between colors, even if colorIndex is an integer.
 
@@ -29,35 +60,10 @@ return mix(uColors[index], uColors[index + 1u], f);
 
 The first code segment actually performs ~20% better! That's because there's not much difference for the GPU between doing the simple calculation or not, but the `if` statement does cause a slowdown. Why?
 
-Code branching is when code execution forks into two or more possible paths based on conditional statements, such as `if`, `else`, and `switch`. When the CPU or GPU encounters a branch, it may evaluate both paths anyway because otherwise it'd need to stop to decide which path to take, which can lead to reduced parallel processing speed.
+Conditional branching is when code execution forks into two or more possible paths based on statements, such as `if`, `else`, and `switch`. 
 
-### Use local variables
+> To achieve high performance, modern processors are [pipelined](https://en.wikipedia.org/wiki/Instruction_pipeline). They consist of multiple parts that each partially process an instruction, feed their results to the next stage in the pipeline, and start working on the next instruction in the program. This design expects instructions to execute in a particular unchanging sequence. Conditional branch instructions make it impossible to know this sequence. So conditional branches can cause "stalls" in which the pipeline has to be restarted on a different part of the program. - [Wikipedia : Branch (computer science)](https://en.wikipedia.org/wiki/Branch_(computer_science))
 
-Initially, when developing the q5 webgpu renderer I had everything in one file and used local variables for stacks like the `drawStack` which stores vertex counts for each shape.
+When a modern processor encounters a branch, it can be optimal for it to evaluate both paths because it stalls to decide which path to take, once a decision is made the processor will select the result of the correct path and halt or discard the result of other paths.
 
-```js
-// main render loop
-for (let i = 0; i < drawStack.length; i++) {
-  $.pass.draw(drawStack[i], 1, o, 0);
-  o += drawStack[i];
-}
-```
-
-Yet when trying to make the code modular, like the q2d renderer modules, I noticed that nearly the same code was slower. (`$` is a reference to `this`, a q5 instance)
-
-```js
-for (let i = 0; i < $.drawStack.length; i++) {
-  $.pass.draw($.drawStack[i], 1, o, 0);
-  o += $.drawStack[i];
-}
-```
-
-Why? Accessing local variables is very fast because they're stored in the function's stack frame and can be accessed directly. Accessing properties of an object involves more overhead because the JavaScript engine needs to look up the property in the object's prototype chain.
-
-Storing a local variable reference to the object property is beneficial if the property is going to be accessed very frequently.
-
-```js
-let drawStack = $.drawStack;
-```
-
-This little change brought scripting usage down from 14% to 10%!
+Conditional branching is at the heart of what makes a computer different from other machines. Games necessarily run hundreds of conditional branches every frame to produces different output based on user input. But branching should be avoided in fragment shader code when possible, since it may be run thousands or even millions of times each frame.
