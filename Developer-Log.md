@@ -1,6 +1,6 @@
 ## Optimizing Performance in JavaScript : July 23, 2024
 
-WebGPU rendering is so fast that seemingly insignificant differences in JS code can make a difference in render time.
+WebGPU rendering is so fast that seemingly insignificant differences in JS code can make a real difference in render time.
 
 I care about performance in q5 because I'm especially interested in real time rendering of interactive art and games. The better the performance of q5, the more accessible it can be to users with cheaper hardware.
 
