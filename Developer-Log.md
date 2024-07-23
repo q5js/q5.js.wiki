@@ -1,4 +1,4 @@
-## q5.js WebGPU is 14x faster than p5.js WebGL! : July 23, 2024
+## q5.js WebGPU is 16x faster than p5.js WebGL! : July 23, 2024
 
 q5's WebGPU renderer can run sketches up to:
 
