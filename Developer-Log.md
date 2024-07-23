@@ -6,7 +6,7 @@ _3x faster than q5's q2d renderer_
 _4x faster than p5's p2d renderer_  
 _16x faster than p5's webgl renderer_
 
-My goal with q5.js is for it to become a superior alternative to p5.js for real time rendering of interactive art and games. Even thought the q5 WebGPU renderer is still in the "proof of concept" stage of development, these are encouraging results!
+The goal with q5.js is for it to become a superior alternative to p5.js for real time rendering of interactive art and games. Even thought the q5 WebGPU renderer is still in the "proof of concept" stage of development, these are encouraging results!
 
 Better performance increases accessibility because it enables users to do more on a wide variety of devices.
 
