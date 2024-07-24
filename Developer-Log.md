@@ -6,9 +6,9 @@ _3x faster than q5's q2d renderer_
 _4x faster than p5's p2d renderer_  
 _16x faster than p5's webgl renderer_
 
-The goal with q5.js is for it to become a superior alternative to p5.js for real time rendering of interactive art and games. Even thought the q5 WebGPU renderer is still in the "proof of concept" stage of development, these are encouraging results!
+The goal with q5.js is for it to become a superior alternative to p5.js for real time rendering of interactive art and games. Even though the q5 WebGPU renderer is still in the "proof of concept" stage of development, these are encouraging results!
 
-Better performance also increases accessibility because it enables users to do more on a wide variety of devices.
+Better performance also increases accessibility since it enables users to do more on a wide variety of devices.
 
 Let's take a look at "Rainbow Loops", one of the sketches I used to test performance.
 
@@ -65,7 +65,7 @@ function draw() {
 }
 ```
 
-Here's the q5 WebGPU version.
+Here's the q5 WebGPU version. As you can see it's a little bit different. Learn more about [q5's WebGPU renderer](https://github.com/q5js/q5.js/tree/main/src#module-info).
 
 ```js
 let q = await Q5.webgpu();
@@ -77,7 +77,7 @@ noStroke();
 
 let size = Math.min(canvas.w, canvas.h) / 2 - 10;
 
-q.draw = () => {
+q.draw = function () {
   background(0);
 
   for (let i = 0; i < 720; i++) {
