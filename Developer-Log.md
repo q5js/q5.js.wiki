@@ -65,7 +65,7 @@ function draw() {
 }
 ```
 
-Here's the q5 WebGPU version. As you can see it's a little bit different. Learn more about [q5's WebGPU renderer](https://github.com/q5js/q5.js/tree/main/src#module-info).
+Here's the q5 WebGPU version.
 
 ```js
 let q = await Q5.webgpu();
@@ -95,6 +95,8 @@ q.draw = function () {
   }
 };
 ```
+
+As you can see it's a bit different. q5's WebGPU renderer can't be backwards compatible with p5.js due to the WebGPU API itself. Learn more about q5's WebGPU renderer in the [`src` folder readme.md file](https://github.com/q5js/q5.js/tree/main/src#module-info).
 
 ## Optimizing Performance in JavaScript : July 23, 2024
 
