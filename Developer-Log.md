@@ -12,6 +12,8 @@ Better performance also increases accessibility since it enables users to do mor
 
 Let's take a look at "Rainbow Loops", one of the sketches I used to test performance.
 
+https://aijs.io/editor?user=quinton-ashley&project=rainbowLoops
+
 ### q5.js webgpu renderer
 
 <img width="1680" alt="rainbowLoops_q5-webgpu" src="https://github.com/user-attachments/assets/7a94c9f1-8ecf-4047-a4a9-77850d5c2d43">
