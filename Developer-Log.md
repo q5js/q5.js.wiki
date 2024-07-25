@@ -14,6 +14,8 @@ Let's take a look at "Rainbow Loops", one of the sketches I used to test perform
 
 https://aijs.io/editor?user=quinton-ashley&project=rainbowLoops
 
+> tests performed on a M1 MacBook Air 2020
+
 ### q5.js webgpu renderer
 
 <img width="1680" alt="rainbowLoops_q5-webgpu" src="https://github.com/user-attachments/assets/7a94c9f1-8ecf-4047-a4a9-77850d5c2d43">
