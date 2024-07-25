@@ -6,9 +6,11 @@ Therefore, the q5 team strives to balance code readability with brevity and perf
 
 ## Principles
 
-[Keep it Simple!](https://en.wikipedia.org/wiki/KISS_principle) Usually the best solution is often the simplest, though often during development you can start with some code that just works and iterate on it until finding a more perfect solution.
+[Keep it Simple!](https://en.wikipedia.org/wiki/KISS_principle) Usually the best, simplest solution to a problem is not immediately obvious.
 
-[Don't Repeat Yourself!](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
+Good enough isn't good enough! We strive for excellence when developing q5. Often during development you can start with some code that "just works" and iterate on it until you find a more perfect solution through experimentation.
+
+[Don't Repeat Yourself!](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself) keep code concise through reasonable use of abstractions instead of duplication.
 
 ## Styles
 
