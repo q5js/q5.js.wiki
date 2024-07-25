@@ -14,11 +14,11 @@ Let's take a look at "Rainbow Loops", one of the sketches I used to test perform
 
 ### q5.js webgpu renderer
 
-<img width="1680" alt="rainbowLoops_q5-webgpu" src="https://github.com/user-attachments/assets/47d21c5c-6c70-4c4f-be5f-a798266b61aa">
+<img width="1680" alt="rainbowLoops_q5-webgpu" src="https://github.com/user-attachments/assets/7a94c9f1-8ecf-4047-a4a9-77850d5c2d43">
 
 ### q5.js q2d renderer
 
-<img width="1680" alt="rainbowLoops_q5-q2d" src="https://github.com/user-attachments/assets/52718259-3034-4b19-80ec-787a0e37352e">
+<img width="1680" alt="rainbowLoops_q5-q2d" src="https://github.com/user-attachments/assets/f7afaf29-6092-4a6b-9666-4d08a6d5a3bf">
 
 ### p5.js p2d renderer
 
