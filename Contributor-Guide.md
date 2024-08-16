@@ -33,6 +33,24 @@ git clone https://github.com/q5js/q5.js.git
 
 When the download is finished, open the Visual Studio Code app (commonly called "VSCode") and open the q5 folder in it.
 
+## Working with Markdown files
+
+Many text files you encounter on GitHub are written in Markdown format, with the `.md` file extension.
+
+Markdown enables you to format text, without using a word processor, yet it's simpler to use compared to HTML. Take a look at how to write markdown: <https://www.markdownguide.org/cheat-sheet/>
+
+The best part about markdown is that code can be embedded between triple backticks.
+
+```js
+alert('Wow! Markdown is great!');
+```
+
+## Communicating with Developers
+
+Many developers prefer to communicate on messaging platforms like Discord and Slack, which support markdown syntax. That way they can send code to each other with syntax highlighting.
+
+Join the q5 team in the "#dev" channel on the [q5 community Discord](https://discord.gg/QuxQYwGWuB).
+
 ## Install Extensions for VSCode
 
 In the Activity Bar on the left side of VSCode click the extension icon, which looks like one box being separated from three other boxes, you can search for the following extensions or use the links below to install them.
@@ -43,7 +61,7 @@ In the Activity Bar on the left side of VSCode click the extension icon, which l
 "Prettier" is an extension that will automatically format your code for you when you save it so you won't have to worry about doing proper indentation and formatting yourself!
 <https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode>
 
-"Markdown Preview Enhanced" is a great extension for previewing Markdown files (the kind of file you're reading right now).
+"Markdown Preview Enhanced" is a great extension for previewing Markdown files.
 <https://marketplace.visualstudio.com/items?itemName=shd101wyy.markdown-preview-enhanced>
 
 "vscode-color-picker" is a great extension for picking colors in JavaScript files.
@@ -79,9 +97,3 @@ Press F1 on your keyboard (hold Fn then press F1 on macOS). Search the menu for 
 "editor.glyphMargin": false,
 "editor.folding": false
 ```
-
-## Working with Markdown files
-
-Many text files you encounter on GitHub are written in Markdown format, with the `.md` file extension.
-
-Markdown enables you to format text, without using a word processor, yet it's simpler to use compared to HTML. Take a look at how to write markdown: <https://www.markdownguide.org/cheat-sheet/>
