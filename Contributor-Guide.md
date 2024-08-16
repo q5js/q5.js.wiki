@@ -97,3 +97,7 @@ Press F1 on your keyboard (hold Fn then press F1 on macOS). Search the menu for 
 "editor.glyphMargin": false,
 "editor.folding": false
 ```
+
+## Documentation
+
+q5's documentation uses a library made by @Tezumie called [Simple-Docs](https://github.com/Tezumie/Simple-Docs/blob/main/docs.md).
