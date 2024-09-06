@@ -1,3 +1,13 @@
+## q5 WebGPU now supports transformations and color blending! : September 5, 2024
+
+q5 is on track to become the world's first 2D WebGPU library!
+
+For v2.2, I spent a lot of time trying out different implementations of transformations to see what would be fastest. I learned that matrix multiplication is very fast on GPUs, since they have hardware dedicated to it.
+
+I also learned that translations are really slow with the Canvas2D renderer. p5play uses `translate` when drawing every sprite lol, so I may try editing p5play to avoid using the `translate` function when a sprite has no rotation.
+
+It's rumored that Apple will release WebGPU in Safari on September 16th, making it standard for ~90% of internet users. I'd love to have image rendering in webgpu and an initial version of the docs ready by then!
+
 ## q5.js WebGPU is 16x faster than p5.js WebGL! : July 25, 2024
 
 q5's WebGPU renderer can run sketches up to:
