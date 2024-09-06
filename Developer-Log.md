@@ -1,4 +1,4 @@
-## q5 WebGPU now supports transformations and color blending! : September 5, 2024
+## Transformations and color blending in q5-webgpu! : September 5, 2024
 
 q5 is on track to become the world's first 2D WebGPU library!
 
