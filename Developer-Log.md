@@ -1,3 +1,14 @@
+## Misconceptions about the WebGPU API : September 12, 2024
+
+When I started working on the q5 WebGPU renderer I'd never done any lower level graphics programming before. Thus, I had many misconceptions about the API (and I still might be wrong about some of this info lol) so I thought I’d reflect on my current understanding.
+
+I thought that bind groups were going to be pipeline specific, since when a pipeline is created it takes bind group layouts as input. Yet, it seems binding groups are more like a shared pool of memory. You only get four groups but they can have a lot of entries.
+I thought that I was going to be able to place an array of images into a bind group and could easily access them in the shader but that’s not really possible. Texture arrays can be made, but they can't store different sized textures. Bind groups can store many textures as separate entries but then they can't be accessed in the fragment shader function in a switch or if statement, which does make sense: checking conditions would be very slow over millions of image texture sample calls. So instead it seems that before drawing each image they need to be set in bind group memory. Does this mean only one image can be stored in gpu memory at a time? Not sure.
+
+I think it’ll be best to organize bind group memory by the frequency that it's modified. Bind group 0 can store uniforms like the size of the canvas, which rarely or never changes. Bind group 1 can store data that’s updated either never or every frame: transformations. Bind group 2 can store data that’s updated every frame: colors. Bind group 3 is for image data which may be set multiple times per frame.
+
+Vertex buffers are also shared memory and I found it's best to just keep them separate, so the shape drawing vertices are at buffer 0 and image vertices are at buffer 1, with an empty buffer layout at 0 to pad the vertex layout for the image pipeline.
+
 ## Transformations and color blending in q5-webgpu! : September 5, 2024
 
 q5 is on track to become the world's first 2D WebGPU library!
