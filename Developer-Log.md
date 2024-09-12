@@ -1,6 +1,6 @@
 ## Misconceptions about the WebGPU API : September 12, 2024
 
-When I started working on the q5 WebGPU renderer I'd never done any lower level graphics programming before. Thus, I had many misconceptions about the API (and I still might be wrong about some of this info lol) so I thought I’d reflect on my current understanding.
+When I started working on the q5 WebGPU renderer I'd never done any lower level graphics programming before. I really enjoy using the WebGPU but I had many misconceptions about the API (and I still might be wrong about some of this info lol) so I thought I’d reflect on my current understanding.
 
 I thought that bind groups were going to be pipeline specific, since when a pipeline is created it takes bind group layouts as input. Yet, it seems binding groups are more like a shared pool of memory. You only get four groups but they can have a lot of entries.
 I thought that I was going to be able to place an array of images into a bind group and could easily access them in the shader but that’s not really possible. Texture arrays can be made, but they can't store different sized textures. Bind groups can store many textures as separate entries but then they can't be accessed in the fragment shader function in a switch or if statement, which does make sense: checking conditions would be very slow over millions of image texture sample calls. So instead it seems that before drawing each image they need to be set in bind group memory. Does this mean only one image can be stored in gpu memory at a time? Not sure.
