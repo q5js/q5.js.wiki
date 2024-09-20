@@ -1,5 +1,7 @@
 ## Text Caching System Upgraded : September 20, 2024
 
+> Test use work in progress v2.4.7 of q5.js
+
 The following tests of the `text` function were performed on my Apple M1 chip 2020 Macbook Air in Google Chrome v128.0.6613.138 (arm64), letting each test run for 5 seconds and double checking to make sure the results were consistent.
 
 Side note: Curiously q5 q2d is faster than p5 P2D. I noticed that changing `ctx.font` is a slow operation, so q5 only changes it when necessary instead of every time `text` is used. I think this must be enabling some kind of internal Chrome optimization.
