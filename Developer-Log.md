@@ -1,6 +1,6 @@
 ## Text Caching System Upgraded : September 20, 2024
 
-> Test use work in progress v2.4.7 of q5.js
+> Tests use work in progress v2.4.7 of q5.js
 
 https://aijs.io/editor?user=quinton-ashley&project=textCacheTest
 
