@@ -8,8 +8,6 @@ The following tests of the `text` function were performed on my Apple M1 chip 20
 
 Results are shown as a percent of CPU+GPU processing power used if 60fps was achieved or fps count.
 
-Side note: Curiously q5 q2d is faster than p5 P2D. I noticed that changing `ctx.font` is a slow operation, so q5 only changes it when necessary instead of every time `text` is used. I think this must be enabling some kind of internal Chrome optimization.
-
 | Calls | Test Scenario       | p5 WebGL | p5 P2D   | q5 q2d | q5 WebGPU |
 | ----- | ------------------- | -------- | -------- | ------ | --------- |
 | 289   | unique text content | ✅ 25%   | ✅ 18%   | ✅ 5%  | ✅ 11%    |
@@ -17,6 +15,8 @@ Side note: Curiously q5 q2d is faster than p5 P2D. I noticed that changing `ctx.
 | 1681  | unique text content | ❌ 15fps | ✅ 50%   | ✅ 25% | ✅ 20%    |
 | 6561  | 2 string pattern    | ❌ 1fps  | ⚠️ 93%   | ✅ 20% | ✅ 20%    |
 | 6561  | unique textcontent  | ❌ 0fps  | ❌ 50fps | ⚠️ 80% | ✅ 62%    |
+
+Side note: Curiously q5 q2d is faster than p5 P2D. I noticed that changing `ctx.font` is a slow operation, so q5 only changes it when necessary instead of every time `text` is used. I think this must be enabling some kind of internal Chrome optimization.
 
 The WebGPU and WebGL APIs lack Canvas2D's built-in, fast HTML5 based text rasterization. How then, does q5 WebGPU perform so well in these tests? It uses a text caching system (and these tests are quite biased towards showing off its strengths).
 
