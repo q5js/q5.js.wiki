@@ -38,7 +38,7 @@ Let's try another set of tests that highlight the weakness of always using the t
 
 Changing text fill color causes so many new textures to be created by q5 WebGPU's `text` function each frame that the sketch slows to a crawl and actually crashes. Why it crashes is currently unclear to me. It seems related to JavaScript's garbage collection, which maybe can't keep up with how many q5 images and GPU textures are being created and deleted.
 
-I have some ideas on how to improve this... back to coding!
+Needless to say this is unacceptable, so I will explore some ideas on how to improve q5 in this regard. For now, if you'd like to render a lot of dynamic text, use q2d mode.
 
 ## Misconceptions about the WebGPU API : September 12, 2024
 
