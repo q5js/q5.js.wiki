@@ -1,4 +1,4 @@
-## Realtime text rendering in WebGPU : September 22, 2024
+## Research on realtime text rendering in WebGPU : September 22, 2024
 
 I came across this awesome video on GPU text rendering and my interest was piqued by the SDF rendering technique.
 https://youtu.be/SO83KQuuZvg?si=7zhjyiuUccCIMg3C&t=1703
