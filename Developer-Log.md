@@ -22,10 +22,10 @@ I would take the higher quality text rendering in exchange for slightly slower p
 But as a catch 22, it seems that to actually create the MSDF textures from .ttf or .otf font files, a JS port of msdfgen would need to load the vectors from those files, which would de facto require using opentype.js or a similar library, which we wanted to avoid in the first place. Ahhh.
 
 Although SDF texture generation from a typical font file could be done just using Canvas2D and compute shaders, I don't want to cop out and do that. I'm determined to provide something newer and better in q5, otherwise what's even the point?
-https://protectwise.github.io/troika/troika-three-text/
+https://protectwise.github.io/troika/troika-three-text/  
 https://medium.com/@clashofcoins/implementing-sdf-text-rendering-in-pixi-js-3cf78614071d
 
-So all this to say that users would need to provide their own msdf image for realtime text rendering using this technique in q5, which I don't think is a bad tradeoff for the results.
+So all this to say that users would need to provide their own msdf texture and atlas files for realtime text rendering using this technique in q5, which I don't think is a bad tradeoff given the results.
 
 Luckily, MSDF support has already been implemented in WebGPU! All I need to do is figure out how to integrate it into q5. 😅
 https://webgpu.github.io/webgpu-samples/?sample=textRenderingMsdf#msdfText.wgsl
