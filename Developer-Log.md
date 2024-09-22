@@ -5,9 +5,6 @@ https://youtu.be/SO83KQuuZvg?si=7zhjyiuUccCIMg3C&t=1703
 
 At the end of the video's coverage of SDF, this paper is referenced: ["Shape Decomposition for Multi-channel Distance Fields" by Chlumsky Viktor](https://dspace.cvut.cz/bitstream/handle/10467/62770/F8-DP-2015-Chlumsky-Viktor-thesis.pdf)
 
-And luckily enough there's an example implementation of the MSDF technique in WebGPU!
-https://webgpu.github.io/webgpu-samples/?sample=textRenderingMsdf#msdfText.wgsl
-
 MSDF improves on SDF by preserving sharp corners in text, which greatly increases the overall quality of the final rendered text. It seems perfect for q5.js as it wouldn't require opentype.js (171kb minified).
 
 The author of this technique created, [msdfgen](https://github.com/Chlumsky/msdfgen), an open source MIT licensed C++ based tool for creating msdf files. Sadly it seems no one has made a JS or wasm port of it yet.
@@ -24,11 +21,14 @@ I would take the higher quality text rendering in exchange for slightly slower p
 
 But as a catch 22, it seems that to actually create the MSDF textures from .ttf or .otf font files, a JS port of msdfgen would need to load the vectors from those files, which would de facto require using opentype.js. Ahhh.
 
-SDF has been done before though and I'm determined to provide something newer and better in q5, otherwise what's even the point.
+I don't want to just do SDF though cause I'm determined to provide something newer and better in q5, otherwise what's even the point.
 https://protectwise.github.io/troika/troika-three-text/
 https://medium.com/@clashofcoins/implementing-sdf-text-rendering-in-pixi-js-3cf78614071d
 
 So all this to say that users would need to provide their own msdf image for realtime text rendering using this technique in q5, which I don't think is a bad tradeoff.
+
+Luckily, MSDF support has already been implementing in WebGPU! All I need to do is figure out how to integrate it into q5. 😅
+https://webgpu.github.io/webgpu-samples/?sample=textRenderingMsdf#msdfText.wgsl
 
 ## Text Caching System Upgraded : September 20, 2024
 
