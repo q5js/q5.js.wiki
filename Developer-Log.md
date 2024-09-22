@@ -27,7 +27,7 @@ https://medium.com/@clashofcoins/implementing-sdf-text-rendering-in-pixi-js-3cf7
 
 So all this to say that users would need to provide their own msdf image for realtime text rendering using this technique in q5, which I don't think is a bad tradeoff.
 
-Luckily, MSDF support has already been implementing in WebGPU! All I need to do is figure out how to integrate it into q5. 😅
+Luckily, MSDF support has already been implemented in WebGPU! All I need to do is figure out how to integrate it into q5. 😅
 https://webgpu.github.io/webgpu-samples/?sample=textRenderingMsdf#msdfText.wgsl
 
 ## Text Caching System Upgraded : September 20, 2024
