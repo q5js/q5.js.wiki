@@ -28,7 +28,7 @@ If a program displays text content that doesn't change, then the text caching sy
 
 BUT if a program frequently changes the content, size, and/or color of the text it displays, performance becomes abysmal, since new textures have to be created every frame.
 
-Let's try another set of tests that highlight the weakness of always using the text caching system (and why it's no longer enabled by default in q5 q2d mode).
+Let's try another set of tests that highlight the weakness of always using the text caching system.
 
 | Calls | Test Scenario          | p5 WebGL | p5 P2D | q5 q2d | q5 WebGPU |
 | ----- | ---------------------- | -------- | ------ | ------ | --------- |
