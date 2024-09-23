@@ -12,9 +12,6 @@ The author of this technique created, [msdfgen](https://github.com/Chlumsky/msdf
 I found [msdf-bmfont-xml](https://github.com/soimy/msdf-bmfont-xml) which is node.js based, but it uses msdfgen behind the scenes.
 https://github.com/soimy/msdf-bmfont-xml/blob/master/index.js
 
-Here's a web demo which makes an API call to a server that runs the tool.
-https://msdf-bmfont.donmccurdy.com/
-
 Recently Chlumsky authored his own C++ tool for text atlas generation, [msdf-atlas-gen](https://github.com/Chlumsky/msdf-atlas-gen), last updated in June 2024. It seems that over the years he expanded on his previous technique to create 4 channel "MTSDF" files, which utilize the alpha channel to store "Soft effects": "effects that use true distance, such as glows, rounded outlines, or simplified shadows". How incredible!
 
 I would take the higher quality text rendering in exchange for slightly slower performance compared to SDF, yet the source files for msdfgen weigh in at +300kb, not including build files. These are quite verbosely written C++ files though, so I'd expect a minified JS port could be significantly smaller.
@@ -26,6 +23,9 @@ https://protectwise.github.io/troika/troika-three-text/
 https://medium.com/@clashofcoins/implementing-sdf-text-rendering-in-pixi-js-3cf78614071d
 
 So all this to say that users would need to provide their own msdf texture and atlas files for realtime text rendering using this technique in q5, which I don't think is a bad tradeoff given the results.
+
+Check out this website which makes an API call to a server that runs msdf-bmfont-xml, it enables users to convert characters from a font file into .png msdf images and corresponding text atlases in .json format.
+https://msdf-bmfont.donmccurdy.com/
 
 Luckily, MSDF support has already been implemented in WebGPU! All I need to do is figure out how to integrate it into q5. 😅
 https://webgpu.github.io/webgpu-samples/?sample=textRenderingMsdf#msdfText.wgsl
