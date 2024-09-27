@@ -1,4 +1,45 @@
+## Real-time text rendering with WebGPU : September 27, 2024
+
+It's not uncommon for games to render a lot of small bits of text that are always on screen, such as gamer tags, chat logs, quest info, item inventories, etc., so fast text rendering frees up the processor to do other things and saves battery power.
+
+I'm excited to announce that q5 WebGPU can display a realistically unlimited amount of text at 60fps!
+
+<img width="1680" alt="text_max" src="https://github.com/user-attachments/assets/3a6bb2cf-29ad-47a0-b491-80e88bfaa89a">
+
+> The max on my computer is 20,000 `text` calls displayed on screen at a barely readable size of just 4px.
+
+Check out the documentation for more info about how q5's WebGPU text rendering module works:
+https://github.com/q5js/q5.js/tree/main/src#webgpu-text
+
+The following tests of the `text` function were performed with p5.js 1.10.0 and q5.js v2.5.0 on my Apple M1 chip 2020 Macbook Air in Google Chrome v128.0.6613.138 (arm64), letting each test run for 5 seconds and double checking to make sure the results were consistent. `rotate` was used to rotate text a full 360 degrees in all these tests. Admittedly, I had to crank up the amount of calls to `text` to illustrate the differences, which would be easier to illustrate on more average or low end hardware.
+
+Results are shown as a percent of CPU+GPU processing power used if 60fps was achieved or fps count.
+
+https://aijs.io/editor?user=quinton-ashley&project=textTest
+
+| Calls | Test Scenario       | p5 WebGL | p5 P2D   | q5 q2d | q5 WebGPU |
+| ----- | ------------------- | -------- | -------- | ------ | --------- |
+| 289   | unique text content | ✅ 25%   | ✅ 18%   | ✅ 5%  | ✅ 4%    |
+| 1681  | 2 char pattern      | ❌ 20fps | ✅ 20%   | ✅ 12% | ✅ 9%    |
+| 1681  | unique text content | ❌ 15fps | ✅ 50%   | ✅ 25% | ✅ 11%   |
+| 6561  | 2 char pattern      | ❌ 1fps  | ⚠️ 93%   | ✅ 20% | ✅ 17%    |
+| 6561  | unique text content | ❌ 0fps  | ❌ 50fps | ⚠️ 80% | ✅ 30%    |
+
+| Calls | Test Scenario          | p5 WebGL | p5 P2D | q5 q2d | q5 WebGPU |
+| ----- | ---------------------- | -------- | ------ | ------ | --------- |
+| 289   | unique content & color | ✅ 30%   | ✅ 25% | ✅ 20% | ✅ 4%  |
+| 1681  | unique content & color | ❌ 30fps | ⚠️ 90% | ✅ 70% | ✅  11%  |
+| 6561  | unique content & color | ❌ 0fps | ❌ 10fps | ❌ 30fps | ✅  35%  |
+
+Even up against Canvas2D's built-in, fast HTML5 based text rasterization, q5 WebGPU blows away the competition!
+
+> Side note: Curiously q5 q2d is faster than p5 P2D, even though they both use the Canvas2D renderer. When testing q5 q2d's performance, I noticed that changing `ctx.font` is a slow operation, so q5 only changes it when necessary instead of every time `text` is used. I think this must be enabling some kind of internal Chrome optimization.
+
+In p5.js WebGL mode, text is drawn directly to the canvas. This is a complex task, since letters have intricate geometry: thus many triangles must be used to render text at high resolutions. This is not necessarily a bad approach, but p5's implementation is slow. p5 also depends on opentype.js for this, which is 528kb (171kb minified), not including .ttf or .otf font files which can be several megabytes in size, so a different approach was needed to keep q5 lightweight.
+
 ## Research on realtime text rendering in WebGPU : September 22, 2024
+
+I've realized that while caching text as images might be a fine approach for applications in which the text may rotate but not change in scale or color, such as in game menu UI, but it's not good enough for general use.
 
 I came across this awesome video on GPU text rendering and my interest was piqued by the SDF rendering technique.
 https://youtu.be/SO83KQuuZvg?si=7zhjyiuUccCIMg3C&t=1703
@@ -29,50 +70,6 @@ https://msdf-bmfont.donmccurdy.com/
 
 Luckily, MSDF support has already been implemented in WebGPU! All I need to do is figure out how to integrate it into q5. 😅
 https://webgpu.github.io/webgpu-samples/?sample=textRenderingMsdf#msdfText.wgsl
-
-## Text Caching System Upgraded : September 20, 2024
-
-> Tests use work in progress v2.4.7 of q5.js
-
-https://aijs.io/editor?user=quinton-ashley&project=textCacheTest
-
-The following tests of the `text` function were performed on my Apple M1 chip 2020 Macbook Air in Google Chrome v128.0.6613.138 (arm64), letting each test run for 5 seconds and double checking to make sure the results were consistent.
-
-Results are shown as a percent of CPU+GPU processing power used if 60fps was achieved or fps count.
-
-| Calls | Test Scenario       | p5 WebGL | p5 P2D   | q5 q2d | q5 WebGPU |
-| ----- | ------------------- | -------- | -------- | ------ | --------- |
-| 289   | unique text content | ✅ 25%   | ✅ 18%   | ✅ 5%  | ✅ 11%    |
-| 1681  | 2 string pattern    | ❌ 20fps | ✅ 20%   | ✅ 12% | ✅ 2%     |
-| 1681  | unique text content | ❌ 15fps | ✅ 50%   | ✅ 25% | ✅ 20%    |
-| 6561  | 2 string pattern    | ❌ 1fps  | ⚠️ 93%   | ✅ 20% | ✅ 20%    |
-| 6561  | unique textcontent  | ❌ 0fps  | ❌ 50fps | ⚠️ 80% | ✅ 62%    |
-
-Side note: Curiously q5 q2d is faster than p5 P2D. I noticed that changing `ctx.font` is a slow operation, so q5 only changes it when necessary instead of every time `text` is used. I think this must be enabling some kind of internal Chrome optimization.
-
-The WebGPU and WebGL APIs lack Canvas2D's built-in, fast HTML5 based text rasterization. How then, does q5 WebGPU perform so well in these tests? It uses a text caching system (and these tests are quite biased towards showing off its strengths).
-
-In p5.js WebGL mode, text is drawn directly to the canvas. This is a complex task, since letters have intricate geometry: thus many triangles must be used to render text at high resolutions. This is not necessarily a bad approach, but p5's implementation is certainly very slow. p5 also depends on opentype.js for this, which is 528kb (171kb minified), so a different approach was needed to keep q5 lightweight.
-
-Internally, q5's WebGPU renderer uses a q5 graphics object to draw text to a Canvas2D canvas via `createTextImage`, then converts that canvas to a WebGPU texture. Each texture is cached, so it doesn't have to be recreated every frame that users want to display the same text.
-
-If a program displays text content that doesn't change, then the text caching system will be a huge performance boost, since it won't have to re-render the text. I created this system with p5play users in mind, since games often display the same text content across multiple frames, think of UI elements, menus, gamertags, etc.
-
-BUT if a program frequently changes the content, size, and/or color of the text it displays, performance becomes abysmal, since new textures have to be created every frame.
-
-Let's try another set of tests that highlight the weakness of always using the text caching system.
-
-| Calls | Test Scenario          | p5 WebGL | p5 P2D | q5 q2d | q5 WebGPU |
-| ----- | ---------------------- | -------- | ------ | ------ | --------- |
-| 25    | unique content & color | ✅ 6%    | ✅ 6%  | ✅ 5%  | ✅ 25%    |
-| 289   | unique content & color | ✅ 30%   | ✅ 25% | ✅ 20% | ❌ 12fps  |
-| 1681  | unique content & color | ❌ 30fps | ⚠️ 90% | ✅ 70% | ❌ 0fps   |
-
-Changing text fill color causes so many new textures to be created by q5 WebGPU's `text` function each frame that the sketch slows to a crawl and actually crashes. Why it crashes is currently unclear to me. It seems related to JavaScript's garbage collection, which maybe can't keep up with how many q5 images and GPU textures are being created and deleted.
-
-https://stackoverflow.com/questions/18364175/best-practices-for-reducing-garbage-collector-activity-in-javascript
-
-Needless to say this is unacceptable, so I will explore some ideas on how to improve q5 in this regard. For now, if you'd like to render a lot of dynamic text, use q2d mode.
 
 ## Misconceptions about the WebGPU API : September 12, 2024
 
