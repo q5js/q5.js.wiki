@@ -24,8 +24,6 @@ https://aijs.io/editor?user=quinton-ashley&project=textTest
 | 1681  | unique text content | ❌ 15fps | ✅ 50%   | ✅ 25% | ✅ 11%   |
 | 6561  | 2 char pattern      | ❌ 1fps  | ⚠️ 93%   | ✅ 20% | ✅ 17%    |
 | 6561  | unique text content | ❌ 0fps  | ❌ 50fps | ⚠️ 80% | ✅ 30%    |
-
-| Calls | Test Scenario          | p5 WebGL | p5 P2D | q5 q2d | q5 WebGPU |
 | ----- | ---------------------- | -------- | ------ | ------ | --------- |
 | 289   | unique content & color | ✅ 30%   | ✅ 25% | ✅ 20% | ✅ 4%  |
 | 1681  | unique content & color | ❌ 30fps | ⚠️ 90% | ✅ 70% | ✅  11%  |
