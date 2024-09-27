@@ -40,7 +40,7 @@ In p5.js WebGL mode, text is drawn directly to the canvas. This is a complex tas
 Even starting from the MSDF text rendering example, adapting it to work with q5 text settings and transformations was quite the challenge.
 https://webgpu.github.io/webgpu-samples/?sample=textRenderingMsdf#msdfText.wgsl
 
-I actually don't think I'm done yet either, can I further optimize q5's WebGPU text renderer by caching char data? 😅
+I actually don't think I'm done yet either, can I further optimize q5's WebGPU text renderer by caching char data? 🤞🏻 Stay tuned... 😅
 
 ## Research on realtime text rendering in WebGPU : September 22, 2024
 
