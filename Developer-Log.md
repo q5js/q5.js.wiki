@@ -29,7 +29,7 @@ https://aijs.io/editor?user=quinton-ashley&project=textTest
 | 1681  | unique content & color | ❌ 30fps | ⚠️ 90% | ✅ 70% | ✅  11%  |
 | 6561  | unique content & color | ❌ 0fps | ❌ 10fps | ❌ 30fps | ✅  35%  |
 
-Even up against Canvas2D's built-in, fast HTML5 based text rasterization, q5 WebGPU easily blows away the competition!
+Even up against Canvas2D's built-in, fast HTML5 based text rasterization, q5 WebGPU blasts past the competition without even breaking a sweat!
 
 Side note: Curiously q5 q2d is faster than p5 P2D, even though they both use the Canvas2D renderer. When testing q5 q2d's performance, I noticed that changing `ctx.font` is a slow operation, so q5 only changes it when necessary instead of every time `text` is used. I think this must be enabling some kind of internal Chrome optimization.
 
