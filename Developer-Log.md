@@ -1,6 +1,6 @@
 ## Real-time text rendering with WebGPU : September 27, 2024
 
-It's not uncommon for games to render a lot of small bits of text that are always on screen, such as gamer tags, chat logs, quest info, item inventories, etc., so fast text rendering frees up the processor to do other things and saves battery power.
+It's not uncommon for games to render a lot of small bits of text that are always on screen, such as gamer tags, chat logs, quest info, item inventories, etc. Fast text rendering is important, since it frees up the processor to do other things and saves battery power.
 
 I'm excited to announce that q5 WebGPU can display a realistically unlimited amount of text at 60fps!
 
