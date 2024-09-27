@@ -33,9 +33,14 @@ https://aijs.io/editor?user=quinton-ashley&project=textTest
 
 Even up against Canvas2D's built-in, fast HTML5 based text rasterization, q5 WebGPU blows away the competition!
 
-> Side note: Curiously q5 q2d is faster than p5 P2D, even though they both use the Canvas2D renderer. When testing q5 q2d's performance, I noticed that changing `ctx.font` is a slow operation, so q5 only changes it when necessary instead of every time `text` is used. I think this must be enabling some kind of internal Chrome optimization.
+Side note: Curiously q5 q2d is faster than p5 P2D, even though they both use the Canvas2D renderer. When testing q5 q2d's performance, I noticed that changing `ctx.font` is a slow operation, so q5 only changes it when necessary instead of every time `text` is used. I think this must be enabling some kind of internal Chrome optimization.
 
 In p5.js WebGL mode, text is drawn directly to the canvas. This is a complex task, since letters have intricate geometry: thus many triangles must be used to render text at high resolutions. This is not necessarily a bad approach, but p5's implementation is slow. p5 also depends on opentype.js for this, which is 528kb (171kb minified), not including .ttf or .otf font files which can be several megabytes in size, so a different approach was needed to keep q5 lightweight.
+
+Even starting from the MSDF text rendering example, adapting it to work with q5 text settings and transformations was quite the challenge.
+https://webgpu.github.io/webgpu-samples/?sample=textRenderingMsdf#msdfText.wgsl
+
+I actually don't think I'm done yet either, can I further optimize q5's WebGPU text renderer by caching char data? 😅
 
 ## Research on realtime text rendering in WebGPU : September 22, 2024
 
