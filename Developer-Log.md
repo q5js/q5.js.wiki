@@ -174,16 +174,17 @@ function draw() {
 Here's the q5 WebGPU version.
 
 ```js
-let q = await Q5.webgpu();
+let size;
 
-createCanvas();
+function setup() {
+  createCanvas();
+  size = Math.min(canvas.w, canvas.h) / 2 - 10;
 
-angleMode('degrees');
-noStroke();
+  angleMode('degrees');
+  noStroke();
+}
 
-let size = Math.min(canvas.w, canvas.h) / 2 - 10;
-
-q.draw = function () {
+function draw() {
   background(0);
 
   for (let i = 0; i < 720; i++) {
@@ -199,10 +200,12 @@ q.draw = function () {
       rect(x + j * 20, y, 10, 10);
     }
   }
-};
+}
+
+Q5.webgpu();
 ```
 
-As you can see it's a bit different. q5's WebGPU renderer can't be backwards compatible with p5.js due to the WebGPU API itself. Learn more about q5's WebGPU renderer in the [Module Info](https://github.com/q5js/q5.js/tree/main/src#module-info) section of q5's `src` folder readme.md file.
+Learn more about q5's WebGPU renderer in the [Module Info](https://github.com/q5js/q5.js/tree/main/src#module-info) section of q5's `src` folder readme.md file.
 
 ## Optimizing Performance in JavaScript : July 23, 2024
 
