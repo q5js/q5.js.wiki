@@ -19,3 +19,6 @@ createCanvas(400, 400, '2d', {
 	alpha: true
 });
 ```
+
+[canvas context attributes]: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/getContext#contextattributes
+[desynchronized rendering]: https://github.com/whatwg/html/issues/5466
