@@ -1,5 +1,7 @@
 In **p5**, functions like `rect` can't be used on the file level. They must be called from within p5 functions like `setup` and `draw`.
 
+## q5-q2d : Top-Level Global Mode
+
 In **q5**, existing p5 2D sketches don't require any modification. But if you initialize Q5 at the top of your sketch, the `preload` and `setup` functions become optional.
 
 ```js
@@ -26,3 +28,23 @@ function setup() {
 ```
 
 Note that if you use `loadImage` on the file level, q5 will wait to run `setup` and `draw` until the image loads. Optionally if you forgo defining `preload`, you can run it to signify that the sketch can start once loading is complete. Otherwise q5 will auto-start the sketch after 32ms of delay, this ensures code after `new Q5()` is run before the sketch starts.
+
+## q5-webgpu : Top-Level Global Mode
+
+Use of top level global mode with the WebGPU renderer requires that you make your sketch file a js module and await for `Q5.webgpu()` to return the Q5 instance (`q`), which you can then use to set q5 functions such as `draw`.
+
+```html
+<script type="module" src="sketch.js">
+```
+
+```js
+let q = await Q5.webgpu();
+
+createCanvas(200, 200);
+noStroke();
+
+q.draw = () => {
+	clear();
+	rect(50, 50, 100, 100);
+};
+```
