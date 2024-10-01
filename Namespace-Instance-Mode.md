@@ -1,5 +1,3 @@
-## Namespace Mode
-
 **p5**'s [instance mode][] enables multiple sketches to run on one page. To avoid needing to preface every p5 function with `p.` you can use a JS [with statement][]. This works with `Q5` as well.
 
 ```js
