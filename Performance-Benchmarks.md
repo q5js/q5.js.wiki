@@ -10,6 +10,8 @@ Less time (milliseconds) is better.
 
 ## Older Benchmarks
 
+> This section was written by @LingDong-
+
 The following benchmarks are generated with Google Chrome 84, on an old-ish MacBook Pro 2015 (with lots of apps and tabs running); Performance varies depending on software and hardware. p5.js version used is v1.1.9.
 
 Higher FPS (frames per second) is better.
