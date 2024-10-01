@@ -23,7 +23,7 @@ let cow = loadImage('cow.png');
 preload();
 
 function setup() {
-	image(cow, 0, 0);
+  image(cow, 0, 0);
 }
 ```
 
@@ -44,7 +44,7 @@ createCanvas(200, 200);
 noStroke();
 
 q.draw = () => {
-	clear();
-	rect(50, 50, 100, 100);
+  clear();
+  rect(50, 50, 100, 100);
 };
 ```
