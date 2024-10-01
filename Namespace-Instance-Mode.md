@@ -29,3 +29,6 @@ with (q) {
 	};
 }
 ```
+
+[instance mode]: https://archive.p5js.org/examples/instance-mode-instantiation.html
+[with statement]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/with
