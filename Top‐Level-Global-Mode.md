@@ -2,7 +2,7 @@ In **p5**, functions like `rect` can't be used on the file level. They must be c
 
 ## q5-q2d : Top-Level Global Mode
 
-In **q5**, existing p5 2D sketches don't require any modification. But if you initialize Q5 at the top of your sketch, the `preload` and `setup` functions become optional.
+In **q5**, existing p5 2D sketches that use `setup` and `draw` don't require modification. But if you initialize Q5 at the top of your sketch, the `preload` and `setup` functions become optional.
 
 ```js
 new Q5();
