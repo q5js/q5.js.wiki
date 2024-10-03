@@ -6,7 +6,7 @@ Here's how q5 is different:
 
 - `createCanvas` must be run before any rendering functions are called. Unlike in p5, it can be run anytime after a `Q5` instance is created, even in `preload`. If `noCanvas` isn't run before the draw loop starts, then q5 will run `createCanvas(100, 100)` automatically.
 - `createImage`, `loadImage`, and `createGraphics`: as a last parameter to these functions, `opt` (options) object, users can specify canvas context attributes for an image or graphic. `opt.alpha` is set to true by default.
-- `loadImage` and other loading functions don't support a failure callback. If the image fails to load, q5 will throw an error.
+- `loadImage` and other loading functions don't support a failure callback. If an asset fails to load, q5 will simply throw an error. A backup asset could then be lazy loaded with a check for if the intended asset loaded or not.
 - `fill`, `stroke`, and `background` can accept any CSS color string.
 - `color` function only accepts numeric input, hex, and common named colors. It doesn't parse strings like `color('hsl(160, 100%, 50%)')`.
 - `colorMode` supports 'rgb', 'srgb', and 'oklch'. Other color modes, like hsv, are outdated.
