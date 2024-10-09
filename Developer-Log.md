@@ -2,7 +2,7 @@
 
 Writing code once and being done with it can be fine in some scenarios, but not if you want optimal code!
 
-I've found that experimentation and A/B testing is the only way to learn what's good for performance in the WebGPU + JavaScript ecosystem, cause there's quite a lot of variables at play. Having a strong Computer Science background from my college courses at NYU has definitely helped, but just because something might seem like a better approach in theory doesn't guarantee it'll be better in practice.
+I've found that experimentation and A/B testing is the only way to learn what's good for performance in the WebGPU + JavaScript ecosystem, cause there's quite a lot of variables at play. Having a strong Computer Science background from my college courses at NYU has definitely helped, but just because something might seem like a better approach on paper doesn't guarantee it'll be better in practice.
 
 The first idea I had was instead of the vertexStack being a normal JS array that would have to be converted to a Float32Array to be placed in the vertex buffer, that I would just make it a Float32Array from the start. This does come with the drawback of not being able to use `push` (and using `set` just requires creation of little JS arrays), which makes the code uglier for sure. Also typed arrays do need to be a fixed size, but it's fast to use `slice` to make a sub-array of just the data needed for the vertex buffer each frame.
 
