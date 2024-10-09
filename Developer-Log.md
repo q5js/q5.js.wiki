@@ -6,7 +6,7 @@ I've found that experimentation and A/B testing is the only way to learn what's 
 
 The first idea I had was instead of the vertexStack being a normal JS array that would have to be converted to a Float32Array to be placed in the vertex buffer, that I would just make it a Float32Array from the start. This does come with the drawback of not being able to use `push` (and using `set` just requires creation of little JS arrays), which makes the code uglier for sure. Also typed arrays do need to be a fixed size, but it's fast to use `slice` to make a sub-array of just the data needed for the vertex buffer each frame.
 
-This change alone, avoiding the typed array conversion nearly doubled performance!
+This change alone, avoiding the typed array conversion, nearly doubled performance!
 
 Next up, I thought I'd try implementing an index buffer, based on this tutorial:
 https://webgpufundamentals.org/webgpu/lessons/webgpu-vertex-buffers.html
@@ -19,11 +19,13 @@ What about ellipses? They're made up of triangles with a lot of shared vertices.
 
 In my tests without an index buffer, drawing 59,040 small circles (10 pixels in diameter) requires 4,250,880 vertices. With an index buffer the same test only requires 1,653,120 vertices. The result is a 20% decrease in scripting time.
 
-But wait there's more...
+But wait there's more... 😅
 
-I also found that the fragment shader I was using was not really what I wanted, and actually what I want, simple color blending, was possible just by passing the color and returning it from the shader.
+I also found that the fragment shader I was using was not really what I wanted, and actually what I want, simple color blending, can be accomplished by simply passing the color and returning it from the shader. I guess the interpolation is done internally.
 
-Now q5 WebGPU is 9x faster than p5.js P2D and 32x faster than p5.js WebGL in the rainbow loops test.
+...and the results? 🥁🥁🥁
+
+Now q5 WebGPU is 9x faster than p5.js P2D and 32x faster than p5.js WebGL in the rainbow loops test!
 
 ## Real-time text rendering with WebGPU : September 27, 2024
 
