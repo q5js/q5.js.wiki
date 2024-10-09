@@ -6,7 +6,7 @@ I've found that experimentation and A/B testing is the only way to learn what's 
 
 The first idea I had was instead of the vertexStack being a normal JS array that would have to be converted to a Float32Array to be placed in the vertex buffer, that I would just make it a Float32Array from the start. This does come with the drawback of not being able to use `push` (and using `set` just requires creation of little JS arrays), which makes the code uglier for sure. Also typed arrays do need to be a fixed size, but it's fast to use `slice` to make a sub-array of just the data needed for the vertex buffer each frame.
 
-Avoiding the typed array conversion nearly doubled performance!
+This change alone, avoiding the typed array conversion nearly doubled performance!
 
 Now q5 WebGPU is 6x faster than p5.js P2D and 30x faster than p5.js WebGL in the rainbow loops test.
 
@@ -15,9 +15,15 @@ https://webgpufundamentals.org/webgpu/lessons/webgpu-vertex-buffers.html
 
 Without an index buffer, 2 out of 4 rect vertices are stored twice as 6 vertices of two triangles. An index buffer stores the order to draw vertices in, that way each vertex is only stored once. A vertex buffer memory saving of 33% seems like it would equate to a 33% increase in speed, but after implementing this technique I found that was not the case.
 
-Firstly the total memory saved is much less. Without an index buffer the total memory used for a rect is: 6 vertices * 4 floats (x, y, colorIndex, and transformIndex) * 4 bytes per float32 = 96 bytes. With an index buffer the total memory used is: 4 vertices * 4 * 4 = 64, but plus the index buffer's six indices 6 * 4 = 24, which is 88 bytes total. So just 9% less. When drawing rects, the memory saved is not enough to outweigh the increased complexity of using index buffer. Yet, it's not slower by much, perhaps it'd be a good tradeoff if this technique was beneficial for other shapes.
+Firstly the total memory saved is much less. Without an index buffer the total memory used for a rect is: 6 vertices * 4 floats (x, y, colorIndex, and transformIndex) * 4 bytes per float32 = 96 bytes. With an index buffer the total memory used is: 4 vertices * 4 * 4 = 64, but plus the index buffer's six indices 6 * 4 = 24, which is 88 bytes total. So just 9% less. When drawing rects, the memory saved is not enough to outweigh the increased complexity of using index buffer. Yet, it's not slower by much. Perhaps it'd be a good tradeoff if this technique was beneficial for other shapes.
 
 What about ellipses? They're made up of triangles with a lot of shared vertices.
+
+In my tests without an index buffer, drawing 59,040 small circles (10 pixels in diameter) requires 4,250,880 vertices. With an index buffer the same test only requires 1,653,120 vertices. The result is a 20% decrease in scripting time.
+
+But wait there's more...
+
+I also found that the fragment shader I was using was not really what I wanted, and actually what I want, simple color blending, was possible just by passing the color and returning it from the shader.
 
 ## Real-time text rendering with WebGPU : September 27, 2024
 
