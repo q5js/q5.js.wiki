@@ -2,20 +2,22 @@
 
 Writing code once and being done with it can be fine in some scenarios, but not if you want optimal code!
 
-I've found that experimentation and A/B testing to be the only way to learn what's good for performance in the WebGPU + JavaScript ecosystem, cause there's quite a lot of variables at play. Having a strong Computer Science background from my college courses at NYU has definitely helped me, but just because something might seem like a better approach on paper doesn't guarantee it'll be better in practice.
+I've found that experimentation and A/B testing is the only way to learn what's good for performance in the WebGPU + JavaScript ecosystem, cause there's quite a lot of variables at play. Having a strong Computer Science background from my college courses at NYU has definitely helped, but just because something might seem like a better approach in theory doesn't guarantee it'll be better in practice.
 
-One idea that's been a big winner was having the vertexStack for the shapes be a Float32Array. This does come with the drawback of not being able to use `push` (and using `set` just requires creation of little JS arrays. But since WebGPU vertex buffers only accept typed arrays, it's way better for performance to not have to convert a normal JS array to a typed array. Typed arrays do need to be a fixed size, but it's fast to use `slice` to make a sub-array of just the data needed for the vertex buffer each frame.
+The first idea I had was instead of the vertexStack being a normal JS array that would have to be converted to a Float32Array to be placed in the vertex buffer, that I would just make it a Float32Array from the start. This does come with the drawback of not being able to use `push` (and using `set` just requires creation of little JS arrays), which makes the code uglier for sure. Also typed arrays do need to be a fixed size, but it's fast to use `slice` to make a sub-array of just the data needed for the vertex buffer each frame.
 
-This change nearly doubled performance! Now q5 WebGPU is 6x faster than p5.js P2D and 30x faster than p5.js WebGL in the rainbow loops test!
+Avoiding the typed array conversion nearly doubled performance!
 
-Next up, I thought I'd try implementing an index buffer, based on this tutorial.
+Now q5 WebGPU is 6x faster than p5.js P2D and 30x faster than p5.js WebGL in the rainbow loops test.
+
+Next up, I thought I'd try implementing an index buffer, based on this tutorial:
 https://webgpufundamentals.org/webgpu/lessons/webgpu-vertex-buffers.html
 
 Without an index buffer, 2 out of 4 rect vertices are stored twice as 6 vertices of two triangles. An index buffer stores the order to draw vertices in, that way each vertex is only stored once. A vertex buffer memory saving of 33% seems like it would equate to a 33% increase in speed, but after implementing this technique I found that was not the case.
 
-Firstly the total memory saved is less than 33%. Without an index buffer the total memory used for a rect is: 6 vertices * 4 floats (x, y, colorIndex, and transformIndex) * 4 bytes per float32 = 96 bytes. With an index buffer the total memory used is: 4 vertices * 4 * 4 = 64 but plus the index buffer's six indices 6 * 4 = 24 which is 88 bytes total. So just 9%.
+Firstly the total memory saved is much less. Without an index buffer the total memory used for a rect is: 6 vertices * 4 floats (x, y, colorIndex, and transformIndex) * 4 bytes per float32 = 96 bytes. With an index buffer the total memory used is: 4 vertices * 4 * 4 = 64, but plus the index buffer's six indices 6 * 4 = 24, which is 88 bytes total. So just 9% less.
 
-For drawing rects, the memory saved is simply not enough to outweigh the increased complexity that the index buffer incurs. In fact, its slower to draw rects this way, though not by that much. So what about other shapes?
+For drawing rects, the memory saved is simply not enough to outweigh the increased complexity that the index buffer incurs. In fact, its slower to draw rects this way, though not by much. So what about other shapes?
 
 ## Real-time text rendering with WebGPU : September 27, 2024
 
