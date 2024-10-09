@@ -15,7 +15,7 @@ Without an index buffer, 2 out of 4 rect vertices are stored twice as 6 vertices
 
 Firstly the total memory saved is less than 33%. Without an index buffer the total memory used for a rect is: 6 vertices * 4 floats (x, y, colorIndex, and transformIndex) * 4 bytes per float32 = 96 bytes. With an index buffer the total memory used is: 4 vertices * 4 * 4 = 64 but plus the index buffer's six indices 6 * 4 = 24 which is 88 bytes total. So just 9%.
 
-For drawing simple shapes like rects and ellipses, the memory saved is simply not enough to outweigh the increased complexity that the index buffer incurs. In fact, its slower to draw rects this way.
+For drawing rects, the memory saved is simply not enough to outweigh the increased complexity that the index buffer incurs. In fact, its slower to draw rects this way. But what about other shapes?
 
 ## Real-time text rendering with WebGPU : September 27, 2024
 
