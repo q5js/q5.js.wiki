@@ -1,3 +1,16 @@
+## Refactoring for Optimal Code : October 9, 2024
+
+Writing code once and being done with it can be fine in some scenarios, but not if you want optimal code!
+
+I've found that experimentation and A/B testing to be the only way to learn what's good for performance in the WebGPU + JavaScript ecosystem, cause there's quite a lot of variables at play. Having a strong Computer Science background from my college courses at NYU has definitely helped me, but just because something might seem like a better approach on paper doesn't guarantee it'll be better in practice.
+
+One idea that's been a big winner was having the vertexStack for the shapes be a Float32Array. This does come with the drawback of not being able to use `push` (and using `set` just requires creation of little JS arrays. But since WebGPU vertex buffers only accept typed arrays, it's way better for performance to not have to convert a normal JS array to a typed array. Typed arrays do need to be a fixed size, but it's fast to use `slice` to make a sub-array of just the data needed for the vertex buffer each frame.
+
+This change nearly doubled performance! Now q5 WebGPU is 6x faster than p5.js P2D and 30x faster than p5.js WebGL!
+
+Next up, I thought I'd try implementing an index buffer, based on this tutorial.
+https://webgpufundamentals.org/webgpu/lessons/webgpu-vertex-buffers.html
+
 ## Real-time text rendering with WebGPU : September 27, 2024
 
 It's not uncommon for games to render a lot of small bits of text that are always on screen, such as gamer tags, chat logs, quest info, item inventories, etc. Fast text rendering is important, since it frees up the processor to do other things and saves battery power.
