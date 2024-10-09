@@ -8,8 +8,6 @@ The first idea I had was instead of the vertexStack being a normal JS array that
 
 This change alone, avoiding the typed array conversion nearly doubled performance!
 
-Now q5 WebGPU is 6x faster than p5.js P2D and 30x faster than p5.js WebGL in the rainbow loops test.
-
 Next up, I thought I'd try implementing an index buffer, based on this tutorial:
 https://webgpufundamentals.org/webgpu/lessons/webgpu-vertex-buffers.html
 
@@ -24,6 +22,8 @@ In my tests without an index buffer, drawing 59,040 small circles (10 pixels in 
 But wait there's more...
 
 I also found that the fragment shader I was using was not really what I wanted, and actually what I want, simple color blending, was possible just by passing the color and returning it from the shader.
+
+Now q5 WebGPU is 9x faster than p5.js P2D and 32x faster than p5.js WebGL in the rainbow loops test.
 
 ## Real-time text rendering with WebGPU : September 27, 2024
 
