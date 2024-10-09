@@ -11,6 +11,8 @@ This change nearly doubled performance! Now q5 WebGPU is 6x faster than p5.js P2
 Next up, I thought I'd try implementing an index buffer, based on this tutorial.
 https://webgpufundamentals.org/webgpu/lessons/webgpu-vertex-buffers.html
 
+...to be continued
+
 ## Real-time text rendering with WebGPU : September 27, 2024
 
 It's not uncommon for games to render a lot of small bits of text that are always on screen, such as gamer tags, chat logs, quest info, item inventories, etc. Fast text rendering is important, since it frees up the processor to do other things and saves battery power.
