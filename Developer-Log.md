@@ -23,7 +23,8 @@ In my tests without an index buffer, drawing 59,040 small circles (10 pixels in 
 
 But wait there's more... 😅
 
-I also found that the fragment shader I was using was not really what I wanted, and actually what I want, simple color blending, can be accomplished by simply passing the color and returning it from the shader. I guess the interpolation is done internally.
+I also found that the fragment shader I was using was not really what I wanted, and actually what I want, simple color blending, can be accomplished by simply passing the color and returning it from the shader. The interpolation is done on the GPU internally with the default interpolation setting.
+https://webgpufundamentals.org/webgpu/lessons/webgpu-inter-stage-variables.html
 
 ...and the results? 🥁🥁🥁
 
