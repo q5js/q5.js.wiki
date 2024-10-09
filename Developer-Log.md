@@ -8,7 +8,9 @@ The first idea I had was instead of the vertexStack being a normal JS array that
 
 This change alone, avoiding the typed array conversion, nearly doubled performance!
 
-Next up, I thought I'd try implementing an index buffer, based on this tutorial:
+Next up, I thought I could save some space by storing the colorIndex and transformIndex of a vertex separately, since in some programs many shapes could be drawn with the same color and transform. I used instancing to achieve this, but it didn't pan out and actually decreased performance.
+
+So I tried a different way to decrease the amount of vertex data: using an index buffer.
 https://webgpufundamentals.org/webgpu/lessons/webgpu-vertex-buffers.html
 
 Without an index buffer, 2 out of 4 rect vertices are stored twice as 6 vertices of two triangles. An index buffer stores the order to draw vertices in, that way each vertex is only stored once. A vertex buffer memory saving of 33% seems like it would equate to a 33% increase in speed, but after implementing this technique I found that was not the case.
