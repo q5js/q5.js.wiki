@@ -37,7 +37,7 @@ https://aijs.io/editor?user=quinton-ashley&project=rainbowLoops
 The search for more optimal code continues though. 😅 I just found out about triangle strips. I'll have to test if it's even faster to just have the GPU handle triangulation for drawing shapes without needing to manually create an index buffer.
 https://shi-yan.github.io/webgpuunleashed/Basics/triangle_strips.html
 
-After that and implementing #76 and #77, I will work on q5's documentation.
+After that and implementing https://github.com/q5js/q5.js/issues/77 and https://github.com/q5js/q5.js/issues/76, I'll work on q5's documentation.
 
 ## Real-time text rendering with WebGPU : September 27, 2024
 
