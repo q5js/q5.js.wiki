@@ -33,7 +33,7 @@ https://webgpu.github.io/webgpu-samples/?sample=helloTriangleMSAA
 
 Now q5 WebGPU is 8x faster than p5.js P2D and 32x faster than p5.js WebGL in the rainbow loops test!
 
-I just found out about triangle strips, so I'll have to test if it's even faster to just have the GPU handle triangulation without needing to manually create an index buffer.
+Although, I just found out about triangle strips. I'll have to test if it's even faster to just have the GPU handle triangulation without needing to manually create an index buffer.
 https://shi-yan.github.io/webgpuunleashed/Basics/triangle_strips.html
 
 ## Real-time text rendering with WebGPU : September 27, 2024
