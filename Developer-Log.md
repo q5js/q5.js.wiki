@@ -37,6 +37,8 @@ https://aijs.io/editor?user=quinton-ashley&project=rainbowLoops
 The search for more optimal code continues though. 😅 I just found out about triangle strips. I'll have to test if it's even faster to just have the GPU handle triangulation for drawing shapes without needing to manually create an index buffer.
 https://shi-yan.github.io/webgpuunleashed/Basics/triangle_strips.html
 
+After that and implementing #76 and #77, I will work on q5's documentation.
+
 ## Real-time text rendering with WebGPU : September 27, 2024
 
 It's not uncommon for games to render a lot of small bits of text that are always on screen, such as gamer tags, chat logs, quest info, item inventories, etc. Fast text rendering is important, since it frees up the processor to do other things and saves battery power.
