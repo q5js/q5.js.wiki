@@ -1,5 +1,16 @@
 **q5** introduces a new "instance" mode that enables multiple sketches to run on one page. You can call the instance variable whatever you like.
 
+```js
+let q = new Q5('instance');
+
+q.setup = () => {
+  q.createCanvas(400, 400);
+};
+q.draw = () => {
+  q.background(100);
+};
+```
+
 This example shows how you can avoid prefacing every q5 function and variable with `q.` by using a JS [with statement][].
 
 ```js
