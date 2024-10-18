@@ -24,7 +24,9 @@ Firstly, on p5js.org nearly every reference page example uses a canvas with a si
 
 Secondly, p5 examples are often too long. The primary purpose of the mini examples should be to provide a visual aid for the JSDoc description and simplest possible use case of the function or variable being described.
 
-Yet, look at this p5 example for `redraw`. Notice how there's so many comments verbosely explaining what all the other functions do. This would be like if you looked in a dictionary and each word had recursive definitions for all the words included in the original word's definition! With @Tezumie's mini editor, users can hover over a function to see its documentation or they can search for it on the site. What value then do comments like "Turn off the draw loop." and "Draw a circle." provide? Each documentation page is not a demo that needs to stand on its own.
+Yet, look at this p5 example for `redraw`. Notice how there's so many comments verbosely explaining what all the other functions do. This would be like if you looked in a dictionary and each word had recursive definitions for all the words included in the original word's definition! With @Tezumie's mini editor, users can hover over a function to see its documentation. We'll also add a footnote after examples with links to documentation for the other q5 functions and variables used in each example.
+
+What value then do comments like "Turn off the draw loop." and "Draw a circle." provide? Each documentation page is not a demo that needs to stand on its own.
 
 ```js
 // Double-click the canvas to move the circle.
@@ -58,7 +60,7 @@ function doubleClicked() {
 }
 ```
 
-Here are some guidelines on how to write example code for the q5 documentation. These are the same strategies I've used on p5play.org/learn
+Here are some guidelines on how to write example code for the q5 documentation. These are some of the same strategies I used on p5play.org/learn
 
 - keep things short and simple (less than 10 lines preferred)
 - avoid defining a `setup` function
@@ -66,7 +68,7 @@ Here are some guidelines on how to write example code for the q5 documentation. 
 - don't add comments in the code, all explanations should be given in JSDoc descriptions
 - require only the simplest user interactions (moving the mouse, pressing left mouse button, or pressing the space key)
 
-Here's the previous example cut from 29 lines to just 9.
+Here's a q5 example with the same essence as the p5 example, cut from 29 lines to just 9.
 
 ```js
 function draw() {
@@ -80,7 +82,7 @@ function mouseClicked() {
 }
 ```
 
-Take a look at p5's incorrect JSDoc formatting too. `@example` should be used to delimit multiple examples, but they wrap each example in html div and code blocks. @example sections should only contain JS.
+Take a look at p5's incorrect JSDoc formatting too. `@example` should be used to delimit multiple examples, but they wrap each example in html `div` and `code` blocks. `@example` sections should only contain JS.
 
 ```js
 /**
@@ -163,9 +165,9 @@ Take a look at p5's incorrect JSDoc formatting too. `@example` should be used to
  */
 ```
 
-Look back at the frame rate slowdown example, it doesn't make a difference on modern high-end computers. Try to avoid examples like this that are hardware dependent.
+Look back at the frame rate example with the calculations intended to decrease the frame rate, it doesn't make a difference on modern high-end computers. Try to avoid making examples like this that are hardware dependent.
 
-Here's `frameRate` as an example for the JSDoc formatting in q5.d.ts:
+Here's the `frameRate` JSDoc as an example of proper formatting in q5.d.ts.
 
 ```js
   /** ⭐️
@@ -182,7 +184,10 @@ function draw() {
   circle(frameCount % 100, 50, 20);
 }
    */
+  function frameRate(hertz?: number): number;
 ```
+
+Note that `@method` or `@function` is not necessary if the JSDoc comment is before the function type def. Also note that the code lines in the `@example` section are not prefaced by `*`.
 
 ## Local Development
 
