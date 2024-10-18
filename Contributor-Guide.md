@@ -188,7 +188,7 @@ function draw() {
 
 Note that `@method` or `@function` is not necessary if the JSDoc comment is before the function type def. Also note that the code lines in the `@example` section are not prefaced by `*`.
 
-Another thing to consider about p5's documentation is how it's presented. Each function and variable has a reference page that is separate from other reference pages. When developing p5play.org/learn I found that students learned better if I grouped related functions and variables on the same page. With p5.js, running lots of sketches on the same page could cause performance issues. With the q5 documentation each sketch is instanced and I used https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API to have q5 only loop sketches with canvases if they're being observed.
+Another thing to consider about p5's documentation is how it's presented. Each function and variable has a reference page that is separate from other reference pages. When developing p5play.org/learn I found that students learned better if I grouped related functions and variables on the same page. With p5.js, running lots of sketches on the same page could cause performance issues. But for q5's documentation, each sketch is [instanced](https://github.com/q5js/q5.js/wiki/Instance-Mode) behind the scenes and I used https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API to have q5 only loop sketches with canvases if they're being observed.
 
 Consider the ordering of documentation, how one example can flow into the next and build upon previous examples.
 
