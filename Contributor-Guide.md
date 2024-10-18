@@ -181,7 +181,7 @@ function draw() {
   if (mouseIsPressed) frameRate(10);
   else frameRate(60);
 
-  circle(frameCount % 100, 50, 20);
+  circle(frameCount % 200, 100, 50);
 }
    */
   function frameRate(hertz?: number): number;
