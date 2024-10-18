@@ -6,12 +6,12 @@ This example shows how you can avoid prefacing every q5 function and variable wi
 let q = new Q5('instance');
 
 with (q) {
-	q.setup = () => {
-		createCanvas(400, 400);
-	};
-	q.draw = () => {
-		background(100);
-	};
+  q.setup = () => {
+    createCanvas(400, 400);
+  };
+  q.draw = () => {
+    background(100);
+  };
 }
 ```
 
@@ -19,14 +19,14 @@ For backwards compatibility, q5 also supports p5's [instance mode][].
 
 ```js
 let sketch = (q) => {
-	with (q) {
-		q.setup = () => {
-			createCanvas(400, 400);
-		};
-		q.draw = () => {
-			background(100);
-		};
-	}
+  with (q) {
+    q.setup = () => {
+      createCanvas(400, 400);
+    };
+    q.draw = () => {
+      background(100);
+    };
+  }
 };
 
 let q = new Q5(sketch);
