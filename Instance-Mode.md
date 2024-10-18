@@ -1,21 +1,6 @@
-**p5**'s [instance mode][] enables multiple sketches to run on one page. To avoid needing to preface every p5 function with `p.` you can use a JS [with statement][]. This works with `Q5` as well.
+**q5** introduces a new "instance" mode that enables multiple sketches to run on one page. You can call the instance variable whatever you like.
 
-```js
-let sketch = (p) => {
-	with (p) {
-		p.setup = () => {
-			createCanvas(400, 400);
-		};
-		p.draw = () => {
-			background(100);
-		};
-	}
-};
-
-let myp5 = new p5(sketch);
-```
-
-**q5** introduces a new "instance" mode. You can call the instance variable whatever you like.
+This example shows how you can avoid prefacing every q5 function and variable with `q.` by using a JS [with statement][].
 
 ```js
 let q = new Q5('instance');
@@ -28,6 +13,23 @@ with (q) {
 		background(100);
 	};
 }
+```
+
+For backwards compatibility, q5 also supports p5's [instance mode][].
+
+```js
+let sketch = (q) => {
+	with (q) {
+		q.setup = () => {
+			createCanvas(400, 400);
+		};
+		q.draw = () => {
+			background(100);
+		};
+	}
+};
+
+let q = new Q5(sketch);
 ```
 
 [instance mode]: https://archive.p5js.org/examples/instance-mode-instantiation.html
