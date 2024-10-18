@@ -6,6 +6,7 @@ let q = new Q5('instance');
 q.setup = () => {
   q.createCanvas(400, 400);
 };
+
 q.draw = () => {
   q.background(100);
 };
@@ -20,6 +21,7 @@ with (q) {
   q.setup = () => {
     createCanvas(400, 400);
   };
+
   q.draw = () => {
     background(100);
   };
@@ -34,6 +36,7 @@ let sketch = (q) => {
     q.setup = () => {
       createCanvas(400, 400);
     };
+
     q.draw = () => {
       background(100);
     };
