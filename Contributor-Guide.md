@@ -16,15 +16,15 @@ https://github.com/q5js/q5.js/blob/main/q5.d.ts
 
 ## q5 Code Example Guidelines
 
-You may wonder why q5 even needs different examples? Why not copy directly from the open source p5 example code?
+You may wonder why q5 even needs different examples? Why not copy directly from open source p5 example code?
 
-I think contributors can take inspiration from p5's example code but they shouldn't be copied directly.
+I think contributors can take inspiration from p5's example code but they shouldn't copy it directly.
 
 Firstly, on p5js.org nearly every reference page example uses a canvas with a size of 100x100. This is debatably too small for modern displays. The default canvas size in q5 is 200x200 and this size will be the standard for the q5 docs.
 
 Secondly, p5 examples are often too long. The primary purpose of the mini examples should be to provide a visual aid for the JSDoc description and simplest possible use case of the function or variable being described.
 
-Yet, look at this p5 example for `redraw`. Notice how there's so many comments verbosely explaining what all the other functions do. This would be like if you looked in a dictionary and each word had recursive definitions for all the words included in the original word's definition! With @Tezumie's mini editor, users can hover over a function to see its documentation or they can search for it on the site. What value then do comments like "Turn off the draw loop." and "Draw a circle." provide?
+Yet, look at this p5 example for `redraw`. Notice how there's so many comments verbosely explaining what all the other functions do. This would be like if you looked in a dictionary and each word had recursive definitions for all the words included in the original word's definition! With @Tezumie's mini editor, users can hover over a function to see its documentation or they can search for it on the site. What value then do comments like "Turn off the draw loop." and "Draw a circle." provide? Each documentation page is not a demo that needs to stand on its own.
 
 ```js
 // Double-click the canvas to move the circle.
