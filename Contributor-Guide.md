@@ -62,17 +62,16 @@ function doubleClicked() {
 
 Here are some guidelines on how to write example code for the q5 documentation. These are some of the same strategies I used on p5play.org/learn
 
-- keep things short and simple (less than 10 lines preferred)
+- keep things short and simple (8 lines or less is preferred)
 - avoid defining a `setup` function
 - avoid using and declaring variables
 - don't add comments in the code, all explanations should be given in JSDoc descriptions
 - require only the simplest user interactions (moving the mouse, pressing left mouse button, or pressing the space key)
 
-Here's a q5 example with the same essence as the p5 example, cut from 29 lines to just 9.
+Here's a q5 example with the same essence as the p5 example, cut from 29 lines to just 8.
 
 ```js
 function draw() {
-  clear();
   circle(frameCount * 5, 50, 20);
   noLoop();
 }
