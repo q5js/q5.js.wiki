@@ -15,10 +15,10 @@ let sketch = (p) => {
 let myp5 = new p5(sketch);
 ```
 
-**q5** introduces "namespace" mode, in addition to the global and instance modes. You can call the namespace variable whatever you like.
+**q5** introduces a new "instance" mode. You can call the instance variable whatever you like.
 
 ```js
-let q = new Q5('namespace');
+let q = new Q5('instance');
 
 with (q) {
 	q.setup = () => {
