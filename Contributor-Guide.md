@@ -1,12 +1,175 @@
 This guide is intended for people that want to contribute to the development of q5. To learn how to use q5, visit [q5js.org](https://q5js.org).
 
+## Intro
+
 The website you're currently on is called GitHub, it was created for people to share and collaborate on coding projects, often called "repos" (short for repositories).
 
-You can contribute to q5 or any other repo on GitHub by editing the files directly on the website, however most professional developers will download repos to their own computer to edit them "locally". Local development enables you to edit files using an editor app that you can customize based on your own personal preferences and needs.
+You can easily contribute to q5 or any other repo on GitHub by editing files directly on this website!
 
-GitHub uses a program called Git, which keeps track of changes to a repo's files each time a "commit" is "pushed". This enables developers to edit a repo and then easily download, "pull", changes from other developers working on the same project.
+## Contributing to q5's Documentation
+
+The source of all the information and editable code examples shown on https://q5js.org/learn is the q5.d.ts (typescript definitions) file. 
+
+To contribute to q5's documentation, simply edit this file!
+
+https://github.com/q5js/q5.js/blob/main/q5.d.ts
+
+## q5 Code Example Guidelines
+
+You may wonder why q5 even needs different examples? Why not copy directly from the open source p5 example code?
+
+I think contributors can take inspiration from p5's example code but they shouldn't be copied directly.
+
+Firstly, on p5js.org nearly every reference page example uses a canvas with a size of 100x100. This is debatably too small for modern displays. The default canvas size in q5 is 200x200 and this size will be the standard for the q5 docs.
+
+Secondly, p5 examples are often too long. The primary purpose of the mini examples should be to provide a visual aid for the JSDoc description and simplest possible use case of the function or variable being described.
+
+Yet, look at this p5 example for `redraw`. Notice how there's so many comments verbosely explaining what all the other functions do. This would be like if you looked in a dictionary and each word had recursive definitions for all the words included in the original word's definition! With @Tezumie's mini editor, users can hover over a function to see its documentation or they can search for it on the site. What value then do comments like "Turn off the draw loop." and "Draw a circle." provide?
+
+```js
+// Double-click the canvas to move the circle.
+
+let x = 0;
+
+function setup() {
+  createCanvas(100, 100);
+
+  // Turn off the draw loop.
+  noLoop();
+
+  describe(
+    'A white half-circle on the left edge of a gray square. The circle moves a little to the right when the user double-clicks.'
+  );
+}
+
+function draw() {
+  background(200);
+
+  // Draw the circle.
+  circle(x, 50, 20);
+
+  // Increment x.
+  x += 5;
+}
+
+// Run the draw loop when the user double-clicks.
+function doubleClicked() {
+  redraw();
+}
+```
+
+Here are some guidelines on how to write example code for the q5 documentation. These are the same strategies I've used on p5play.org/learn
+
+- keep things short and simple (less than 10 lines preferred)
+- avoid defining a `setup` function
+- avoid using and declaring variables
+- don't add comments in the code, all explanations should be given in JSDoc descriptions
+- require only the simplest user interactions (moving the mouse, pressing left mouse button, or pressing the space key)
+
+Here's the previous example cut from 29 lines to just 9.
+
+```js
+function draw() {
+  clear();
+  circle(frameCount * 5, 50, 20);
+  noLoop();
+}
+
+function mouseClicked() {
+  redraw();
+}
+```
+
+Take a look at p5's incorrect JSDoc formatting too. `@example` should be used to delimit multiple examples, but they wrap each example in html div and code blocks. @example sections should only contain JS.
+
+```js
+/**
+ * Sets the number of frames to draw per second.
+ *
+ * Calling `frameRate()` with one numeric argument, as in `frameRate(30)`,
+ * attempts to draw 30 frames per second (FPS). The target frame rate may not
+ * be achieved depending on the sketch's processing needs. Most computers
+ * default to a frame rate of 60 FPS. Frame rates of 24 FPS and above are
+ * fast enough for smooth animations.
+ *
+ * Calling `frameRate()` without an argument returns the current frame rate.
+ * The value returned is an approximation.
+ *
+ * @method frameRate
+ * @param  {Number} fps number of frames to draw per second.
+ * @chainable
+ *
+ * @example
+ * <div>
+ * <code>
+ * function setup() {
+ *   createCanvas(100, 100);
+ *
+ *   describe('A white circle on a gray background. The circle moves from left to right in a loop. It slows down when the mouse is pressed.');
+ * }
+ *
+ * function draw() {
+ *   background(200);
+ *
+ *   // Set the x variable based
+ *   // on the current frameCount.
+ *   let x = frameCount % 100;
+ *
+ *   // If the mouse is pressed,
+ *   // decrease the frame rate.
+ *   if (mouseIsPressed === true) {
+ *     frameRate(10);
+ *   } else {
+ *     frameRate(60);
+ *   }
+ *
+ *   // Use x to set the circle's
+ *   // position.
+ *   circle(x, 50, 20);
+ * }
+ * </code>
+ * </div>
+ *
+ * <div>
+ * <code>
+ * function setup() {
+ *   createCanvas(100, 100);
+ *
+ *   describe('A number written in black on a gray background. The number decreases when the mouse is pressed.');
+ * }
+ *
+ * function draw() {
+ *   background(200);
+ *
+ *   // If the mouse is pressed, do lots
+ *   // of math to slow down drawing.
+ *   if (mouseIsPressed === true) {
+ *     for (let i = 0; i < 1000000; i += 1) {
+ *       random();
+ *     }
+ *   }
+ *
+ *   // Get the current frame rate
+ *   // and display it.
+ *   let fps = frameRate();
+ *   text(fps, 50, 50);
+ * }
+ * </code>
+ * </div>
+ */
+ /**
+ * @method frameRate
+ * @return {Number}       current frame rate.
+ */
+```
+
+Look back at the frame rate slowdown example, it doesn't make a difference on modern high-end computers. Try to avoid examples like this that are hardware dependent.
 
 ## Local Development
+
+Most professional developers will download repos to their own computer to edit them "locally". Local development enables you to edit files using an editor app that you can customize based on your own personal preferences and needs.
+
+GitHub uses a program called Git, which keeps track of changes to a repo's files each time a "commit" is "pushed". This enables developers to edit a repo and then easily download, "pull", changes from other developers working on the same project.
 
 - install the [Google Chrome](https://www.google.com/chrome/) web browser for fastest overall performance
 - Windows users need to install [Git](https://gitforwindows.org/)
@@ -97,10 +260,6 @@ Press F1 on your keyboard (hold Fn then press F1 on macOS). Search the menu for 
 "editor.glyphMargin": false,
 "editor.folding": false
 ```
-
-## Documentation
-
-q5's documentation uses a library made by @Tezumie called [Simple-Docs](https://github.com/Tezumie/Simple-Docs/blob/main/docs.md).
 
 ## Code Style Guide
 
