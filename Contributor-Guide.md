@@ -18,7 +18,7 @@ https://github.com/q5js/q5.js/blob/main/q5.d.ts
 
 You may wonder why q5 even needs different examples? Why not copy directly from open source p5 example code?
 
-I think contributors can take inspiration from p5's example code but they shouldn't copy it directly.
+I think contributors can take inspiration from p5's example code, since the essence of many of these examples is excellent, but they shouldn't directly copy from them.
 
 Firstly, on p5js.org nearly every reference page example uses a canvas with a size of 100x100. This is debatably too small for modern displays. The default canvas size in q5 is 200x200 and this size will be the standard for the q5 docs.
 
