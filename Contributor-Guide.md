@@ -165,6 +165,25 @@ Take a look at p5's incorrect JSDoc formatting too. `@example` should be used to
 
 Look back at the frame rate slowdown example, it doesn't make a difference on modern high-end computers. Try to avoid examples like this that are hardware dependent.
 
+Here's `frameRate` as an example for the JSDoc formatting in q5.d.ts:
+
+```js
+  /** ⭐️
+   * Sets the target frame rate or gets the sketch's current frame rate.
+   * @param {number} [hertz] - desired frame rate, default is 60
+   * @returns {number} current frame rate
+   * @example
+function draw() {
+  background(200);
+
+  if (mouseIsPressed) frameRate(10);
+  else frameRate(60);
+
+  circle(frameCount % 100, 50, 20);
+}
+   */
+```
+
 ## Local Development
 
 Most professional developers will download repos to their own computer to edit them "locally". Local development enables you to edit files using an editor app that you can customize based on your own personal preferences and needs.
