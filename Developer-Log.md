@@ -1,3 +1,30 @@
+## q5.js WebGPU is now faster than Java Processing : October 21, 2024
+
+q5 is now faster than the original Java Processing!
+
+I used to think p5's weaker performance compared to Java Processing was a good tradeoff for the ease of programming in JS and web share-ability. But now with q5 WebGPU, we can get the best of both worlds.
+
+## Drawing +50,000 dots at 100 FPS
+
+Here's the updated results for the disc dots test, which I modified to draw 50,502 points.
+
+1. q5.js WebGPU [100 FPS]
+2. q5.js q2d [23 fps]
+2. Java Processing P3D [18 fps]
+3. p5.js P2D [10 fps]
+4. Java Processing P2D [6 fps]
+5. p5.js WEBGL [4 fps]
+
+<img width="723" alt="Screenshot Processing P3D" src="https://github.com/user-attachments/assets/882ba16a-c3f7-47a7-a730-c2082855ae95">
+
+<img width="1680" alt="Screenshot q5 WebGPU" src="https://github.com/user-attachments/assets/77c0fac4-a51f-43d4-83f8-bf925be84358">
+
+This is unbelievable! I would've been hype about a 2x performance increase over Java Processing but 5x is a dream come true. 😅
+
+## How?!
+
+All q5 webgpu modules now use the "triangle-strip" topology because it's faster to have less data in the `Float32Array` that gets copied to the GPU's vertex buffer and also no need to manually create an index buffer. I wish I had known about it from the start!
+
 ## Refactoring for Optimal Code : October 11, 2024
 
 Writing code once and being done with it can be fine in some scenarios, but not if you want optimal code!
