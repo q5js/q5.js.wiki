@@ -60,7 +60,7 @@ function doubleClicked() {
 
 Here are some guidelines on how to write example code for the q5 documentation. These are some of the same strategies I used on p5play.org/learn
 
-- keep things short and simple (8 lines or less is preferred)
+- keep things short and simple (9 lines or less)
 - avoid defining a `setup` function
 - avoid using and declaring variables
 - don't add comments or use `describe` in the code, all explanations should be given in the JSDoc
