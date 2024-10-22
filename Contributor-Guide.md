@@ -4,13 +4,13 @@ This guide is intended for people that want to contribute to the development of 
 
 The website you're currently on is called GitHub, it was created for people to share and collaborate on coding projects, often called "repos" (short for repositories).
 
-You can easily contribute to q5 or any other repo on GitHub by editing files directly on this website!
+The easiest way to contribute to q5, or any other repo on GitHub, is by creating a GitHub account and edit files directly on this site.
 
 ## Contributing to q5's Documentation
 
 The source of all the information and editable code examples shown on https://q5js.org/learn is the q5.d.ts (typescript definitions) file. 
 
-To contribute to q5's documentation, simply edit this file!
+To contribute to q5's documentation, simply edit this file:
 
 https://github.com/q5js/q5.js/blob/main/q5.d.ts
 
@@ -24,9 +24,7 @@ Firstly, on p5js.org nearly every reference page example uses a canvas with a si
 
 Secondly, p5 examples are often too long. The primary purpose of the mini examples should be to provide a visual aid for the JSDoc description and simplest possible use case of the function or variable being described.
 
-Yet, look at this p5 example for `redraw`. Notice how there's so many comments verbosely explaining what all the other functions do. This would be like if you looked in a dictionary and each word had recursive definitions for all the words included in the original word's definition! With @Tezumie's mini editor, users can hover over a function to see its documentation. We'll also add a footnote after examples with links to documentation for the other q5 functions and variables used in each example.
-
-What value then do comments like "Turn off the draw loop." and "Draw a circle." provide? Each documentation page is not a demo that needs to stand on its own.
+Yet, look at this p5 example for `redraw`. Notice how there's so many comments verbosely explaining what all the other functions do. This would be like if you looked in a dictionary and each word had recursive definitions for all the words included in a word's definition! With @Tezumie's mini editor, users can hover over a function to see its documentation. We'll also add a footnote after examples with links to documentation for the q5 functions and variables used in each example. What value then do comments like "Turn off the draw loop." and "Draw a circle." provide? Each documentation page is not a demo that needs to stand on its own.
 
 ```js
 // Double-click the canvas to move the circle.
@@ -65,7 +63,7 @@ Here are some guidelines on how to write example code for the q5 documentation. 
 - keep things short and simple (8 lines or less is preferred)
 - avoid defining a `setup` function
 - avoid using and declaring variables
-- don't add comments in the code, all explanations should be given in JSDoc descriptions
+- don't add comments or use `describe` in the code, all explanations should be given in the JSDoc
 - require only the simplest user interactions (moving the mouse, pressing left mouse button, or pressing the space key)
 
 Here's a q5 example with the same essence as the p5 example, cut from 29 lines to just 8.
@@ -164,7 +162,7 @@ Take a look at p5's incorrect JSDoc formatting too. `@example` should be used to
  */
 ```
 
-Look back at the frame rate example with the calculations intended to decrease the frame rate, it doesn't make a difference on modern high-end computers. Try to avoid making examples like this that are hardware dependent.
+Look back at the frame rate example with the calculations intended to decrease the frame rate, but they don't make a difference on today's high-end computers. Try to avoid writing examples like this that are hardware dependent.
 
 Here's the `frameRate` JSDoc as an example of proper formatting in q5.d.ts.
 
@@ -186,9 +184,9 @@ function draw() {
   function frameRate(hertz?: number): number;
 ```
 
-Note that `@method` or `@function` is not necessary if the JSDoc comment is before the function type def. Also note that the code lines in the `@example` section are not prefaced by `*`, which makes the code easier to edit and read for contributors.
+Note that `@method` or `@function` is not necessary if the JSDoc comment is directly before the function type def. Also note that the code lines in the `@example` section are not prefaced by `*`, which makes the code easier to edit and read for contributors. It also uses tabs, not spaces, for file size efficiency.
 
-Another thing to consider about p5's documentation is how it's presented. Each function and variable has a reference page that's separate from other reference pages. When developing p5play.org/learn I found that students learned better if I grouped related functions and variables on the same page. With p5.js, running lots of sketches on the same page could cause performance issues. But for q5's documentation, each sketch is [instanced](https://github.com/q5js/q5.js/wiki/Instance-Mode) behind the scenes and I used the [Intersection Observer API](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) to ensure that q5 only loops sketches with canvases if they're being observed.
+Another thing to consider about p5's documentation is how it's presented. Each function and variable has a reference page that's separate from other reference pages. When developing p5play.org/learn I found that students learned better if I grouped related functions and variables on the same page. With p5.js, running lots of sketches on the same page could cause performance issues. But for q5's documentation, each sketch is written for global mode use, but is [instanced](https://github.com/q5js/q5.js/wiki/Instance-Mode) behind the scenes. I also used the [Intersection Observer API](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) to ensure that q5 only loops sketches with canvases if they're being observed.
 
 When contributing example code to the q5 documentation consider how one example can flow into the next and build upon previous examples. You can reorder the JSDoc and type defs.
 
