@@ -2,7 +2,7 @@
 
 I used to think p5's weaker performance compared to Java Processing was a good tradeoff for the ease of programming in JS and web share-ability. But now with q5 WebGPU, we can get the best of both worlds!
 
-So how much faster is q5.js v2.8 than the original Java Processing and p5.js?
+So how much faster is q5.js v2.8 than the original Java Processing? Initial testing shows up to 5x better performance. 👀
 
 ### Drawing +50,000 dots at 100 FPS
 
