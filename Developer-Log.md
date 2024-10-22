@@ -2,7 +2,7 @@
 
 I used to think p5's weaker performance compared to Java Processing was a good tradeoff for the ease of programming in JS and web share-ability. But now with q5 WebGPU, we can get the best of both worlds!
 
-So how much faster is q5.js v2.8 than the original Java Processing?
+So how much faster is q5.js v2.8 than the original Java Processing and p5.js?
 
 ### Drawing +50,000 dots at 100 FPS
 
@@ -17,17 +17,21 @@ Here's the updated results for the disc dots test, which I modified to draw a co
 
 <img width="1680" alt="Screenshot q5 WebGPU" src="https://github.com/user-attachments/assets/77c0fac4-a51f-43d4-83f8-bf925be84358">
 
+> Solid 60hz display with power to spare, just 67% processor usage.
+
 <img width="723" alt="Screenshot Processing P3D" src="https://github.com/user-attachments/assets/882ba16a-c3f7-47a7-a730-c2082855ae95">
+
+> Java Processing console displays the 17hz frame rate.
 
 https://aijs.io/editor?user=quinton-ashley&project=discDots
 
-This is unbelievable! I would've been hype about a 2x performance increase over Java Processing but 5x is a dream come true. 😅
+This is unbelievable! I would've been hype about a 2x performance increase over Java Processing, but 5x is a dream come true. 😅
 
 Other tests yield similar results, but more testing is needed to have a fuller picture.
 
 ### How?!
 
-Most programmers would expect that a Java program would run faster than an equivalent JavaScript program, since Java is a statically typed language. But this is really more of an apples and oranges comparison between WebGPU (backed by Metal or Vulkan) and OpenGL.
+Most programmers would expect that a Java program would run faster than an equivalent JavaScript program, since Java is a statically typed language. But this is really more of an apples and oranges comparison between WebGPU, backed by the new Metal or Vulkan GPU APIs and OpenGL.
 
 All q5 webgpu modules now use the "triangle-strip" topology because it's faster to have less data in the `Float32Array` that gets copied to the GPU's vertex buffer and also no need to manually create an index buffer. I wish I had known about it from the start!
 
