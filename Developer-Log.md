@@ -23,9 +23,9 @@ Here's the updated results for the disc dots test, which I modified to draw a co
 
 > Java Processing console printing the frame rate of 17hz.
 
-https://aijs.io/editor?user=quinton-ashley&project=discDots
-
 This is unbelievable! I would've been hype about a 2x performance increase over Java Processing, but 5x is a dream come true. 😅
+
+https://aijs.io/editor?user=quinton-ashley&project=discDots
 
 Other tests yield similar results, but more testing is needed to have a fuller picture.
 
