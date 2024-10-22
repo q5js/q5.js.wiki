@@ -4,7 +4,7 @@ q5 v2.8 is faster than the original Java Processing!
 
 I used to think p5's weaker performance compared to Java Processing was a good tradeoff for the ease of programming in JS and web share-ability. But now with q5 WebGPU, we can get the best of both worlds!
 
-## Drawing +50,000 dots at 100 FPS
+### Drawing +50,000 dots at 100 FPS
 
 Here's the updated results for the disc dots test, which I modified to draw a consistent 50,502 points at varying stroke widths and stroke colors.
 
@@ -25,7 +25,7 @@ This is unbelievable! I would've been hype about a 2x performance increase over 
 
 Other tests yield similar results, but more testing is needed to have a fuller picture.
 
-## How?!
+### How?!
 
 Most programmers would expect that a Java program would run faster than an equivalent JavaScript program, since Java is a statically typed language. But this is really more of an apples and oranges comparison between WebGPU (backed by Metal or Vulkan) and OpenGL.
 
