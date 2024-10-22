@@ -33,6 +33,8 @@ Other tests yield similar results, but more testing is needed to have a fuller p
 
 Most programmers would expect that a Java program would run faster than an equivalent JavaScript program, since Java is a statically typed language. The difference may be that q5 was written with performance as a primary goal but also this is really more of an apples and oranges comparison between WebGPU, backed by the new Metal or Vulkan GPU APIs, and OpenGL.
 
+### Changes in v2.8
+
 All q5 webgpu modules now use the "triangle-strip" topology because it's faster to have less data in the `Float32Array` that gets copied to the GPU's vertex buffer. Also no need to manually create an index buffer. I wish I had known about it from the start!
 
 https://shi-yan.github.io/webgpuunleashed/Basics/triangle_strips.html
