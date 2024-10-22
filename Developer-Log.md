@@ -17,11 +17,11 @@ Here's the updated results for the disc dots test, which I modified to draw a co
 
 <img width="1680" alt="Screenshot q5 WebGPU" src="https://github.com/user-attachments/assets/77c0fac4-a51f-43d4-83f8-bf925be84358">
 
-> Solid 60hz display rate with power to spare, just 67% processor usage.
+> Solid 60hz display rate with power to spare, just 67% processor usage. Uses HDR colors.
 
 <img width="723" alt="Screenshot Processing P3D" src="https://github.com/user-attachments/assets/882ba16a-c3f7-47a7-a730-c2082855ae95">
 
-> Java Processing console printing the frame rate of 17hz.
+> Java Processing console printing the frame rate of 17hz. Limited to SDR colors.
 
 This is unbelievable! I would've been hype about a 2x performance increase over Java Processing, but 5x is a dream come true. 😅
 
@@ -31,15 +31,15 @@ Other tests yield similar results, but more testing is needed to have a fuller p
 
 ### How?!
 
-Most programmers would expect that a Java program would run faster than an equivalent JavaScript program, since Java is a statically typed language. But this is really more of an apples and oranges comparison between WebGPU, backed by the new Metal or Vulkan GPU APIs and OpenGL.
+Most programmers would expect that a Java program would run faster than an equivalent JavaScript program, since Java is a statically typed language. But this is really more of an apples and oranges comparison between WebGPU, backed by the new Metal or Vulkan GPU APIs, and OpenGL.
 
-All q5 webgpu modules now use the "triangle-strip" topology because it's faster to have less data in the `Float32Array` that gets copied to the GPU's vertex buffer and also no need to manually create an index buffer. I wish I had known about it from the start!
+All q5 webgpu modules now use the "triangle-strip" topology because it's faster to have less data in the `Float32Array` that gets copied to the GPU's vertex buffer. Also no need to manually create an index buffer. I wish I had known about it from the start!
 
 https://shi-yan.github.io/webgpuunleashed/Basics/triangle_strips.html
 
 ## Refactoring for Optimal Code : October 11, 2024
 
-Writing code once and being done with it can be fine in some scenarios, but not if you want optimal code!
+Writing code once and being done with it can be fine in some scenarios, but not if you want optimal code! 🧼
 
 I've found that experimentation and A/B testing is the best way to learn what's good for performance in the WebGPU + JavaScript ecosystem, cause there's quite a lot of variables at play. Having a strong Computer Science background from my college courses at NYU has definitely helped, but just because something might seem like a better approach on paper doesn't guarantee it'll be better in practice.
 
