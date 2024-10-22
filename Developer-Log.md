@@ -15,9 +15,9 @@ Here's the updated results for the disc dots test, which I modified to draw a co
 4. Java Processing P2D [6 fps]
 5. p5.js WEBGL [4 fps]
 
-<img width="723" alt="Screenshot Processing P3D" src="https://github.com/user-attachments/assets/882ba16a-c3f7-47a7-a730-c2082855ae95">
-
 <img width="1680" alt="Screenshot q5 WebGPU" src="https://github.com/user-attachments/assets/77c0fac4-a51f-43d4-83f8-bf925be84358">
+
+<img width="723" alt="Screenshot Processing P3D" src="https://github.com/user-attachments/assets/882ba16a-c3f7-47a7-a730-c2082855ae95">
 
 https://aijs.io/editor?user=quinton-ashley&project=discDots
 
