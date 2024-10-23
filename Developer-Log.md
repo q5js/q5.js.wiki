@@ -42,7 +42,7 @@ In q5, I want the previous code example to display the image at it's actual size
 
 10 years ago it was okay for images to be displayed as if the pixel density of the canvas was always 1. But today, since most devices do have a pixel density of 2 or greater, it can even be a cause of confusion. One student on the p5play discord thought the `image` function was broken cause the assets they were trying to use were so high-res and their canvas was so small that p5.js only displayed a transparent part of the image within the bounds of the canvas.
 
-Since p5.js v1.8, images can have their own pixel density. Yet, I don't want to set image pixel density to 2 by default in q5, because like with canvas or graphics objects it'd require changing the image's width and height property values. That'd completely break backwards compatibility and make clipping subsections of the image more confusing.
+p5.js v1.8 introduced pixel density settings for images. Yet, I don't want to set image pixel density to 2 by default in q5, because like with canvas or graphics objects it'd require changing the image's width and height property values. That'd completely break backwards compatibility and make clipping subsections of the image more confusing.
 
 I simply want to have the default size the image is displayed at to match its actual size. So if the intended and actual display density is 2, a displayScale of 0.5 should be applied to counteract the pixel density 2x scaling of images.
 
