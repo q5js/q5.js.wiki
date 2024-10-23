@@ -2,7 +2,7 @@
 
 I propose a breaking change from p5.js for the `image` function when a display size (destination width and height) is not specified by the user.
 
-p5.js was created in 2013, back when only the most expensive phones had "retina" displays. But 10 years later, nearly every phone, tablet, laptop, and TV has a high pixel density.
+p5.js was created in 2013, back when only the most expensive phones had "retina" displays. But 10 years later, nearly every phone, tablet, laptop, and TV has a high pixel density display.
 
 If you don't know, [pixelDensity](https://p5js.org/reference/p5/pixelDensity/) is auto-set by p5.js to be the same as the [devicePixelRatio](https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio#examples). It's a ratio of the resolution in physical pixels to abstract CSS pixels for the current display device. This pixel scaling system enables developers to write one program that displays images at a consistent size relative to the canvas on screens with different pixel densities.
 
