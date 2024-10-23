@@ -1,12 +1,12 @@
-## Breaking change to how images are displayed : October 23, 2024
+## Changing the default display size for images : October 23, 2024
 
-p5.js was created in 2013, when the majority of computer monitors didn't have a high pixel density. But 10 years later, that's not the case and especially with mobile devices.
+I propose a breaking change that will only affect use of the `image` function when a display size (destination width and height) is not specified by the user.
 
-This breaking change will only affect use of the `image` function without specifying a destination width and height.
+p5.js was created in 2013, back when just the most expensive phones had "retina" displays. But 10 years later, nearly every phone, tablet, laptop, and TV has a high pixel density display.
 
-Firstly, if you don't know, [pixel density](https://p5js.org/reference/p5/pixelDensity/) is set by p5.js to be the same as the [display's density](https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio#examples) by default. This is a ratio of the resolution in physical pixels to the resolution in CSS pixels for the current display device. On my MacBook Air 2020 it's 2. So in this sketch when `createCanvas` is run, the actual size of the canvas is 264x264. All coordinates and dimensions in p5 are scaled by the pixel density.
+If you don't know, [pixel density](https://p5js.org/reference/p5/pixelDensity/) is auto-set by p5.js to be the same as the [devicePixelRatio](https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio#examples). It's a ratio of the resolution in physical pixels to abstract CSS pixels for the current display device. This pixel scaling system enables developers to write one program that displays images at a consistent size relative to the canvas on screens with different pixel densities.
 
-The result is consistent sizing across screens with different display densities.
+My MacBook Air 2020 has a display density of 2. So in the following sketch when `createCanvas` is run, the actual size of the 132x132 canvas is 264x264. All coordinates and dimensions in p5 are scaled by the pixel density.
 
 ```js
 let icon;
@@ -30,17 +30,33 @@ function setup() {
 }
 ```
 
-But note that if pixel density is 2 then p5.js displays images at double their actual size by default, they're effectively rendered as if pixel density was set to 1. This make images look low resolution (with soft details and jagged aliased edges) on lots of laptops and nearly every phone or tablet made in the last ten years.
+But note that if pixel density is 2, then p5.js displays images at double their actual size by default. Images are effectively rendered as if pixel density was set to 1. So while the rest of the sketch looks crisp, images can appear blurry with jagged aliased edges on modern displays.
 
 ![p5-image-function](https://github.com/user-attachments/assets/bf4a3f1e-e4cf-4644-899b-9e13c24348f8)
 
-While the problem can be fixed by providing a destination width and height to the `image` function or using `scale`, I'd like for this to be something that users don't really need to think about. In q5, I want the intended pixel density for displaying images to be 2 by default, and also allow users change it.
+While the problem can be fixed by providing a destination width and height to the `image` function or using `scale`, I'd like for this to be something that users don't need to worry about.
 
-I'd like for the same code run in q5 to display the image at it's actual size of 128x128, which is 64x64 in CSS pixels.
+In q5, I want the previous code example to display the image at it's actual size of 128x128, which is 64x64 in CSS pixels.
 
 ![q5-image-function](https://github.com/user-attachments/assets/8956ebfd-742c-4c5a-84e6-041e69e6f1c1)
 
-... to be continued
+10 years ago it was okay for images to be displayed as if the pixel density of the canvas was always 1. But today, since most devices do have a pixel density of 2 or greater, it's a cause of confusion. One student on the p5play discord even thought the `image` function was broken cause the assets they were using were so high res and their canvas was so small that p5.js only displayed a transparent part of the image within the bounds of the canvas.
+
+Since p5.js v1.8 images can have their own pixel density. Yet, I don't want to set image pixel density to 2 by default, because like with canvas or graphics objects it'd require changing the image's width and height property values. That'd completely break backwards compatibility and make clipping subsections of the image more confusing.
+
+I simply want to have the default size the image is displayed at to match its actual size. So if the intended and actual display density is 2, a displayScale of 0.5 will counteract the pixel density 2x scaling.
+
+| intended | actual | displayScale |
+|----------|--------|--------------|
+| 3        | 3      | 0.33         |
+| 3        | 2      | 0.66         |
+| 3        | 1      | 1            |
+| 2        | 2      | 0.5          |
+| 2        | 1      | 1            |
+| 1        | 2      | 1            |
+| 1        | 1      | 1            |
+
+
 
 ## q5.js WebGPU is now faster than Java Processing : October 21, 2024
 
