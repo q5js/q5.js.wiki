@@ -1,3 +1,47 @@
+## Breaking change to how images are displayed : October 23, 2024
+
+p5.js was created in 2013, when the majority of computer monitors didn't have a high pixel density. But 10 years later, that's not the case and especially with mobile devices.
+
+This breaking change will only affect use of the `image` function without specifying a destination width and height.
+
+Firstly, if you don't know, [pixel density](https://p5js.org/reference/p5/pixelDensity/) is set by p5.js to be the same as the [display's density](https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio#examples) by default. This is a ratio of the resolution in physical pixels to the resolution in CSS pixels for the current display device. On my MacBook Air 2020 it's 2. So in this sketch when `createCanvas` is run, the actual size of the canvas is 264x264. All coordinates and dimensions in p5 are scaled by the pixel density.
+
+The result is consistent sizing across screens with different display densities.
+
+```js
+let icon;
+
+function preload() {
+	icon = loadImage('https://q5js.org/q5js_icon.png');
+}
+
+function setup() {
+	createCanvas(132, 132);
+	background(0);
+
+	// position to draw the image is given
+	// but not a width and height
+	image(icon, 2, 2);
+
+	stroke(200);
+	noFill();
+	square(2, 2, 64);
+	square(2, 2, 128);
+}
+```
+
+But note that if pixel density is 2 then p5.js displays images at double their actual size by default, they're effectively rendered as if pixel density was set to 1. This make images look low resolution (with soft details and jagged aliased edges) on lots of laptops and nearly every phone or tablet made in the last ten years.
+
+![p5-image-function](https://github.com/user-attachments/assets/bf4a3f1e-e4cf-4644-899b-9e13c24348f8)
+
+While the problem can be fixed by providing a destination width and height to the `image` function or using `scale`, I'd like for this to be something that users don't really need to think about. In q5, I want the intended pixel density for displaying images to be 2 by default, and also allow users change it.
+
+I'd like for the same code run in q5 to display the image at it's actual size of 128x128, which is 64x64 in CSS pixels.
+
+![q5-image-function](https://github.com/user-attachments/assets/8956ebfd-742c-4c5a-84e6-041e69e6f1c1)
+
+... to be continued
+
 ## q5.js WebGPU is now faster than Java Processing : October 21, 2024
 
 I used to think p5's weaker performance compared to Java Processing was a good tradeoff for the ease of programming in JS and web share-ability. But now with q5 WebGPU, we can get the best of both worlds!
