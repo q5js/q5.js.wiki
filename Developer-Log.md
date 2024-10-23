@@ -1,10 +1,10 @@
 ## Changing the default display size for images : October 23, 2024
 
-I propose a breaking change that will only affect use of the `image` function when a display size (destination width and height) is not specified by the user.
+I propose a breaking change from p5.js for the `image` function when a display size (destination width and height) is not specified by the user.
 
-p5.js was created in 2013, back when just the most expensive phones had "retina" displays. But 10 years later, nearly every phone, tablet, laptop, and TV has a high pixel density display.
+p5.js was created in 2013, back when only the most expensive phones had "retina" displays. But 10 years later, nearly every phone, tablet, laptop, and TV has a high pixel density.
 
-If you don't know, [pixel density](https://p5js.org/reference/p5/pixelDensity/) is auto-set by p5.js to be the same as the [devicePixelRatio](https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio#examples). It's a ratio of the resolution in physical pixels to abstract CSS pixels for the current display device. This pixel scaling system enables developers to write one program that displays images at a consistent size relative to the canvas on screens with different pixel densities.
+If you don't know, [pixelDensity](https://p5js.org/reference/p5/pixelDensity/) is auto-set by p5.js to be the same as the [devicePixelRatio](https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio#examples). It's a ratio of the resolution in physical pixels to abstract CSS pixels for the current display device. This pixel scaling system enables developers to write one program that displays images at a consistent size relative to the canvas on screens with different pixel densities.
 
 My MacBook Air 2020 has a display density of 2. So in the following sketch when `createCanvas` is run, the actual size of the 132x132 canvas is 264x264. All coordinates and dimensions in p5 are scaled by the pixel density.
 
@@ -34,17 +34,17 @@ But note that if pixel density is 2, then p5.js displays images at double their 
 
 ![p5-image-function](https://github.com/user-attachments/assets/bf4a3f1e-e4cf-4644-899b-9e13c24348f8)
 
-While the problem can be fixed by providing a destination width and height to the `image` function or using `scale`, I'd like for this to be something that users don't need to worry about.
+While this issue can be fixed by providing a destination width and height to the `image` function or using `scale`, I'd like for this to be something that users don't need to worry about for every single image they use.
 
-In q5, I want the previous code example to display the image at it's actual size of 128x128, which is 64x64 in CSS pixels.
+In q5, I want the previous code example to display the image at it's actual size of 128x128, which at a devicePixelRatio of 2 is 64x64 in CSS pixels.
 
 ![q5-image-function](https://github.com/user-attachments/assets/8956ebfd-742c-4c5a-84e6-041e69e6f1c1)
 
-10 years ago it was okay for images to be displayed as if the pixel density of the canvas was always 1. But today, since most devices do have a pixel density of 2 or greater, it's a cause of confusion. One student on the p5play discord even thought the `image` function was broken cause the assets they were using were so high res and their canvas was so small that p5.js only displayed a transparent part of the image within the bounds of the canvas.
+10 years ago it was okay for images to be displayed as if the pixel density of the canvas was always 1. But today, since most devices do have a pixel density of 2 or greater, it can even be a cause of confusion. One student on the p5play discord thought the `image` function was broken cause the assets they were trying to use were so high-res and their canvas was so small that p5.js only displayed a transparent part of the image within the bounds of the canvas.
 
-Since p5.js v1.8 images can have their own pixel density. Yet, I don't want to set image pixel density to 2 by default, because like with canvas or graphics objects it'd require changing the image's width and height property values. That'd completely break backwards compatibility and make clipping subsections of the image more confusing.
+Since p5.js v1.8, images can have their own pixel density. Yet, I don't want to set image pixel density to 2 by default in q5, because like with canvas or graphics objects it'd require changing the image's width and height property values. That'd completely break backwards compatibility and make clipping subsections of the image more confusing.
 
-I simply want to have the default size the image is displayed at to match its actual size. So if the intended and actual display density is 2, a displayScale of 0.5 will counteract the pixel density 2x scaling.
+I simply want to have the default size the image is displayed at to match its actual size. So if the intended and actual display density is 2, a displayScale of 0.5 should be applied to counteract the pixel density 2x scaling of images.
 
 | intended | actual | displayScale |
 |----------|--------|--------------|
@@ -56,7 +56,45 @@ I simply want to have the default size the image is displayed at to match its ac
 | 1        | 2      | 1            |
 | 1        | 1      | 1            |
 
+This is not the final code, I'm still thinking of a better name for this function and the private properties it sets. Let me know what you think about it!
 
+```js
+$.imagePixelScale = (pd) => {
+	if (!pd) return $._imagePixelScale;
+	$._imageDisplayScale = pd == 1 ? 1 : (pd - $._pixelDensity + 1) / pd;
+	return ($._imagePixelScale = pd);
+};
+$.imagePixelScale(2);
+
+$.imageMode = (mode) => ($._imageMode = mode);
+$.image = (img, dx, dy, dw, dh, sx = 0, sy = 0, sw, sh) => {
+	if (!img) return;
+	let drawable = img?.canvas || img;
+	if (Q5._createNodeJSCanvas) {
+		drawable = drawable.context.canvas;
+	}
+
+	dw ??= (drawable.width || img.videoWidth) * $._imageDisplayScale;
+	dh ??= (drawable.height || img.videoHeight) * $._imageDisplayScale;
+	if ($._imageMode == 'center') {
+		dx -= dw * 0.5;
+		dy -= dh * 0.5;
+	}
+
+	// ...
+
+	let pd = img._pixelDensity || 1;
+	if (!sw) {
+		sw = drawable.width || drawable.videoWidth;
+	} else sw *= pd;
+	if (!sh) {
+		sh = drawable.height || drawable.videoHeight;
+	} else sh *= pd;
+	$.ctx.drawImage(drawable, sx * pd, sy * pd, sw, sh, dx, dy, dw, dh);
+
+    //...
+};
+```
 
 ## q5.js WebGPU is now faster than Java Processing : October 21, 2024
 
