@@ -52,8 +52,7 @@ To give a practical example, here's "Sprites with Images" from https://p5play.or
 
 Before and after! Note that latter example displays a high-res image at the same size that the low-res image was displayed at in the former example.
 
-<img width="519" alt="Screenshot 2024-10-23 at 19 00 11" src="https://github.com/user-attachments/assets/a5df615a-f130-44fb-82e3-0e06bce080e0">
-<img width="523" alt="Screenshot 2024-10-23 at 19 00 01" src="https://github.com/user-attachments/assets/26ae0192-47bc-4749-8ec7-893038b22cc9">
+<img width="1059" alt="Screenshot 2024-10-23 at 21 53 26" src="https://github.com/user-attachments/assets/fd71af79-8425-4adf-a586-650c66cdd666">
 
 Now that we've seen it there's no going back right?
 
