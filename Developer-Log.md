@@ -1,15 +1,21 @@
 ## Changing the default display size for images : October 23, 2024
 
-I'm currently implementing a breaking change from p5.js for the `image` function when a display size (destination width and height) is not specified by the user.
+With q5.js being a relatively new graphics library, there's an opportunity to make some changes from p5.js that'd break backwards compatibility, but are otherwise obvious improvements. Overall the Processing API is so well designed that I haven't felt a need to make many breaking changes. Yet, there is one thing that's always irked me: the default display size of images.
+
+I'm currently working on a new system for determining the display size of an image when it's undefined by the user.
 
 ```js
 // what size should the image be displayed at?
 image(img, x, y);
 ```
 
+### Context
+
 p5.js was created in 2013, back when only the most expensive phones had "retina" displays. But over a decade later, nearly every phone, tablet, laptop, and TV has a high pixel density display.
 
 If you don't know, [pixelDensity](https://p5js.org/reference/p5/pixelDensity/) is auto-set by p5.js to be the same as the [devicePixelRatio](https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio#examples). It's a ratio of the resolution in physical pixels to abstract CSS pixels for the current display device. This pixel scaling system enables a single program with hardcoded coordinates and dimension values to draw stuff at a consistent size, relative to the canvas, on screens with different pixel densities.
+
+### Example of the problem in p5
 
 For example, my MacBook Air 2020 has a display density of 2. So in the following sketch when `createCanvas` is run, the actual size of the 132x132 canvas is 264x264. All coordinates and dimensions in p5 are scaled by the pixel density.
 
@@ -45,6 +51,8 @@ Images displaying at double the size that users expect can cause confusion too. 
 
 Users can fix this issue by providing a destination width and height to the `image` function or using `scale`, but I don't want q5 users to have to worry about that.
 
+### The solution
+
 In q5, when the devicePixelRatio is 2, I want the previous code example to display the image at it's actual size of 128x128, so 64x64 in CSS pixels.
 
 ![q5-image-function](https://github.com/user-attachments/assets/8956ebfd-742c-4c5a-84e6-041e69e6f1c1)
@@ -62,6 +70,8 @@ View fullscreen: https://github.com/user-attachments/assets/fd71af79-8425-4adf-a
 Now that we've seen it there's no going back right?
 
 So how could this be implemented?
+
+### Proposed implementation
 
 p5.js v1.8 introduced pixel density settings for images. Yet, I don't want to set image pixel density to 2 by default in q5, because as with canvas or graphics objects, that would change the image's width and height property values. That'd completely break backwards compatibility and make clipping subsections of the image more confusing. Let's not mess with the image objects themselves.
 
