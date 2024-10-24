@@ -44,7 +44,22 @@ In q5, I want the previous code example to display the image at it's actual size
 
 p5.js v1.8 introduced pixel density settings for images. Yet, I don't want to set image pixel density to 2 by default in q5, because like with canvas or graphics objects it'd require changing the image's width and height property values. That'd completely break backwards compatibility and make clipping subsections of the image more confusing.
 
-I simply want to have the default size the image is displayed at to match its actual size. So if the intended and actual display density is 2, a displayScale of 0.5 should be applied to counteract the pixel density 2x scaling of images.
+In simple terms, want to have the default size the image is displayed at to match its actual size.
+
+To give a practical example, here's "Sprites with Images" from https://p5play.org/learn/sprite.html?page=2
+
+Before and after! Note that 
+
+<img width="519" alt="Screenshot 2024-10-23 at 19 00 11" src="https://github.com/user-attachments/assets/a5df615a-f130-44fb-82e3-0e06bce080e0">
+<img width="523" alt="Screenshot 2024-10-23 at 19 00 01" src="https://github.com/user-attachments/assets/26ae0192-47bc-4749-8ec7-893038b22cc9">
+
+There's no going back right? So how could this be implemented?
+
+There still needs to be an intended pixel density at which images are displayed at their actual size by default. As I said before, in p5.js this it's 1 but I want it to be 2 in q5. For backwards compatibility and future proofing, users should also be able to change this.
+
+If the intended and actual display density is 2, a displayScale of 0.5 should be applied to counteract the pixel density 2x scaling of images.
+
+Here's a little table with calculations for various configurations.
 
 | intended | actual | displayScale |
 |----------|--------|--------------|
@@ -56,7 +71,9 @@ I simply want to have the default size the image is displayed at to match its ac
 | 1        | 2      | 1            |
 | 1        | 1      | 1            |
 
-This is not the final code, I'm still thinking of a better name for this function and the private properties it sets. Let me know what you think about it!
+Below is a work in progress implementation, I'm still thinking of a better name for this function and the private properties it sets. I also would like to pre-calculate what the default display size of the image should be when it's loaded, not on a per `image` call basis.
+
+Let me know what you think about the idea!
 
 ```js
 $.imagePixelScale = (pd) => {
