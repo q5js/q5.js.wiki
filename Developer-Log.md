@@ -1,6 +1,6 @@
 ## Changing the default display size for images : October 23, 2024
 
-With q5.js being a relatively new graphics library, there's an opportunity to make some changes from p5.js that'd break backwards compatibility, but are otherwise obvious improvements. Overall the Processing API is so well designed that I haven't felt a need to make many breaking changes. Yet, there is one thing that's always irked me: the default display size of images.
+With q5.js being a new graphics library, there's an opportunity to make some changes that break backwards compatibility with p5.js, but are otherwise obvious improvements. Overall the Processing API is so well designed that I haven't felt a need to make breaking changes. Yet, there is one thing that's always irked me about p5: the default display size of images.
 
 I'm currently working on a new system for determining the display size of an image when it's undefined by the user.
 
@@ -13,11 +13,11 @@ image(img, x, y);
 
 p5.js was created in 2013, back when only the most expensive phones had "retina" displays. But over a decade later, nearly every phone, tablet, laptop, and TV has a high pixel density display.
 
-If you don't know, [pixelDensity](https://p5js.org/reference/p5/pixelDensity/) is auto-set by p5.js to be the same as the [devicePixelRatio](https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio#examples). It's a ratio of the resolution in physical pixels to abstract CSS pixels for the current display device. This pixel scaling system enables a single program with hardcoded coordinates and dimension values to draw stuff at a consistent size, relative to the canvas, on screens with different pixel densities.
+If you don't know, [pixelDensity](https://p5js.org/reference/p5/pixelDensity/) is auto-set by p5.js to be the same as the [devicePixelRatio](https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio#examples). It's a ratio of the resolution in physical pixels to abstract CSS pixels for the current display device. This pixel scaling system enables developers to write just a single program with hardcoded coordinates and dimension values, and it'll draw the stuff at a consistent size, relative to the canvas, on screens with different pixel densities. It's an elegant solution. So what's the problem?
 
-### Example of the problem in p5
+### The problem with default image sizing in p5
 
-For example, my MacBook Air 2020 has a display density of 2. So in the following sketch when `createCanvas` is run, the actual size of the 132x132 canvas is 264x264. All coordinates and dimensions in p5 are scaled by the pixel density.
+My MacBook Air 2020 has a display density of 2. So in the following sketch when `createCanvas` is run, the actual size of the 132x132 canvas is 264x264. All coordinates and dimensions in p5 are scaled by the pixel density.
 
 ```js
 let icon;
@@ -41,11 +41,11 @@ function setup() {
 }
 ```
 
-But note that if pixel density is 2, then p5.js displays images at double their actual size by default. Images are effectively rendered as if pixel density was set to 1. So while the rest of the sketch looks crisp, images can appear blurry with jagged aliased edges on modern displays.
+But note that if pixel density is 2, then p5.js displays images at double their actual size by default. Images are effectively rendered as if pixel density was set to 1. So while the rest of the sketch looks crisp, images by default appear blurry with jagged aliased edges on modern displays.
 
 ![p5-image-function](https://github.com/user-attachments/assets/bf4a3f1e-e4cf-4644-899b-9e13c24348f8)
 
-A decade ago it was fine for images to be displayed as if the pixel density of the canvas was always 1. But today, since most devices do have a pixel density of 2 or greater, it's not a good look.
+A decade ago it was fine for images to be displayed with the assumption that pixel density would be 1 or close to it. But today, since most devices do have a pixel density of 2 or greater, it's not a good look.
 
 Images displaying at double the size that users expect can cause confusion too. One student on the p5play discord thought the `image` function was broken cause the assets they were trying to use were so high-res and their canvas was so small that p5.js only displayed a transparent part of the image within the bounds of the canvas.
 
@@ -69,15 +69,15 @@ View fullscreen: https://github.com/user-attachments/assets/fd71af79-8425-4adf-a
 
 Now that we've seen it there's no going back right?
 
-So how could this be implemented?
-
-### Proposed implementation
+### Implementation
 
 p5.js v1.8 introduced pixel density settings for images. Yet, I don't want to set image pixel density to 2 by default in q5, because as with canvas or graphics objects, that would change the image's width and height property values. That'd completely break backwards compatibility and make clipping subsections of the image more confusing. Let's not mess with the image objects themselves.
 
-Instead, I'd like there to be an `imagePixelRatio(ratio)` function that specifies at what sketch pixel density will images be displayed at their actual size, when sizing is not specified. If that pixel ratio is 2 and the sketch pixel density is 2, a displayScale multiplier of 0.5 should be applied to counteract the 2x scaling of images caused by the pixel density scaling.
+Having the pixel density always be set to 1 would make sketches developed on screens with a pd of 2 or 3 appear too large on low-res screens with a pd of 1. That's the problem that the pixel density system solves, being able to write code once and have it displayed at the same relative size on screens with different pixel densities. 
 
-Let me know what you think about this idea!
+Images can't always be displayed at actual size by default because then they'd be displayed at different sizes relative to the canvas at different pixel densities. 
+
+Instead, I'd like there to be an `defaultImageScale` that effectively specifies what pixel density that images should display at by default. If the sketch pixel density is 2, a `defaultImageScale` multiplier of 0.5 should be applied to counteract the 2x scaling of images caused by the pixel density scaling. I'm making `defaultImageScale(scale)` a user facing function as future proofing, when we're all developing art for 8k displays and 16k VR headsets lol. I imagine today's users starting to learn q5 will simply accept whatever the default image display size is and won't need to use or know about this function.
 
 ## q5.js WebGPU is now faster than Java Processing : October 21, 2024
 
