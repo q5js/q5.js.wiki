@@ -3,6 +3,7 @@
 I'm currently implementing a breaking change from p5.js for the `image` function when a display size (destination width and height) is not specified by the user.
 
 ```js
+// what size should the image be displayed at?
 image(img, x, y);
 ```
 
