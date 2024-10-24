@@ -65,7 +65,7 @@ So how could this be implemented?
 
 p5.js v1.8 introduced pixel density settings for images. Yet, I don't want to set image pixel density to 2 by default in q5, because as with canvas or graphics objects, that would change the image's width and height property values. That'd completely break backwards compatibility and make clipping subsections of the image more confusing. Let's not mess with the image objects themselves.
 
-Instead, I'd like there to be a pixel ratio setting at which images will be displayed at their actual size by default. If that pixel ratio is 2 and the sketch' pixel density is 2, a displayScale multiplier of 0.5 should be applied to counteract the sketch' 2x scaling of images.
+Instead, I'd like there to be an `imagePixelRatio` setting at which images will be displayed at their actual size, when sizing is not specified. If that pixel ratio is 2 and the sketch' pixel density is 2, a displayScale multiplier of 0.5 should be applied to counteract the sketch' 2x scaling of images.
 
 Let me know what you think about this idea!
 
