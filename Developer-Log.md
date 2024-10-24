@@ -67,59 +67,7 @@ p5.js v1.8 introduced pixel density settings for images. Yet, I don't want to se
 
 Instead, I'd like there to be a pixel ratio setting at which images will be displayed at their actual size by default. If that pixel ratio is 2 and the sketch' pixel density is 2, a displayScale multiplier of 0.5 should be applied to counteract the sketch' 2x scaling of images.
 
-Here's a little table with calculations for various configurations.
-
-| pixel ratio at which images display at their actual size | the sketch' pixelDensity | displayScale |
-|----------|--------|--------------|
-| 3        | 3      | 0.33         |
-| 3        | 2      | 0.66         |
-| 3        | 1      | 1            |
-| 2        | 2      | 0.5          |
-| 2        | 1      | 1            |
-| 1        | 2      | 1            |
-| 1        | 1      | 1            |
-
-Below is a work in progress implementation. 
-
-Having this be a user facing function is a big problem, cause if I just keep this behind the scenes then we wouldn't have to give it a proper name! `imagePixelScale` is a terrible name. So what should be the name of the function and the props it creates? I'm struggling! I also want to pre-calculate what the default display size of the image should be when it's loaded, not on a per `image` function call basis. What should I name the props for those width and height values? Let me know!
-
-```js
-$.imagePixelScale = (pd) => {
-	if (!pd) return $._imagePixelScale;
-	$._imageDisplayScale = pd == 1 ? 1 : (pd - $._pixelDensity + 1) / pd;
-	return ($._imagePixelScale = pd);
-};
-$.imagePixelScale(2);
-
-$.imageMode = (mode) => ($._imageMode = mode);
-$.image = (img, dx, dy, dw, dh, sx = 0, sy = 0, sw, sh) => {
-	if (!img) return;
-	let drawable = img?.canvas || img;
-	if (Q5._createNodeJSCanvas) {
-		drawable = drawable.context.canvas;
-	}
-
-	dw ??= (drawable.width || img.videoWidth) * $._imageDisplayScale;
-	dh ??= (drawable.height || img.videoHeight) * $._imageDisplayScale;
-	if ($._imageMode == 'center') {
-		dx -= dw * 0.5;
-		dy -= dh * 0.5;
-	}
-
-	// ...
-
-	let pd = img._pixelDensity || 1;
-	if (!sw) {
-		sw = drawable.width || drawable.videoWidth;
-	} else sw *= pd;
-	if (!sh) {
-		sh = drawable.height || drawable.videoHeight;
-	} else sh *= pd;
-	$.ctx.drawImage(drawable, sx * pd, sy * pd, sw, sh, dx, dy, dw, dh);
-
-    //...
-};
-```
+Let me know what you think about this idea!
 
 ## q5.js WebGPU is now faster than Java Processing : October 21, 2024
 
