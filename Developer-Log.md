@@ -54,6 +54,8 @@ Before and after! Note that latter example displays a high-res image at the same
 
 <img width="1059" alt="Screenshot 2024-10-23 at 21 53 26" src="https://github.com/user-attachments/assets/fd71af79-8425-4adf-a586-650c66cdd666">
 
+View fullscreen: https://github.com/user-attachments/assets/fd71af79-8425-4adf-a586-650c66cdd666
+
 Now that we've seen it there's no going back right?
 
 So how could this be implemented? For backwards compatibility and future proofing, I'd like for users to be able to change the pixel ratio at which images will be displayed at their actual size by default. If that pixel ratio is 2 and the sketch' pixel density is 2, a displayScale multiplier of 0.5 should be applied to counteract the sketch' 2x scaling of images.
