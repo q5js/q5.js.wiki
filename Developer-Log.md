@@ -1,6 +1,10 @@
 ## Changing the default display size for images : October 23, 2024
 
-I propose a breaking change from p5.js for the `image` function when a display size (destination width and height) is not specified by the user.
+I'm currently implementing a breaking change from p5.js for the `image` function when a display size (destination width and height) is not specified by the user.
+
+```js
+image(img, x, y);
+```
 
 p5.js was created in 2013, back when only the most expensive phones had "retina" displays. But over a decade later, nearly every phone, tablet, laptop, and TV has a high pixel density display.
 
