@@ -55,9 +55,9 @@ Before and after! Note that latter example displays a high-res image at the same
 <img width="519" alt="Screenshot 2024-10-23 at 19 00 11" src="https://github.com/user-attachments/assets/a5df615a-f130-44fb-82e3-0e06bce080e0">
 <img width="523" alt="Screenshot 2024-10-23 at 19 00 01" src="https://github.com/user-attachments/assets/26ae0192-47bc-4749-8ec7-893038b22cc9">
 
-There's no going back right? So how could this be implemented?
+Now that we've seen it there's no going back right?
 
-For backwards compatibility and future proofing, I'd like for users to be able to change the pixel density at which images will be displayed at their actual size by default.
+So how could this be implemented? For backwards compatibility and future proofing, I'd like for users to be able to change the pixel density at which images will be displayed at their actual size by default.
 
 If the intended and pixel density is 2, a displayScale of 0.5 should be applied to counteract the pixel density 2x scaling of images.
 
@@ -73,7 +73,7 @@ Here's a little table with calculations for various configurations.
 | 1        | 2      | 1            |
 | 1        | 1      | 1            |
 
-Below is a work in progress implementation. What should I name the function and the props it creates? I also would like to pre-calculate what the default display size of the image should be when it's loaded, not on a per `image` call basis. What should I name the props for those width and height values? Let me know!
+Below is a work in progress implementation. What's should be the name of the function and the props it creates? I'm struggling! I also want to pre-calculate what the default display size of the image should be when it's loaded, not on a per `image` call basis. What should I name the props for those width and height values? Let me know!
 
 ```js
 $.image = (pd) => {
