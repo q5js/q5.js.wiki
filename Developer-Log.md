@@ -2,7 +2,7 @@
 
 I propose a breaking change from p5.js for the `image` function when a display size (destination width and height) is not specified by the user.
 
-p5.js was created in 2013, back when only the most expensive phones had "retina" displays. But 10 years later, nearly every phone, tablet, laptop, and TV has a high pixel density display.
+p5.js was created in 2013, back when only the most expensive phones had "retina" displays. But over a decade later, nearly every phone, tablet, laptop, and TV has a high pixel density display.
 
 If you don't know, [pixelDensity](https://p5js.org/reference/p5/pixelDensity/) is auto-set by p5.js to be the same as the [devicePixelRatio](https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio#examples). It's a ratio of the resolution in physical pixels to abstract CSS pixels for the current display device. This pixel scaling system enables developers to write one program that displays images at a consistent size relative to the canvas on screens with different pixel densities.
 
@@ -40,7 +40,7 @@ In q5, I want the previous code example to display the image at it's actual size
 
 ![q5-image-function](https://github.com/user-attachments/assets/8956ebfd-742c-4c5a-84e6-041e69e6f1c1)
 
-10 years ago it was fine for images to be displayed as if the pixel density of the canvas was always 1.
+A decade ago it was fine for images to be displayed as if the pixel density of the canvas was always 1.
 
 But today, since most devices do have a pixel density of 2 or greater, it's not a good default setting. It can even be a cause of confusion. One student on the p5play discord thought the `image` function was broken cause the assets they were trying to use were so high-res and their canvas was so small that p5.js only displayed a transparent part of the image within the bounds of the canvas.
 
@@ -57,13 +57,11 @@ Before and after! Note that latter example displays a high-res image at the same
 
 Now that we've seen it there's no going back right?
 
-So how could this be implemented? For backwards compatibility and future proofing, I'd like for users to be able to change the pixel density at which images will be displayed at their actual size by default.
-
-If the intended and pixel density is 2, a displayScale of 0.5 should be applied to counteract the pixel density 2x scaling of images.
+So how could this be implemented? For backwards compatibility and future proofing, I'd like for users to be able to change the pixel ratio at which images will be displayed at their actual size by default. If that pixel ratio is 2 and the sketch' pixel density is 2, a displayScale multiplier of 0.5 should be applied to counteract the sketch' 2x scaling of images.
 
 Here's a little table with calculations for various configurations.
 
-| intendedPD | pixelDensity | displayScale |
+| pixel ratio at which images display at their actual size | the sketch' pixelDensity | displayScale |
 |----------|--------|--------------|
 | 3        | 3      | 0.33         |
 | 3        | 2      | 0.66         |
@@ -73,7 +71,9 @@ Here's a little table with calculations for various configurations.
 | 1        | 2      | 1            |
 | 1        | 1      | 1            |
 
-Below is a work in progress implementation. `imagePixelScale` is a terrible name for the function I'm proposing. So what should be the name of the function and the props it creates? I'm struggling! I also want to pre-calculate what the default display size of the image should be when it's loaded, not on a per `image` call basis. What should I name the props for those width and height values? Let me know!
+Below is a work in progress implementation. 
+
+Having this be a user facing function is a big problem, cause if I just kept this as a behind the scenes setting then we wouldn't have to give it a proper name! Thankfully this is a function that hopefully no one will have to use or think about until 10 years from now when 8K TVs and 16K VR headsets are the norm lol. `imagePixelScale` is a terrible name. So what should be the name of the function and the props it creates? I'm struggling! I also want to pre-calculate what the default display size of the image should be when it's loaded, not on a per `image` call basis. What should I name the props for those width and height values? Let me know!
 
 ```js
 $.imagePixelScale = (pd) => {
