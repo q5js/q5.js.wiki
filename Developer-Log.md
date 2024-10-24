@@ -8,9 +8,9 @@ image(img, x, y);
 
 p5.js was created in 2013, back when only the most expensive phones had "retina" displays. But over a decade later, nearly every phone, tablet, laptop, and TV has a high pixel density display.
 
-If you don't know, [pixelDensity](https://p5js.org/reference/p5/pixelDensity/) is auto-set by p5.js to be the same as the [devicePixelRatio](https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio#examples). It's a ratio of the resolution in physical pixels to abstract CSS pixels for the current display device. This pixel scaling system enables a single program with hardcoded coordinates and dimension values to draw stuff at a consistent size relative to the canvas on screens with different pixel densities.
+If you don't know, [pixelDensity](https://p5js.org/reference/p5/pixelDensity/) is auto-set by p5.js to be the same as the [devicePixelRatio](https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio#examples). It's a ratio of the resolution in physical pixels to abstract CSS pixels for the current display device. This pixel scaling system enables a single program with hardcoded coordinates and dimension values to draw stuff at a consistent size, relative to the canvas, on screens with different pixel densities.
 
-My MacBook Air 2020 has a display density of 2. So in the following sketch when `createCanvas` is run, the actual size of the 132x132 canvas is 264x264. All coordinates and dimensions in p5 are scaled by the pixel density.
+For example, my MacBook Air 2020 has a display density of 2. So in the following sketch when `createCanvas` is run, the actual size of the 132x132 canvas is 264x264. All coordinates and dimensions in p5 are scaled by the pixel density.
 
 ```js
 let icon;
@@ -38,21 +38,19 @@ But note that if pixel density is 2, then p5.js displays images at double their 
 
 ![p5-image-function](https://github.com/user-attachments/assets/bf4a3f1e-e4cf-4644-899b-9e13c24348f8)
 
-While this issue can be fixed by providing a destination width and height to the `image` function or using `scale`, I'd like for this to be something that users don't need to worry about for every single image they use.
+A decade ago it was fine for images to be displayed as if the pixel density of the canvas was always 1. But today, since most devices do have a pixel density of 2 or greater, it's not a good look.
 
-In q5, I want the previous code example to display the image at it's actual size of 128x128, which at a devicePixelRatio of 2 is 64x64 in CSS pixels.
+Images displaying at double the size that users expect can cause confusion too. One student on the p5play discord thought the `image` function was broken cause the assets they were trying to use were so high-res and their canvas was so small that p5.js only displayed a transparent part of the image within the bounds of the canvas.
+
+Users can fix this issue by providing a destination width and height to the `image` function or using `scale`, but I don't want q5 users to have to worry about that.
+
+In q5, when the devicePixelRatio is 2, I want the previous code example to display the image at it's actual size of 128x128, so 64x64 in CSS pixels.
 
 ![q5-image-function](https://github.com/user-attachments/assets/8956ebfd-742c-4c5a-84e6-041e69e6f1c1)
 
-A decade ago it was fine for images to be displayed as if the pixel density of the canvas was always 1.
+Those edges look crisp when the image is displayed at its actual size.
 
-But today, since most devices do have a pixel density of 2 or greater, it's not a good default setting. It can even be a cause of confusion. One student on the p5play discord thought the `image` function was broken cause the assets they were trying to use were so high-res and their canvas was so small that p5.js only displayed a transparent part of the image within the bounds of the canvas.
-
-p5.js v1.8 introduced pixel density settings for images. Yet, I don't want to set image pixel density to 2 by default in q5, because like with canvas or graphics objects it changes the image's width and height property values. That'd completely break backwards compatibility and make clipping subsections of the image more confusing. Let's not mess with the image objects themselves.
-
-In simple terms, when pixel density is 2 I want images to be displayed at their actual size.
-
-To give a practical example, here's "Sprites with Images" from https://p5play.org/learn/sprite.html?page=2
+To give a more practical example, here's "Sprites with Images" from https://p5play.org/learn/sprite.html?page=2
 
 Before and after! Note that latter example displays a high-res image at the same size that the low-res image was displayed at in the former example.
 
@@ -62,7 +60,11 @@ View fullscreen: https://github.com/user-attachments/assets/fd71af79-8425-4adf-a
 
 Now that we've seen it there's no going back right?
 
-So how could this be implemented? For backwards compatibility and future proofing, I'd like for users to be able to change the pixel ratio at which images will be displayed at their actual size by default. If that pixel ratio is 2 and the sketch' pixel density is 2, a displayScale multiplier of 0.5 should be applied to counteract the sketch' 2x scaling of images.
+So how could this be implemented?
+
+p5.js v1.8 introduced pixel density settings for images. Yet, I don't want to set image pixel density to 2 by default in q5, because as with canvas or graphics objects, that would change the image's width and height property values. That'd completely break backwards compatibility and make clipping subsections of the image more confusing. Let's not mess with the image objects themselves.
+
+Instead, I'd like there to be a pixel ratio setting at which images will be displayed at their actual size by default. If that pixel ratio is 2 and the sketch' pixel density is 2, a displayScale multiplier of 0.5 should be applied to counteract the sketch' 2x scaling of images.
 
 Here's a little table with calculations for various configurations.
 
@@ -78,7 +80,7 @@ Here's a little table with calculations for various configurations.
 
 Below is a work in progress implementation. 
 
-Having this be a user facing function is a big problem, cause if I just kept this as a behind the scenes setting then we wouldn't have to give it a proper name! Thankfully this is a function that hopefully no one will have to use or think about until 10 years from now when 8K TVs and 16K VR headsets are the norm lol. `imagePixelScale` is a terrible name. So what should be the name of the function and the props it creates? I'm struggling! I also want to pre-calculate what the default display size of the image should be when it's loaded, not on a per `image` call basis. What should I name the props for those width and height values? Let me know!
+Having this be a user facing function is a big problem, cause if I just keep this behind the scenes then we wouldn't have to give it a proper name! `imagePixelScale` is a terrible name. So what should be the name of the function and the props it creates? I'm struggling! I also want to pre-calculate what the default display size of the image should be when it's loaded, not on a per `image` function call basis. What should I name the props for those width and height values? Let me know!
 
 ```js
 $.imagePixelScale = (pd) => {
