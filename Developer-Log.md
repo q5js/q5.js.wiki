@@ -71,9 +71,7 @@ Here's a little table with calculations for various configurations.
 | 1        | 2      | 1            |
 | 1        | 1      | 1            |
 
-Below is a work in progress implementation, I'm still thinking of a better name for this function and the private properties it sets. I also would like to pre-calculate what the default display size of the image should be when it's loaded, not on a per `image` call basis.
-
-Let me know what you think about the idea!
+Below is a work in progress implementation. What should I name the function and the props it creates? I also would like to pre-calculate what the default display size of the image should be when it's loaded, not on a per `image` call basis. What should I name the props for those width and height values? Let me know!
 
 ```js
 $.imagePixelScale = (pd) => {
