@@ -40,28 +40,30 @@ In q5, I want the previous code example to display the image at it's actual size
 
 ![q5-image-function](https://github.com/user-attachments/assets/8956ebfd-742c-4c5a-84e6-041e69e6f1c1)
 
-10 years ago it was okay for images to be displayed as if the pixel density of the canvas was always 1. But today, since most devices do have a pixel density of 2 or greater, it can even be a cause of confusion. One student on the p5play discord thought the `image` function was broken cause the assets they were trying to use were so high-res and their canvas was so small that p5.js only displayed a transparent part of the image within the bounds of the canvas.
+10 years ago it was fine for images to be displayed as if the pixel density of the canvas was always 1.
 
-p5.js v1.8 introduced pixel density settings for images. Yet, I don't want to set image pixel density to 2 by default in q5, because like with canvas or graphics objects it'd require changing the image's width and height property values. That'd completely break backwards compatibility and make clipping subsections of the image more confusing.
+But today, since most devices do have a pixel density of 2 or greater, it's not a good default setting. It can even be a cause of confusion. One student on the p5play discord thought the `image` function was broken cause the assets they were trying to use were so high-res and their canvas was so small that p5.js only displayed a transparent part of the image within the bounds of the canvas.
 
-In simple terms, want to have the default size the image is displayed at to match its actual size.
+p5.js v1.8 introduced pixel density settings for images. Yet, I don't want to set image pixel density to 2 by default in q5, because like with canvas or graphics objects it changes the image's width and height property values. That'd completely break backwards compatibility and make clipping subsections of the image more confusing. Let's not mess with the image objects themselves.
+
+In simple terms, when pixel density is 2 I want images to be displayed at their actual size.
 
 To give a practical example, here's "Sprites with Images" from https://p5play.org/learn/sprite.html?page=2
 
-Before and after! Note that 
+Before and after! Note that latter example displays a high-res image at the same size that the low-res image was displayed at in the former example.
 
 <img width="519" alt="Screenshot 2024-10-23 at 19 00 11" src="https://github.com/user-attachments/assets/a5df615a-f130-44fb-82e3-0e06bce080e0">
 <img width="523" alt="Screenshot 2024-10-23 at 19 00 01" src="https://github.com/user-attachments/assets/26ae0192-47bc-4749-8ec7-893038b22cc9">
 
 There's no going back right? So how could this be implemented?
 
-There still needs to be an intended pixel density at which images are displayed at their actual size by default. As I said before, in p5.js this it's 1 but I want it to be 2 in q5. For backwards compatibility and future proofing, users should also be able to change this.
+For backwards compatibility and future proofing, I'd like for users to be able to change the pixel density at which images will be displayed at their actual size by default.
 
-If the intended and actual display density is 2, a displayScale of 0.5 should be applied to counteract the pixel density 2x scaling of images.
+If the intended and pixel density is 2, a displayScale of 0.5 should be applied to counteract the pixel density 2x scaling of images.
 
 Here's a little table with calculations for various configurations.
 
-| intended | actual | displayScale |
+| intendedPD | pixelDensity | displayScale |
 |----------|--------|--------------|
 | 3        | 3      | 0.33         |
 | 3        | 2      | 0.66         |
@@ -74,7 +76,7 @@ Here's a little table with calculations for various configurations.
 Below is a work in progress implementation. What should I name the function and the props it creates? I also would like to pre-calculate what the default display size of the image should be when it's loaded, not on a per `image` call basis. What should I name the props for those width and height values? Let me know!
 
 ```js
-$.imagePixelScale = (pd) => {
+$.image = (pd) => {
 	if (!pd) return $._imagePixelScale;
 	$._imageDisplayScale = pd == 1 ? 1 : (pd - $._pixelDensity + 1) / pd;
 	return ($._imagePixelScale = pd);
