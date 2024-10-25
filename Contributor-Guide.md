@@ -164,7 +164,7 @@ Take a look at p5's incorrect JSDoc formatting too. `@example` should be used to
 
 Look back at the frame rate example with the calculations intended to decrease the frame rate, but they don't make a difference on today's high-end computers. Try to avoid writing examples like this that are hardware dependent.
 
-Here's the `frameRate` JSDoc as an example of proper formatting in q5.d.ts.
+Here's q5's `frameRate` JSDoc as an example of proper formatting in q5.d.ts.
 
 ```js
   /** ⭐️
