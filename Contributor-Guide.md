@@ -4,7 +4,7 @@ This guide is intended for people that want to contribute to the development of 
 
 The website you're currently on is called GitHub, it was created for people to share and collaborate on coding projects, often called "repos" (short for repositories).
 
-The easiest way to contribute to q5, or any other repo on GitHub, is by creating a GitHub account and edit files directly on this site.
+The easiest way to contribute to q5, or any other repo on GitHub, is by creating a GitHub account and editing files directly on this site.
 
 ## Contributing to q5's Documentation
 
@@ -24,7 +24,7 @@ Firstly, on p5js.org nearly every reference page example uses a canvas with a si
 
 Secondly, p5 examples are often too long. The primary purpose of the mini examples should be to provide a visual aid for the JSDoc description and simplest possible use case of the function or variable being described.
 
-Yet, look at this p5 example for `redraw`. Notice how there's so many comments verbosely explaining what all the other functions do. This would be like if you looked in a dictionary and each word had recursive definitions for all the words included in a word's definition! With @Tezumie's mini editor, users can hover over a function to see its documentation. We'll also add a footnote after examples with links to documentation for the q5 functions and variables used in each example. What value then do comments like "Turn off the draw loop." and "Draw a circle." provide? Each documentation page is not a demo that needs to stand on its own.
+Yet, look at this p5 example for `redraw`. Notice how there's so many comments verbosely explaining what all the other functions do. This would be like if you looked in a dictionary and each word had recursive definitions for all the words included in a word's definition! With @Tezumie's mini editor, users can hover over a function to see its documentation. We'll also add a footnote after each example with links to documentation for the q5 functions and variables used. What value then would comments like "Turn off the draw loop." and "Draw a circle." provide? Each documentation page is not a stand-alone demo.
 
 ```js
 // Double-click the canvas to move the circle.
@@ -61,7 +61,7 @@ function doubleClicked() {
 Here are some guidelines on how to write example code for the q5 documentation. These are some of the same strategies I used on p5play.org/learn
 
 - keep things short and simple (9 lines or less)
-- avoid defining a `setup` function
+- avoid defining a `setup` function, use `createCanvas` to start the sketch or only write a `draw` function
 - avoid using and declaring variables
 - don't add comments or use `describe` in the code, all explanations should be given in the JSDoc
 - require only the simplest user interactions (moving the mouse, pressing left mouse button, or pressing the space key)
@@ -192,7 +192,7 @@ When contributing example code to the q5 documentation consider how one example 
 
 ## Local Development
 
-Most professional developers will download repos to their own computer to edit them "locally". Local development enables you to edit files using an editor app that you can customize based on your own personal preferences and needs.
+All you need is a GitHub account to edit files on this site right in your web browser. Yet, most professional developers will download repos to their own computer to edit them "locally". Local development enables you to edit files using an editor app like Visual Studio Code that you can customize based on your own personal preferences and needs.
 
 GitHub uses a program called Git, which keeps track of changes to a repo's files each time a "commit" is "pushed". This enables developers to edit a repo and then easily download, "pull", changes from other developers working on the same project.
 
