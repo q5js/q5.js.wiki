@@ -6,30 +6,29 @@ In **q5**, existing p5 2D sketches that use `setup` and `draw` don't require mod
 
 ```js
 new Q5();
-createCanvas(100, 100);
+createCanvas(200, 200);
 
 noStroke();
-let c = color(0, 126, 255, 102);
-fill(c);
-rect(15, 15, 35, 70);
+fill(0, 126, 255, 102);
+rect(50, 50, 100, 100);
 ```
 
 This is great because you don't have to declare variables on the file level and then define them in `preload` or `setup`. You can declare and define them at the same time!
 
 ```js
 new Q5();
-createCanvas(100, 100);
+createCanvas(200, 200);
 
 let cow = loadImage('cow.png');
-
-preload();
 
 function setup() {
   image(cow, 0, 0);
 }
 ```
 
-Note that if you use `loadImage` on the file level, q5 will wait to run `setup` and `draw` until the image loads. Optionally if you forgo defining `preload`, you can run it to signify that the sketch can start once loading is complete. Otherwise q5 will auto-start the sketch after 32ms of delay, this ensures code after `new Q5()` is run before the sketch starts.
+Note that if you use `loadImage` on the file level, q5 will wait to run `setup` and `draw` until the image loads.
+
+Optionally if you forgo defining `preload`, you can run it to signify that the sketch can start once loading is complete. Otherwise q5 will auto-start the sketch after 32ms of delay, this ensures code after `new Q5()` is run before the sketch starts.
 
 ## q5-webgpu : Top-Level Global Mode
 
