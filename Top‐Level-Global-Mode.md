@@ -6,6 +6,7 @@ In **q5**, existing p5 2D sketches that use `setup` and `draw` don't require mod
 
 ```js
 new Q5();
+createCanvas(100, 100);
 
 noStroke();
 let c = color(0, 126, 255, 102);
@@ -17,6 +18,7 @@ This is great because you don't have to declare variables on the file level and 
 
 ```js
 new Q5();
+createCanvas(100, 100);
 
 let cow = loadImage('cow.png');
 
