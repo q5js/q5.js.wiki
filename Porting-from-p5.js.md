@@ -4,18 +4,18 @@ Yet, q5 does not aim to be fully backwards compatible with the p5 or Processing 
 
 Here's how q5 is different:
 
-- `createCanvas` must be run before any rendering functions are called. Unlike in p5, it can be run anytime after a `Q5` instance is created, even in `preload`. If `noCanvas` isn't run before the draw loop starts, then q5 will run `createCanvas(100, 100)` automatically.
+- `createCanvas` should be called right after a `new Q5()` instance is created, before any rendering functions are used. If a canvas is not created by the user and `noCanvas` isn't run before the draw loop starts, then q5 will create a 200x200 canvas automatically.
 - `fill`, `stroke`, and `background` can accept any CSS color string.
-- `color` function only accepts numeric input, hex, and common named colors. It doesn't parse strings like `color('hsl(160, 100%, 50%)')`.
-- `colorMode` supports 'rgb', 'srgb', and 'oklch'. Other color modes, like hsv, are outdated.
-- `red`, `green`, and `blue` functions were removed, in q5 color components like `color.r` (red) are accessible on color objects which is more idiomatic to JavaScript.
+- `color` function only parses numeric input, hex, and common named colors. It doesn't parse strings like `color('hsl(160, 100%, 50%)')`.
+- `colorMode` supports 'rgb', 'srgb', and 'oklch'. Other color modes, like hsv, are outdated and have been superseded by oklch.
+- `red`, `green`, and `blue` functions were removed. In q5, color components like `color.r` (red) are accessible on color objects, which is more idiomatic to JavaScript.
 - `noise` function's default noise algorithm is perlin noise. p5's default noise is called "blocky" noise in q5 and using it requires loading the src/q5-noisier.js module.
 - `tint` doesn't change the opacity of an image, instead the tint's alpha value specifies how strong the tint should be. To dynamically change the opacity of anything drawn to the canvas, use `opacity(globalAlpha)`.
-- `image.trim()` is a new function that removes transparent pixels from the edges of an image. In p5 `trim(str)` removes whitespace from strings, use JavaScript's `string.trim()` for that in q5.
+- `image.trim()` is a new q5 function that removes transparent pixels from the edges of an image. In p5 `trim(str)` removes whitespace from strings, use JavaScript's `string.trim()` for that in q5.
 - `image.copy()` creates a copy of an image, same as calling `image.get()` with no parameters.
 - `inset`/`image.inset` is equivalent to `copy`/`image.copy` in p5. It can be used to create detail insets, displaying a subsection of an image at a larger scale.
 - `createImage`, `loadImage`, and `createGraphics`: as a last parameter to these functions, `opt` (options) object, users can specify canvas context attributes for an image or graphic. `opt.alpha` is set to true by default.
-- `loadImage` and other loading functions don't support a failure callback. If an asset fails to load, q5 will simply throw an error. A backup asset could then be lazy loaded with a check for if the intended asset loaded or not.
+- `loadImage` and other loading functions don't support a failure callback. If an asset fails to load, q5 will simply throw an error. Your sketch probably shouldn't run if it can't load its assets. Alternatively, you can check for if the intended asset loaded or not in setup and lazy load a backup asset.
 - `log` in q5 is a shortcut for `console.log`, not `Math.log`.
 
 Q5 WebGPU renderer differences:
