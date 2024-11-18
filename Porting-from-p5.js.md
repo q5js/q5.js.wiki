@@ -16,6 +16,7 @@ Here's how q5 is different:
 - `inset`/`image.inset` is equivalent to `copy`/`image.copy` in p5. It can be used to create detail insets, displaying a subsection of an image at a larger scale.
 - `createImage`, `loadImage`, and `createGraphics`: as a last parameter to these functions, `opt` (options) object, users can specify canvas context attributes for an image or graphic. `opt.alpha` is set to true by default.
 - `loadImage` and other loading functions don't support a failure callback. If an asset fails to load, q5 will simply throw an error. Your sketch probably shouldn't run if it can't load its assets. Alternatively, you can check for if the intended asset loaded or not in setup and lazy load a backup asset.
+- `image.pixelDensity` is not a function, q5 images can have a pixelDensity but it must be set in the options object when the image is created or loaded
 - `log` in q5 is a shortcut for `console.log`, not `Math.log`.
 
 q5 WebGPU renderer differences:
@@ -30,4 +31,3 @@ Not implemented in q5:
 - `isKeyPressed` alias for `keyIsPressed` (which is implemented in q5)
 - `focused` not implemented correctly in p5 as of v1.11 (it doesn't get updated after the sketch starts), use `document.hasFocus()` instead.
 - `saveGif` see [issue 84](https://github.com/q5js/q5.js/issues/84)
-- `image.pixelDensity` q5 images can have a pixelDensity but it must be set when the image is created and can not be changed since that functionality would overcomplicate q5's implementation
