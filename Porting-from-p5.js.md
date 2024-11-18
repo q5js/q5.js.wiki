@@ -18,9 +18,14 @@ Here's how q5 is different:
 - `loadImage` and other loading functions don't support a failure callback. If an asset fails to load, q5 will simply throw an error. Your sketch probably shouldn't run if it can't load its assets. Alternatively, you can check for if the intended asset loaded or not in setup and lazy load a backup asset.
 - `log` in q5 is a shortcut for `console.log`, not `Math.log`.
 
-Q5 WebGPU renderer differences:
+q5 WebGPU renderer differences:
 
 - The default color mode is RGB in 0-1 "float" format: `colorMode(RGB, 1)`.
 - The origin of the canvas (0, 0) is in the center, not the top left.
 - Mouse and touch coordinates correspond to canvas pixels.
 - For now, strokes are only implemented for the `point`, `line`, and `textImage` functions.
+
+Not implemented in q5:
+
+- `focused` not implemented correctly in p5 as of v1.11 (it doesn't get updated after the sketch starts), use `document.hasFocus()` instead.
+- `saveGif` see issue #84
