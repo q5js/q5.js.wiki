@@ -28,4 +28,4 @@ q5 WebGPU renderer differences:
 Not implemented in q5:
 
 - `focused` not implemented correctly in p5 as of v1.11 (it doesn't get updated after the sketch starts), use `document.hasFocus()` instead.
-- `saveGif` see issue [84](https://github.com/q5js/q5.js/issues/84)
+- `saveGif` see [issue 84](https://github.com/q5js/q5.js/issues/84)
