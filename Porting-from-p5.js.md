@@ -24,7 +24,7 @@ Yet, q5 does not aim to be fully backwards compatible with the p5 or Processing 
 - The default color mode is RGB in 0-1 "float" format: `colorMode(RGB, 1)`.
 - The origin of the canvas (0, 0) is in the center, not the top left.
 - Mouse and touch coordinates correspond to canvas pixels.
-- For now, strokes are only implemented for the `point`, `line`, and `textImage` functions.
+- strokes are implemented but stroke style can't be changed, `strokeMode` is shimmed
 
 ## Not implemented in q5
 
