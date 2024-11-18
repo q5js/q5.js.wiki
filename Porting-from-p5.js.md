@@ -28,6 +28,6 @@ q5 WebGPU renderer differences:
 
 Not implemented in q5:
 
-- `isKeyPressed` alias for `keyIsPressed` (which is implemented in q5)
-- `focused` not implemented correctly in p5 as of v1.11 (it doesn't get updated after the sketch starts), use `document.hasFocus()` instead.
-- `saveGif` see [issue 84](https://github.com/q5js/q5.js/issues/84)
+- `isKeyPressed` alias for `keyIsPressed`, in p5's source code there's a comment next to it that just says "khan". I'm not sure why it exists, perhaps it was misnamed in the initial versions of p5 and was kept for backwards compatibility.
+- `focused` boolean not implemented correctly in p5 as of v1.11 (it doesn't get updated after the sketch starts), use `document.hasFocus()` instead.
+- `saveGif()` see [issue 84](https://github.com/q5js/q5.js/issues/84)
