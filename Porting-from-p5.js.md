@@ -30,3 +30,4 @@ Not implemented in q5:
 - `isKeyPressed` alias for `keyIsPressed` (which is implemented in q5)
 - `focused` not implemented correctly in p5 as of v1.11 (it doesn't get updated after the sketch starts), use `document.hasFocus()` instead.
 - `saveGif` see [issue 84](https://github.com/q5js/q5.js/issues/84)
+- `image.pixelDensity` q5 images can have a pixelDensity but it must be set when the image is created and can not be changed since that functionality would overcomplicate q5's implementation
