@@ -30,4 +30,7 @@ Yet, q5 does not aim to be fully backwards compatible with the p5 or Processing 
 
 - `isKeyPressed` alias for `keyIsPressed`, in p5's source code there's a comment next to it that just says "khan". I'm not sure why it exists, perhaps it was misnamed in the initial versions of p5 and was kept for backwards compatibility.
 - `focused` boolean not implemented correctly in p5 as of v1.11 (it doesn't get updated after the sketch starts), use `document.hasFocus()` instead.
+- `image.blend` instead use a graphics object to set `blendMode` and draw an image on top of another image
+- `saveFrames` p5's implementation of this function is terribly slow, by their own admission it's so bad that it can crash browsers if not severely limited. Use `saveCanvas` each draw call to save frames as image files instead.
 - `saveGif()` see [issue 84](https://github.com/q5js/q5.js/issues/84)
+
