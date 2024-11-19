@@ -27,10 +27,6 @@ Yet, q5 does not aim to be fully backwards compatible with the p5 or Processing 
 - Mouse and touch coordinates correspond to canvas pixels.
 - strokes are implemented but `strokeJoin` is shimmed
 
-## Internal differences
-
-- `_angleMode` stores either 0 for radians or 1 for degrees, using numbers instead of strings improves the performance of angle mode checks.
-
 ## Not implemented in q5
 
 - `isKeyPressed` alias for `keyIsPressed`, in p5's source code there's a comment next to it that just says "khan". I'm not sure why it exists, perhaps it was misnamed in the initial versions of p5 and was kept for backwards compatibility.
