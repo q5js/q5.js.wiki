@@ -11,7 +11,7 @@ Yet, q5 does not aim to be fully backwards compatible with the p5 or Processing 
 - `red`, `green`, and `blue` functions were removed. In q5, color components like `color.r` (red) are accessible on color objects, which is more idiomatic to JavaScript.
 - `noise` function's default noise algorithm is perlin noise. p5's default noise is called "blocky" noise in q5 and using it requires loading the src/q5-noisier.js module.
 - `tint` doesn't change the opacity of an image, instead the tint's alpha value specifies how strong the tint should be, which is more intuitive. To dynamically change the opacity of anything drawn to the canvas, use `opacity(globalAlpha)`.
-- `image` function displays images at their actual size when pixel density is 2 by default (no width and height specified). This ensures that images look crisp on displays with high pixel density.
+- `image` function displays images at their actual size when pixel density is 2 by default, when no width and height specified as input parameters. This ensures that images look crisp on displays with high pixel density. Run `defaultImageScale(1)` to match p5.js.
 - `image.trim()` is a new q5 function that removes transparent pixels from the edges of an image. In p5 `trim(str)` removes whitespace from strings, use JavaScript's `string.trim()` for that in q5.
 - `image.copy()` creates a copy of an image, same as calling `image.get()` with no parameters.
 - `inset`/`image.inset` is equivalent to `copy`/`image.copy` in p5. It can be used to create detail insets, displaying a subsection of an image at a larger scale.
