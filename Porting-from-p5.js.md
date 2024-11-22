@@ -2,7 +2,7 @@ If you're already familiar with p5.js, you'll find yourself right at home with q
 
 Yet, q5 does not aim to be fully backwards compatible with the p5 or Processing Java APIs.
 
-## Differences between q5 and p5
+## Differences between q5 (q2d) and p5 (P2D)
 
 - `createCanvas` should be called right after a `new Q5()` instance is created, before any rendering functions are used. If a canvas is not created by the user and `noCanvas` isn't run before the draw loop starts, then q5 will create a 200x200 canvas automatically.
 - `fill`, `stroke`, and `background` can accept any CSS color string.
@@ -19,13 +19,6 @@ Yet, q5 does not aim to be fully backwards compatible with the p5 or Processing 
 - `loadImage` and other loading functions don't support a failure callback. If an asset fails to load, q5 will simply throw an error. Your sketch probably shouldn't run if it can't load its assets. Alternatively, you can check for if the intended asset loaded or not in setup and lazy load a backup asset.
 - `image.pixelDensity` is not a function, q5 images can have a pixelDensity but it must be set in the options object when the image is created or loaded.
 - `log` in q5 is a shortcut for `console.log`, not `Math.log`.
-
-## q5 WebGPU renderer differences
-
-- The default color mode is RGB in 0-1 "float" format: `colorMode(RGB, 1)`.
-- The origin of the canvas (0, 0) is in the center, not the top left.
-- Mouse and touch coordinates correspond to canvas pixels.
-- strokes are implemented but `strokeJoin` is shimmed
 
 ## Not implemented in q5
 
