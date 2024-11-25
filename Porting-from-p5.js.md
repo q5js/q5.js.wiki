@@ -4,7 +4,7 @@ Yet, q5 does not aim to be fully backwards compatible with the p5 or Java Proces
 
 p5.js was created in 2015, when the Java programming language was at its peak in popularity. Notably p5.dom and p5.sound are packed with Java-style abstractions over vanilla JavaScript that mostly exist to make web development easier for Java developers.
 
-Now that JavaScript is the most popular programming language, we took a Web Technologies first approach with q5. 
+Now that JavaScript is the most popular programming language, we took a Web Technologies first approach with q5. In cases where abstractions offer similar ease of use but actually hinder users ability to learn about JS/CSS/HTML, they've been removed or only included for backwards compatibility and marked as deprecated.
 
 ## Differences between q5 (q2d) and p5 (P2D)
 
@@ -12,6 +12,7 @@ Now that JavaScript is the most popular programming language, we took a Web Tech
 - `fill`, `stroke`, and `background` can accept any CSS color string.
 - `color` function only parses numeric input, hex, and common named colors. It doesn't parse strings like `color('hsl(160, 100%, 50%)')`.
 - `colorMode` supports 'rgb', 'srgb', and 'oklch'. Other color modes, like hsv, are outdated and have been superseded by oklch.
+- `red`, `green`, and `blue` functions are deprecated. Colors are JS objects and their components can be accessed as properties like `myColor.red`, which is more idiomatic to JS.
 - `noise` function's default noise algorithm is perlin noise. p5's default noise is called "blocky" noise in q5 and using it requires loading the src/q5-noisier.js module.
 - `tint` doesn't change the opacity of an image, instead the tint's alpha value specifies how strong the tint should be, which is more intuitive. To dynamically change the opacity of anything drawn to the canvas, use `opacity(globalAlpha)`.
 - `image` function displays images at their actual size when pixel density is 2 by default, when no width and height specified as input parameters. This ensures that images look crisp on displays with high pixel density. Run `defaultImageScale(1)` to match p5.js.
