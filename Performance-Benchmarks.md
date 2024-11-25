@@ -1,12 +1,13 @@
 See the [Developer Log](https://github.com/q5js/q5.js/wiki/Developer-Log) for performance testing of the q5 WebGPU renderer.
 
-The following benchmarks are generated with Google Chrome 120, on a MacBook Air M1 2020. q5.js v1.9.3 vs p5.js v1.9.0.
+The following benchmarks are generated with Google Chrome 120, on a MacBook Air M1 2020. q5.js v2.10 vs p5.js v1.11.
 
 Less time (milliseconds) is better.
 
-| Task                                              | p5.js | q5.js |
-| ------------------------------------------------- | ----- | ----- |
-| Generate 10,000 random colors with `color(r,g,b)` | 33ms  | 3ms   |
+| Task                                              | p5.js  | q5.js |
+| ------------------------------------------------- | ------ | ----- |
+| Drawing 1000 tinted images using the same tint    | 7000ms | 12ms  |
+| Generate 10,000 random colors with `color(r,g,b)` | 33ms   | 3ms   |
 
 ## Older Benchmarks
 
