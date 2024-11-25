@@ -6,7 +6,7 @@ Less time (milliseconds) is better.
 
 | Task                                              | p5.js  | q5.js |
 | ------------------------------------------------- | ------ | ----- |
-| Drawing 1000 tinted images using the same tint    | 7000ms | 12ms  |
+| Draw 1000 tinted images using the same tint       | 7000ms | 12ms  |
 | Generate 10,000 random colors with `color(r,g,b)` | 33ms   | 3ms   |
 
 ## Older Benchmarks
