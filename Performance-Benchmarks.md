@@ -1,4 +1,4 @@
-See the Developer Log for performance testing of the q5 WebGPU renderer.
+See the [Developer Log](https://github.com/q5js/q5.js/wiki/Developer-Log) for performance testing of the q5 WebGPU renderer.
 
 The following benchmarks are generated with Google Chrome 120, on a MacBook Air M1 2020. q5.js v1.9.3 vs p5.js v1.9.0.
 
