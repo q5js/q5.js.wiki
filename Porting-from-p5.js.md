@@ -4,7 +4,7 @@ Yet, q5 does not aim to be fully backwards compatible with the p5 or Java Proces
 
 p5.js was created in 2015, when the Java programming language was at its peak in popularity. Notably p5.dom and p5.sound are packed with Java-style abstractions over vanilla JavaScript that mostly exist to make web development easier for Java developers.
 
-Now that JavaScript is the most popular programming language, we took a Web Technologies first approach with q5. We assume that q5 users either want to learn about programming in general or specifically want to learn about web development. Java-style abstractions have been deprecated or removed in favor of using native APIs directly or abstractions that are idiomatic to modern JavaScript.
+Now that JavaScript is the most popular programming language, we took a Web Technologies first approach with q5. We assume that q5 users either want to learn about programming in general or specifically want to learn about JS+CSS+HTML. Java-style abstractions have been deprecated or removed in favor of using native APIs directly or abstractions that are idiomatic to modern JavaScript.
 
 ## Differences between q5 (q2d) and p5 (P2D)
 
