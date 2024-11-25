@@ -12,7 +12,7 @@ Now that JavaScript is the most popular programming language, we took a Web Tech
 - `fill`, `stroke`, and `background` can accept any CSS color string.
 - `color` function only parses numeric input, hex, and common named colors. It doesn't parse strings like `color('hsl(160, 100%, 50%)')`.
 - `colorMode` supports 'rgb', 'srgb', and 'oklch'. Other color modes, like hsv, are outdated and have been superseded by oklch.
-- `red`, `green`, and `blue` functions are deprecated. Colors are JS objects and their components can be accessed as properties like `myColor.red`, which is more idiomatic to JS.
+- `red`, `green`, and `blue` functions are deprecated, these were necessary in Processing Java because a color was stored a single `int` and bitwise operations were necessary to extract color components. Colors are JS objects and their components can be accessed as properties like `myColor.red`, which is more idiomatic to JS.
 - `noise` function's default noise algorithm is perlin noise. p5's default noise is called "blocky" noise in q5 and using it requires loading the src/q5-noisier.js module.
 - `tint` doesn't change the opacity of an image, instead the tint's alpha value specifies how strong the tint should be, which is more intuitive. To dynamically change the opacity of anything drawn to the canvas, use `opacity(globalAlpha)`.
 - `image` function displays images at their actual size when pixel density is 2 by default, when no width and height specified as input parameters. This ensures that images look crisp on displays with high pixel density. Run `defaultImageScale(1)` to match p5.js.
