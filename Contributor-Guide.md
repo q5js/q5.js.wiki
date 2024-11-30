@@ -24,7 +24,7 @@ Firstly, on p5js.org nearly every reference page example uses a canvas with a si
 
 Secondly, p5 examples are often too long. The primary purpose of the mini examples should be to provide a visual aid for the JSDoc description and simplest possible use case of the function or variable being described.
 
-Yet, look at this p5 example for `redraw`. Notice how there's so many comments verbosely explaining what all the other functions do. This would be like if you looked in a dictionary and each word had recursive definitions for all the words included in a word's definition! With @Tezumie's mini editor, users can hover over a function to see its documentation. We'll also add a footnote after each example with links to documentation for the q5 functions and variables used. What value then would comments like "Turn off the draw loop." and "Draw a circle." provide? Each documentation page is not a stand-alone demo.
+Yet, look at this p5 example for `redraw`. Notice how there's so many comments verbosely explaining what all the other functions do. This would be like if you looked in a dictionary and each word had recursive definitions for all the words included in a word's definition! With the mini editor on the q5 Learn pages, users can hover over a function to see its documentation (thanks to @Tezumie). What value then would comments like "Turn off the draw loop." and "Draw a circle." provide? Each documentation page is not a stand-alone demo.
 
 ```js
 // Double-click the canvas to move the circle.
@@ -62,7 +62,7 @@ Here are some guidelines on how to write example code for the q5 documentation. 
 
 - keep things short and simple (9 lines or less)
 - avoid defining a `setup` function, use `createCanvas` to start the sketch or only write a `draw` function
-- avoid using and declaring variables
+- avoid declaring and using variables
 - don't add comments or use `describe` in the code, all explanations should be given in the JSDoc
 - require only the simplest user interactions (moving the mouse, pressing left mouse button, or pressing the space key)
 
@@ -79,7 +79,7 @@ function mouseClicked() {
 }
 ```
 
-Take a look at p5's incorrect JSDoc formatting too. `@example` should be used to delimit multiple examples, but they wrap each example in html `div` and `code` blocks. `@example` sections should only contain JS.
+Take a look at p5's incorrect JSDoc formatting too. `@example` should be used to delimit multiple examples, but they wrap each example in html `div` and `code` blocks. `@example` sections should only contain JS. Also the method is incorrectly labeled with `@chainable`.
 
 ```js
 /**
