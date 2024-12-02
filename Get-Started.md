@@ -1,4 +1,4 @@
-If you're a beginner, I highly recommend using q5.js with an online code editor template. Scroll to the "No Install required" section on the q5 homepage. https://q5js.org
+If you're a beginner, I highly recommend using q5.js with an online code editor template. Scroll to the "Start coding!" section on the q5 homepage. https://q5js.org
 
 ## HTML
 
