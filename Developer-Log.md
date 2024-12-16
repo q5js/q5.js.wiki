@@ -1,3 +1,42 @@
+## Image Drawing Optimized : December 16, 2024
+
+So y'all know that q5.js is much faster than p5.js, but that was a low bar.
+
+How close can q5 WebGPU v2.13 get to matching the performance of graphics libraries already well known for their high performance, like Pixi.js?
+
+I created a "Particle System" test that does unique tinting, scaling, and rotation on thousands of images, "particles".
+
+<img width="1136" alt="bunnies" src="https://github.com/user-attachments/assets/8a3c886d-481b-48db-8cfa-df16e508842f" />
+
+On my MacBook Air 2020 with an M1 chip, here's the limit of what each graphics library can do at a solid 60FPS.
+
+- p5.js maxes out at a mere 4,000 images
+- q5 WebGPU can draw 10x more, 50,000 images
+- Pixi.js takes first with 60,000 images
+
+Note that p5 and Pixi do not support HDR (display-p3 color space) image tinting though. Thus, q5 WebGPU is capable of displaying brighter tinted images than p5 or Pixi.
+
+I also think q5 could beat Pixi in this test if matrices were stored instead of recreated each frame, but I'd rather show that even this naive implementation comes quite close to the performance of Pixi anyway. I will note that when I asked ChatGPT to create the test, it erroneously used `pushMatrix` and `popMatrix` instead of simply using `resetMatrix`.
+
+But wait, what if we wanted to dynamically change the tint of each image on every frame?
+
+- Pixi.js caps out at 20,000
+- q5 WebGPU wins with 32,000
+
+I suspect this is because Pixi optimizes for static tinting. Remember that optimizing for a specific case can often mean adding more overhead in other cases. q5 WebGPU is a thinner layer over WebGPU and specific optimizations are left up to the user, which may make using Pixi more advantageous in some specific cases but perhaps not so much for general use.
+
+One thing I've noticed about WebGPU is that it's so fast, that running the JavaScript to prepare for rendering is usually the bottleneck in "real-world" use cases, the GPU blazes through actual rendering with ease.
+
+I'll do another particle system test with a dynamic opacity fade out, which is a common effect (ie explosions), once I implement `opacity` in q5 WebGPU.
+
+For now, check out the "Particle System" test code!
+
+https://aijs.io/editor?user=quinton-ashley&project=particlesTest
+
+The Pixi.js test code is based on this official example from pixijs.com (warning it is gross):
+
+https://pixijs.com/8.x/examples/basic/particle-container
+
 ## Changing the default display size for images : October 23, 2024
 
 With q5.js being a relatively new graphics library, there's an opportunity to make some changes that break backwards compatibility with p5.js, but are otherwise obvious improvements. Overall the Processing API is so well designed that I haven't felt a need to make breaking changes. Yet, there is one thing that's always irked me about p5: the default display size of images.
