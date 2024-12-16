@@ -11,7 +11,7 @@ I created a "Particle System" test that does unique tinting, scaling, and rotati
 On my MacBook Air 2020 with an M1 chip, here's the limit of what each graphics library can do at a solid 60FPS.
 
 - p5.js maxes out at a mere 4,000 images
-- q5 WebGPU can draw 10x more, 50,000 images
+- q5 WebGPU can draw 12.5x more, 50,000 images
 - Pixi.js takes first with 60,000 images
 
 Note that p5 and Pixi do not support HDR (display-p3 color space) image tinting though. Thus, q5 WebGPU is capable of displaying brighter tinted images than p5 or Pixi.
