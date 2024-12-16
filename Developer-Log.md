@@ -2,7 +2,7 @@
 
 So y'all know that q5.js is much faster than p5.js, but that was a low bar.
 
-How close can q5 WebGPU v2.13 get to matching the performance of graphics libraries already well known for their high performance, like Pixi.js?
+How close can q5 WebGPU v2.13 (latest) get to matching the performance of graphics libraries already well known for their high performance, like Pixi.js v8.6.5 (latest)?
 
 I created a "Particle System" test that does unique tinting, scaling, and rotation on thousands of images, "particles".
 
