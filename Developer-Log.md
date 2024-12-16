@@ -14,18 +14,18 @@ On my MacBook Air 2020 with an M1 chip, here's the limit of what each graphics l
 - q5 WebGPU can draw 12.5x more, 50,000 images
 - Pixi.js takes first with 60,000 images
 
-Note that p5 and Pixi do not support HDR (display-p3 color space) image tinting though. Thus, q5 WebGPU is capable of displaying brighter tinted images than p5 or Pixi.
+Note that Pixi does not support HDR (display-p3 color space) image tinting though. Thus, q5 WebGPU is capable of displaying brighter tinted images.
 
-I also think q5 could beat Pixi in this test if matrices were stored instead of recreated each frame, but I'd rather show that even this naive implementation comes quite close to the performance of Pixi anyway. I will note that when I asked ChatGPT to create the test, it erroneously used `pushMatrix` and `popMatrix` instead of simply using `resetMatrix`.
+I also think q5 could beat Pixi in this test if the transformation matrices for each image were stored and modified, instead of recreated, each frame, but I'd rather show that even this naive implementation comes quite close to the performance of Pixi anyway. I will note that when I asked ChatGPT to create the test, it erroneously used `pushMatrix` and `popMatrix` instead of simply using `resetMatrix`, so I did fix that.
 
 But wait, what if we wanted to dynamically change the tint of each image on every frame?
 
 - Pixi.js caps out at 20,000
 - q5 WebGPU wins with 32,000
 
-I suspect this is because Pixi optimizes for static tinting. Remember that optimizing for a specific case can often mean adding more overhead in other cases. q5 WebGPU is a thinner layer over WebGPU and specific optimizations are left up to the user, which may make using Pixi more advantageous in some specific cases but perhaps not so much for general use.
+I suspect this is because Pixi optimizes for static tinting. Remember that optimizing for a specific case can often mean adding more overhead in other cases. q5 WebGPU is a thinner layer over WebGPU and specific optimizations are left up to the user, which may make using Pixi more advantageous in some specific cases but perhaps not for general use.
 
-One thing I've noticed about WebGPU is that it's so fast, that running the JavaScript to prepare for rendering is usually the bottleneck in "real-world" use cases, the GPU blazes through actual rendering with ease.
+One thing I've noticed about WebGPU is that it's so fast, that running the JavaScript to prepare for rendering is almost always the bottleneck in "real-world" use cases, the GPU blazes through actual rendering.
 
 I'll do another particle system test with a dynamic opacity fade out, which is a common effect (ie explosions), once I implement `opacity` in q5 WebGPU.
 
