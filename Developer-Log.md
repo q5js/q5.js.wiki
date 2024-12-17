@@ -16,7 +16,7 @@ On my MacBook Air 2020 with an M1 chip, here's the limit of what each graphics l
 
 Note that Pixi does not support HDR (display-p3 color space) image tinting though. Thus, q5 WebGPU is capable of displaying brighter tinted images.
 
-I also think q5 could beat Pixi in this test if the transformation matrices for each image could be stored and modified, instead of recreated, each frame, but I'd rather show that even this straightforward implementation comes quite close to the performance of Pixi anyway. I will note that when I asked ChatGPT to create the test, it erroneously used `pushMatrix` and `popMatrix` instead of simply using `resetMatrix`, so I did fix that.
+I also think q5 could beat Pixi in this test if the transformation matrices for each image could be stored after each frame and merely modified, instead of recreated, each frame, but I'd rather show that even this straightforward implementation comes quite close to the performance of Pixi anyway. I will note that when I asked ChatGPT to create the test, it erroneously used `pushMatrix` and `popMatrix` instead of simply using `resetMatrix`, so I did fix that.
 
 But wait, what if we wanted to dynamically change the tint of each image on every frame?
 
