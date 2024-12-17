@@ -37,6 +37,12 @@ The Pixi.js test code is based on this official example from pixijs.com (warning
 
 https://pixijs.com/8.x/examples/basic/particle-container
 
+For this update I also further optimized the creation and storage of transformation matrices.
+
+<img width="1680" alt="Screenshot 2024-12-16 at 19 09 50" src="https://github.com/user-attachments/assets/dccfe4fe-fe42-4200-9ac8-93b552d9e212" />
+
+q5 WebGPU is now roughly 2x faster overall than it was in July when I first started working on it!
+
 ## Changing the default display size for images : October 23, 2024
 
 With q5.js being a relatively new graphics library, there's an opportunity to make some changes that break backwards compatibility with p5.js, but are otherwise obvious improvements. Overall the Processing API is so well designed that I haven't felt a need to make breaking changes. Yet, there is one thing that's always irked me about p5: the default display size of images.
