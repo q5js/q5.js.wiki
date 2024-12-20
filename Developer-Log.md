@@ -23,9 +23,9 @@ But wait, what if we wanted to dynamically change the tint of each image on ever
 - Pixi.js caps out at 20,000
 - q5 WebGPU wins with 32,000
 
-I suspect this is because Pixi optimizes for static tinting. Remember that optimizing for a specific case can often mean adding more overhead in other cases. q5 WebGPU is a thinner layer over WebGPU and specific optimizations are left up to the user, which may make using Pixi more advantageous in some specific cases but perhaps not for general use.
+I suspect this is because Pixi optimizes for static tinting. Remember that optimizing for a specific case can often mean adding more overhead in other cases. q5 WebGPU is a thinner layer over WebGPU and specific optimizations are left up to the user, which may make using Pixi more advantageous only in specific cases.
 
-One thing I've noticed about WebGPU is that it's so fast, that running the JavaScript to prepare for rendering is almost always the bottleneck in "real-world" use cases, the GPU blazes through actual rendering.
+One thing I've noticed about WebGPU is that it's so fast, that running the JavaScript to prepare for rendering is almost always the bottleneck in "real-world" use cases, while the GPU blazes through actual rendering.
 
 I'll do another particle system test with a dynamic opacity fade out, which is a common effect (ie explosions), once I implement `opacity` in q5 WebGPU.
 
