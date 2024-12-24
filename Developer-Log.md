@@ -37,7 +37,7 @@ The Pixi.js test code is based on this official example from pixijs.com (warning
 
 https://pixijs.com/8.x/examples/basic/particle-container
 
-For this update I also further optimized the creation and storage of transformation matrices.
+For this update I also further optimized the creation and storage of transformation matrices. Instead of using a JS 2d array (array of arrays) with all the saved matrices, I just directly add them to one Float32Array, which is required by the WebGPU buffer. It makes push and pop more complicated, but its worth it for the performance increase gained by no longer needing to flatten and convert the 2d JS array to a Float32Array at the end of each frame.
 
 <img width="1680" alt="Screenshot 2024-12-16 at 19 09 50" src="https://github.com/user-attachments/assets/dccfe4fe-fe42-4200-9ac8-93b552d9e212" />
 
