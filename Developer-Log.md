@@ -41,7 +41,7 @@ For this update I also further optimized the creation and storage of transformat
 
 <img width="1680" alt="Screenshot 2024-12-16 at 19 09 50" src="https://github.com/user-attachments/assets/dccfe4fe-fe42-4200-9ac8-93b552d9e212" />
 
->  Back in July running this same sketch took twice as long.
+>  Back in July, running this same sketch took my processor twice as long.
 
 q5 WebGPU is now roughly 2x faster at transformations!
 
