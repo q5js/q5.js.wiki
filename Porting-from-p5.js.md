@@ -6,17 +6,17 @@ p5.js was created in 2015, when the Java programming language was at its peak in
 
 Now that JavaScript is the most popular programming language, we took a Web Technologies first approach with q5. Our assumption is that beginners using q5 either want to learn about programming in general or specifically want to learn about JS+CSS+HTML. Therefore, Java-style abstractions have been deprecated or removed in favor of native API usage or abstractions that are idiomatic to modern JavaScript.
 
-## Differences between q5 (q2d) and p5 (P2D)
+## Differences between q5 and p5
 
 - `createCanvas` should be called right after a `new Q5()` instance is created, before any rendering functions are used. If a canvas is not created by the user and `noCanvas` isn't run before the draw loop starts, then q5 will create a 200x200 canvas automatically.
-- `fill`, `stroke`, and `background` can accept any CSS color string.
+- `fill`, `stroke`, and `background` can accept any CSS color string in q2d mode.
 - `color` function only parses numeric input, hex, and common named colors. It doesn't parse strings like `color('hsl(160, 100%, 50%)')`.
 - `colorMode` supports 'rgb', 'srgb', and 'oklch'. Other color modes, like hsv, are outdated and have been superseded by oklch.
 - `red`, `green`, and `blue` functions are deprecated, these exist in Processing Java because a color was stored a single `int` and bitwise operations were necessary to extract color components. In q5, colors are JS objects and their components can be accessed as properties like `myColor.red`, which is more idiomatic to JS.
 - `color.setRed`, `color.setGreen`, and `color.setRed` are deprecated. Set the color object's properties, for example `myColor.red = 200`.
 - `noise` function's default noise algorithm is perlin noise. p5's default noise is called "blocky" noise in q5 and using it requires loading the src/q5-noisier.js module.
 - `tint` doesn't change the opacity of an image, instead the tint's alpha value specifies how strong the tint should be, which is more intuitive. To dynamically change the opacity of anything drawn to the canvas, use `opacity(globalAlpha)`.
-- `image` function displays images at their actual size when pixel density is 2 by default, when no width and height specified as input parameters. This ensures that images look crisp on displays with high pixel density. Run `defaultImageScale(1)` to match p5.js.
+- `image` function displays images at their actual size when pixel density is 2 by default, when width and height are not specified as input parameters. This ensures that images look crisp on modern displays. Run `defaultImageScale(1)` to match the behavior of p5.js.
 - `image.trim()` is a new q5 function that removes transparent pixels from the edges of an image. In p5 `trim(str)` removes whitespace from strings, use JavaScript's `string.trim()` for that in q5.
 - `image.copy()` creates a copy of an image, same as calling `image.get()` with no parameters.
 - `inset`/`image.inset` is equivalent to the misnamed `copy`/`image.copy` in p5. It can be used to create detail insets, displaying a subsection of an image at a larger scale.
