@@ -10,7 +10,7 @@ Now that JavaScript is the most popular programming language, we took a Web Tech
 
 - `createCanvas` should be called right after a `new Q5()` instance is created, before any rendering functions are used. If a canvas is not created by the user and `noCanvas` isn't run before the draw loop starts, then q5 will create a 200x200 canvas automatically.
 - `fill`, `stroke`, and `background` can accept any CSS color string in q2d mode.
-- `color` function only parses numeric input, hex, and common named colors. It doesn't parse strings like `color('hsl(160, 100%, 50%)')`.
+- `color` function only parses numeric input, hex, and common named colors. It will accept, but doesn't parse strings like `color('hsl(160, 100%, 50%)')` into color components.
 - `colorMode` supports 'rgb', 'srgb', and 'oklch'. Other color modes, like hsv, are outdated and have been superseded by oklch.
 - `red`, `green`, and `blue` functions are deprecated, these exist in Processing Java because a color was stored a single `int` and bitwise operations were necessary to extract color components. In q5, colors are JS objects and their components can be accessed as properties like `myColor.red`, which is more idiomatic to JS.
 - `color.setRed`, `color.setGreen`, and `color.setRed` are deprecated. Set the color object's properties, for example `myColor.red = 200`.
