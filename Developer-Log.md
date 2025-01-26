@@ -8,6 +8,13 @@ I created a "Particle System" test that does unique tinting, scaling, and rotati
 
 <img width="1136" alt="bunnies" src="https://github.com/user-attachments/assets/8a3c886d-481b-48db-8cfa-df16e508842f" />
 
+My Pixi.js test code is based on this official example from pixijs.com (warning it is gross):
+
+https://pixijs.com/8.x/examples/basic/particle-container
+
+NOTE: At the time of writing this dev log (and even now writing this on Jan 26th 2025), the Pixi "Particle Container" example used the Sprite and Container classes. It was not updated to use the newer Particle and ParticleContainer classes, which I was not aware of. I will make another test that uses this new system.
+https://pixijs.com/blog/particlecontainer-v8
+
 On my MacBook Air 2020 with an M1 chip, here's the limit of what each graphics library can do at a solid 60FPS.
 
 - p5.js maxes out at a mere 4,000 images
@@ -32,10 +39,6 @@ I'll do another particle system test with a dynamic opacity fade out, which is a
 For now, check out the "Particle System" test code!
 
 https://aijs.io/editor?user=quinton-ashley&project=particlesTest
-
-The Pixi.js test code is based on this official example from pixijs.com (warning it is gross):
-
-https://pixijs.com/8.x/examples/basic/particle-container
 
 For this update I also further optimized the creation and storage of transformation matrices. Instead of using a JS 2d array (array of arrays) with all the saved matrices, I just directly add them to one Float32Array, which is required by the WebGPU buffer. It makes push and pop more complicated, but its worth it for the performance increase gained by no longer needing to flatten and convert the 2d JS array to a Float32Array at the end of each frame.
 
