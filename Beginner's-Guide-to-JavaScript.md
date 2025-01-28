@@ -20,10 +20,10 @@ Keywords:
 - `let` : creates a variable that stores data
 - `function` : stores a code block that can be run many times
 
-And that's about all you need to know for now! 😅
+And that's about all you need to know to get started! 😅
 
-If you see something you'd like a more detailed explanation of, try asking a chat AI. Although they may know a lot about coding, only you have the ability to create your very own, genuinely new art that no one's ever imagined before. 🧠
+If while exploring q5's Learn pages you discover something that you'd like a more detailed explanation of, try asking a chat AI. Note that although they may know a lot about coding, only you have the ability to create your very own, genuinely new art that no one's ever imagined before. 🧠
 
-Many thousands of people have learned about programming by using Processing (which q5.js is based on) and you can do it too! 🤝
+Many thousands of people started learned about programming and creating interactive art using Processing, which q5.js is based on, and you can do it too! 🤝
 
-Now you can head back to [q5's Learn pages](https://q5js.org/learn). ⭐️
+Head back to [q5's Learn pages](https://q5js.org/learn). ⭐️
