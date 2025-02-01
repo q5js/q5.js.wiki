@@ -55,7 +55,7 @@ This 512x512 msdf texture (207kb) was made with the [Microsoft YaHei](https://le
 
 You can choose a custom set of characters and convert fonts to MSDF format by using the [msdf-bmfont-xml](https://msdf-bmfont.donmccurdy.com/) website, created by Don McCurdy.
 
-Optionally, you can use the /fonts/msdf-minifier.js Node.js script to reduce the size of the MSDF json file.
+Optionally, you can use q5's [msdf-minifier](https://github.com/q5js/q5.js/blob/main/fonts/msdf-minifier.js) node.js script to reduce the size of the MSDF json file.
 
 ### Load a MSDF font
 
