@@ -1,10 +1,14 @@
 The [WebGPU](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API) graphics API is the successor to WebGL.
 
-As of February 2025, WebGPU is fully supported in Google Chrome and Edge.
+As of February 2025, WebGPU is fully supported in Google Chrome and Edge. 🎉
+
+## Why use q5 WebGPU?
+
+q5 WebGPU is up to 32x faster than p5.js, in common use cases.
+
+Comprehensive test results comparing q5.js to other graphics libraries is coming soon.
 
 When you intend for a q5.js sketch to use WebGPU, but WebGPU is not supported on a viewer's browser, q5 will put a warning in the console, apply a compatibility layer, and display the sketch with the fallback Canvas2D renderer.
-
-q5 WebGPU is up to 32x faster than p5.js, in common use cases. Comprehensive test results comparing q5.js to other graphics libraries is coming soon.
 
 ## Usage
 
@@ -79,21 +83,4 @@ function draw() {
 
 ### Displaying Emojis
 
-Full color emoji characters can't be rendered using the MSDF technique, so draw them using `textImage`.
-
-```js
-Q5.webgpu();
-
-function setup() {
-	createCanvas(200, 200);
-	textSize(100);
-	textAlign(CENTER, CENTER);
-}
-
-function draw() {
-	clear();
-	textImage('🐶', mouseX, mouseY);
-}
-```
-
-You can also use `createTextImage` and display it with `textImage`.
+Full color emoji characters can't be rendered using the MSDF technique, so draw them using [`textImage`](https://q5js.org/learn/#textImage).
