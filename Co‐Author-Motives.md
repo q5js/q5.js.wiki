@@ -28,11 +28,7 @@ Thanks in large part to @LingDong-'s design, q5 is well organized, concise, and 
 
 I also started working on q5 because unfortunately I had a bad experience with The Processing Foundation. Simple bug fixes I contributed to p5.js all took over 5 months to be released. That's unacceptable given how well funded TPF is. I began to see p5play solely relying on p5.js as a liability. So being able to provide q5 as an alternative became a priority for me.
 
-I think the problem is that management takes exorbitant salaries, 76% of the [annual budget](https://processingfoundation.report/), yet many of them still work [other full time jobs](https://www.linkedin.com/in/edsaber/). They seem to expect that just because p5.js is open source that volunteers will do most of the dev work. 🕵️
-
-When criticized, TPF staff play the victim, silence dissent, and badmouth former contributors, regardless of how much time and effort they've donated to TPF projects. This behavior is inexcusable. Its driving away the people who made Processing and p5 great. 🚪
-
-In October 2023, The Processing Foundation's co-founder, Ben Fry, resigned and publicly criticized management for [squandering millions of dollars in donations](https://x.com/ben_fry/status/1709400641456501020). I agree with Ben and I hope that TPF will hire full time developers to work on p5.js in the future. The summer 2024 pro5 grants are a great step in the right direction.
+For more info, see my Substack articles ["q5.js WebGPU: A Love Letter to Processing"](https://q5js.substack.com/p/q5js-webgpu-a-love-letter-to-processing) and ["The p5.js Reference Pages are Bad"](https://q5js.substack.com/p/the-p5js-reference-pages-are-bad).
 
 ## Motivation: Part 3
 
