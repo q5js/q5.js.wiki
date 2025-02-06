@@ -5,8 +5,8 @@ Yet, q5 does not aim to be fully backwards compatible with the p5 or Java Proces
 ## Differences between q5 and p5
 
 - `createCanvas` should be called right after a `new Q5()` instance is created, before any rendering functions are used. If a canvas is not created by the user and `noCanvas` isn't run before the draw loop starts, then q5 will create a 200x200 canvas automatically.
-- `fill`, `stroke`, and `background` can accept any CSS color string in q2d mode.
-- `color` function only parses numeric input, hex, and common named colors. It will accept, but doesn't parse strings like `color('hsl(160, 100%, 50%)')` into color components.
+- `fill`, `stroke`, and `background` can accept any CSS color string in c2d mode.
+- `color` function only parses numeric input, hex, and common named colors. In c2d mode, it will accept, but doesn't parse strings like `color('hsl(160, 100%, 50%)')` into color components.
 - `colorMode` supports 'rgb', 'srgb', and 'oklch'. Other color modes, like hsv, are outdated and have been superseded by oklch.
 - `red`, `green`, and `blue` functions are deprecated, these exist in Processing Java because a color was stored a single `int` and bitwise operations were necessary to extract color components. In q5, colors are JS objects and their components can be accessed as properties like `myColor.red`, which is more idiomatic to JS.
 - `color.setRed`, `color.setGreen`, and `color.setRed` are deprecated. Set the color object's properties, for example `myColor.red = 200`.
@@ -19,7 +19,7 @@ Yet, q5 does not aim to be fully backwards compatible with the p5 or Java Proces
 - `createImage`, `loadImage`, and `createGraphics`: as a last parameter to these functions, `opt` (options) object, users can specify canvas context attributes for an image or graphic. `opt.alpha` is set to true by default.
 - `loadImage` and other loading functions don't support a failure callback. If an asset fails to load, q5 will simply throw an error. Your sketch probably shouldn't run if it can't load its assets. Alternatively, you can check for if the intended asset loaded or not in setup and lazy load a backup asset.
 - `image.pixelDensity` is not a function, q5 images can have a pixelDensity but it must be set in the options object when the image is created or loaded.
-- `sound.setVolume`, `sound.setPan`, and more are deprecated. Use JavaScript's Audio API instead.
+- `sound.setVolume`, `sound.setPan`, and more are deprecated.
 - `log` in q5 is a shortcut for `console.log`, not `Math.log`.
 
 ## Not implemented in q5
@@ -29,5 +29,3 @@ Yet, q5 does not aim to be fully backwards compatible with the p5 or Java Proces
 - `image.blend`, instead use a graphics object: set `blendMode` and draw an image on top of another image
 - `saveFrames` p5's implementation of this function is terribly slow, by their own admission it can crash browsers if not severely limited. Use `saveCanvas` each draw call to save frames as image files instead.
 - `saveGif()` see [issue 84](https://github.com/q5js/q5.js/issues/84)
-- p5.dom is not implemented in q5 because it's mostly a Java-style abstraction over vanilla JS, though a more idiomatic version of it will be added
-
