@@ -25,6 +25,10 @@ function setup() {
 }
 ```
 
+Try it out with the OpenProcessing online code editor!
+
+https://openprocessing.org/sketch/2471587
+
 ## q5 WebGPU differences
 
 - The origin of the canvas (0, 0) is in the center, not the top left.
