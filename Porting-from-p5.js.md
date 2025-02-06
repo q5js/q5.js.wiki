@@ -2,10 +2,6 @@ If you're already familiar with p5.js, you'll find yourself right at home with q
 
 Yet, q5 does not aim to be fully backwards compatible with the p5 or Java Processing APIs. The creation of q5 was an opportunity to add new features, cut outdated cruft, fix misnaming, and modernize aspects of the API. Overall, the Processing API has a timeless design and only a few breaking changes were necessary.
 
-p5.js was created in 2015, when the Java programming language was at its peak in popularity. Notably p5.dom and p5.sound are packed with Java-style abstractions over vanilla JavaScript that mostly exist to make web development easier for Java developers.
-
-Now that JavaScript is the most popular programming language, we took a Web Technologies first approach with q5. Our assumption is that beginners using q5 either want to learn about programming in general or specifically want to learn about JS+CSS+HTML. Therefore, Java-style abstractions have been deprecated or removed in favor of native API usage or abstractions that are idiomatic to modern JavaScript.
-
 ## Differences between q5 and p5
 
 - `createCanvas` should be called right after a `new Q5()` instance is created, before any rendering functions are used. If a canvas is not created by the user and `noCanvas` isn't run before the draw loop starts, then q5 will create a 200x200 canvas automatically.
