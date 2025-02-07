@@ -10,7 +10,7 @@ Comprehensive test results comparing q5.js to other graphics libraries is coming
 
 When you intend for a q5.js sketch to use WebGPU, but WebGPU is not supported on a viewer's browser, q5 will put a warning in the console, apply a compatibility layer, and display the sketch with the fallback Canvas2D renderer.
 
-## Usage
+## Basic Usage
 
 To use q5's WebGPU renderer, run `Q5.webgpu()` after the creation of any file level variables.
 
@@ -25,6 +25,8 @@ function setup() {
 }
 ```
 
+With this method of using q5 WebGPU, you can only use q5 functions and variables inside q5 functions like `setup` and `draw`, similar to p5's limited global mode.
+
 Try it out with the OpenProcessing online code editor!
 
 https://openprocessing.org/sketch/2471587
@@ -33,8 +35,31 @@ https://openprocessing.org/sketch/2471587
 
 - The origin of the canvas (0, 0) is in the center, not the top left.
 - The default color mode is RGB in 0-1 "float" format: `colorMode(RGB, 1)`.
-- `Q5.webgpu` is an async function, so enabling [top level global mode](https://github.com/q5js/q5.js/wiki/Top%E2%80%90Level-Global-Mode) can only be done inside a JS module.
 - Unlike in p5's WebGL mode, mouse and touch coordinates align with canvas pixel values.
+
+## Module Usage
+
+Note that `Q5.webgpu` is an async function, so [top level global mode](https://github.com/q5js/q5.js/wiki/Top%E2%80%90Level-Global-Mode) can only be acheived inside a JS module. Set the type of your sketch to "module" in your html.
+
+```html
+<script type="module" src="sketch.js">
+```
+
+Await for `Q5.webgpu()` to return a Q5 instance (`q`), which you can then use to set q5 functions such as `draw`. This is necessary because q5 can not "see" functions created in a module's scope.
+
+```js
+let q = await Q5.webgpu();
+
+createCanvas(200, 200);
+noStroke();
+
+q.draw = () => {
+  clear();
+  rect(50, 50, 100, 100);
+};
+```
+
+If you'd like to know the technical reasons why `Q5.webgpu` had to be an async function (which can be preloaded), it's because [`GPU.requestAdapter`](https://developer.mozilla.org/en-US/docs/Web/API/GPU/requestAdapter) and `GPUAdapter.requestDevice` are async functions . A [`GPUDevice`](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice) is needed before anything can be drawn to a WebGPU canvas.
 
 ## Text Rendering
 
