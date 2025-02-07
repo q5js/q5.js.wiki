@@ -32,22 +32,6 @@ Optionally if you forgo defining `preload`, you can run it to signify that the s
 
 ## q5 WebGPU : Top-Level Global Mode
 
-Use of top level global mode with the WebGPU renderer requires that you make your sketch file a js module and await for `Q5.webgpu()` to return a Q5 instance (`q`), which you can then use to set q5 functions such as `draw`.
+See the "Module Usage" section:
 
-```html
-<script type="module" src="sketch.js">
-```
-
-```js
-let q = await Q5.webgpu();
-
-createCanvas(200, 200);
-noStroke();
-
-q.draw = () => {
-  clear();
-  rect(50, 50, 100, 100);
-};
-```
-
-This is because [`GPU.requestAdapter`](https://developer.mozilla.org/en-US/docs/Web/API/GPU/requestAdapter) and `GPUAdapter.requestDevice` are async functions and a [`GPUDevice`](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice) is needed before anything can be drawn to the canvas. The async function `Q5.initWebGPU` can perform this task without creating a Q5 instance.
+https://github.com/q5js/q5.js/wiki/q5-WebGPU-renderer/#module-usage
