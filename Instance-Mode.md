@@ -1,4 +1,4 @@
-**q5** introduces a new "instance" mode that enables multiple sketches to run on one page. You can call the instance variable whatever you like.
+**q5** introduces a new namspaced instance mode that enables multiple sketches to run on one page. You can call the instance variable whatever you like.
 
 ```js
 let q = new Q5('instance');
@@ -28,7 +28,7 @@ with (q) {
 }
 ```
 
-For backwards compatibility, q5 also supports p5's [instance mode][].
+For backwards compatibility, the Q5 constructor also supports [p5's function-scoped instance mode][], which is deprecated.
 
 ```js
 let sketch = (q) => {
@@ -46,5 +46,5 @@ let sketch = (q) => {
 let q = new Q5(sketch);
 ```
 
-[instance mode]: https://archive.p5js.org/examples/instance-mode-instantiation.html
+[p5's instance mode]: https://archive.p5js.org/examples/instance-mode-instantiation.html
 [with statement]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/with
