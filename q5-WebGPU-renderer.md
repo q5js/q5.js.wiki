@@ -25,7 +25,7 @@ function setup() {
 }
 ```
 
-With this method of using q5 WebGPU, you can only use q5 functions and variables inside q5 functions like `setup` and `draw`, similar to p5's limited global mode.
+Note that with this method of using q5 WebGPU, you can only use q5 functions and variables inside q5 functions like `setup` and `draw`, similar to p5's limited global mode. You'll need to use the `preload` function if you want to preload assets.
 
 Try it out with the OpenProcessing online code editor!
 
@@ -36,10 +36,13 @@ https://openprocessing.org/sketch/2471587
 - The origin of the canvas (0, 0) is in the center, not the top left.
 - The default color mode is RGB in 0-1 "float" format: `colorMode(RGB, 1)`.
 - Unlike in p5's WebGL mode, mouse and touch coordinates align with canvas pixel values.
+- Fonts must be loaded in [MSDF format](#text-rendering).
 
 ## Module Usage
 
-Note that `Q5.webgpu` is an async function, so [top level global mode](https://github.com/q5js/q5.js/wiki/Top%E2%80%90Level-Global-Mode) can only be acheived inside a JS module. Set the type of your sketch to "module" in your html.
+Note that `Q5.webgpu` is an async function, so [top level global mode](https://github.com/q5js/q5.js/wiki/Top%E2%80%90Level-Global-Mode) can only be achieved inside a JS module.
+
+Set the type of your sketch to "module" in your html.
 
 ```html
 <script type="module" src="sketch.js">
@@ -59,7 +62,7 @@ q.draw = () => {
 };
 ```
 
-If you'd like to know the technical reasons why `Q5.webgpu` had to be an async function (which can be preloaded), it's because [`GPU.requestAdapter`](https://developer.mozilla.org/en-US/docs/Web/API/GPU/requestAdapter) and `GPUAdapter.requestDevice` are async functions . A [`GPUDevice`](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice) is needed before anything can be drawn to a WebGPU canvas.
+If you'd like to know the technical reasons why `Q5.webgpu` had to be an async function, it's because [`GPU.requestAdapter`](https://developer.mozilla.org/en-US/docs/Web/API/GPU/requestAdapter) and `GPUAdapter.requestDevice` are async functions. A [`GPUDevice`](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice) is needed before anything can be drawn to a WebGPU canvas.
 
 ## Text Rendering
 
@@ -97,16 +100,16 @@ Fonts must be in MSDF format with the file ending "-msdf.json".
 Q5.webgpu();
 
 function preload() {
-	loadFont('arial-msdf.json');
+  loadFont('arial-msdf.json');
 }
 
 function setup() {
-	createCanvas(200, 200);
+  createCanvas(200, 200);
 }
 
 function draw() {
-	fill(0.71, 0.92, 1);
-	text('Hello, World!', mouseX, mouseY);
+  fill(0.71, 0.92, 1);
+  text('Hello, World!', mouseX, mouseY);
 }
 ```
 
