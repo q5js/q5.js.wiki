@@ -4,7 +4,7 @@ As of February 2025, WebGPU is fully supported in Google Chrome and Edge. 🎉
 
 ## Why use q5 WebGPU?
 
-q5 WebGPU is up to 32x faster than p5.js, in common use cases.
+q5 WebGPU is many times faster than p5.js, in common use cases.
 
 Comprehensive test results comparing q5.js to other graphics libraries is coming soon.
 
