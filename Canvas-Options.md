@@ -1,6 +1,4 @@
-In **p5**, you're stuck with the default [canvas context attributes][], which can't be changed. So the canvas must have an alpha layer, even if you don't need one. HDR colors are not supported.
-
-But **q5** has its own defaults:
+**q5** has its own default canvas options:
 
 ```js
 Q5.canvasOptions = {
