@@ -6,6 +6,11 @@ Programs that use q5.js are endearingly referred to as sketches. ✍️ They're 
 
 In JavaScript, some words and symbols have special meanings. This all may seem a bit overwhelming at first, but don't feel intimidated. 😳 If you stick with it and get more practice coding, you'll be able to make incredible interactive art! 🤩
 
+Keywords:
+
+- `let` : creates a variable that stores data
+- `function` : stores a code block that can be run many times
+
 Syntax:
 
 - `*` : multiplication operator
@@ -14,11 +19,6 @@ Syntax:
 - `( )` : function inputs go inside parentheses
 - `{ }` : code block, can contain multiple lines of code
 - `;` : used to end a line of code
-
-Keywords:
-
-- `let` : creates a variable that stores data
-- `function` : stores a code block that can be run many times
 
 And that's about all you need to know to get started! 😅
 
