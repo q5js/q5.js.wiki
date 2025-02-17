@@ -19,10 +19,10 @@ When using q5's shader creation functions, be sure to start your shader code exc
 
 Shaders created with q5 can access the following data, which is updated every frame:
 
-- `q` struct variable with q5 instance data members
+- `q`: struct variable with q5 instance data members
 	- `width`, `height`, `halfWidth`, `halfHeight`, `frameCount`, `time`, `deltaTime`, `mouseX`, `mouseY`, `mouseIsPressed`, `keyCode`, `keyIsPressed`
-- `transforms` array of 4x4 transformation matrices
-- `colors` array of colors in [r, g, b, a] float format
+- `transforms`: array of 4x4 transformation matrices
+- `colors`: array of colors in [r, g, b, a] float format
 
 Additionally, the `transformVertex` helper function can apply a transformation matrix to a vertex, then convert it from canvas pixel coordinates to [normalized device coordinates](https://www.w3.org/TR/webgpu/#coordinate-systems) (NDC).
 
