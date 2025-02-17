@@ -71,7 +71,7 @@ Source: https://github.com/q5js/q5.js/blob/main/src/q5-webgpu-text.js
 Vertex parameters:
 
 - `vertexIndex`: index of the vertex
-- `instance`: index of the text character
+- `instanceIndex`: index of the text character
 
 Fragment parameters:
 
