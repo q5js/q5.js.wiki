@@ -28,7 +28,7 @@ Additionally, the `transformVertex` helper function can apply a transformation m
 
 ## Shapes Shader
 
-Source: https://github.com/q5js/q5.js/blob/main/shaders/shapes.wgsl
+Source: https://github.com/q5js/q5.js/blob/main/src/shaders/shapes.wgsl
 
 Vertex parameters:
 
@@ -44,7 +44,7 @@ Fragment parameters:
 
 ## Image Shader
 
-Source: https://github.com/q5js/q5.js/blob/main/shaders/image.wgsl
+Source: https://github.com/q5js/q5.js/blob/main/src/shaders/image.wgsl
 
 Vertex parameters:
 
@@ -69,7 +69,7 @@ Data:
 
 ## Text Shader
 
-Source: https://github.com/q5js/q5.js/blob/main/shaders/text.wgsl
+Source: https://github.com/q5js/q5.js/blob/main/src/shaders/text.wgsl
 
 Vertex parameters:
 
