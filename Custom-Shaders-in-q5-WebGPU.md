@@ -1,10 +1,13 @@
 ## What's a shader?
 
-Shaders are programs written in WGSL (WebGPU Shading Language).
+WebGPU shaders are programs written in WGSL (WebGPU Shading Language).
 
-WGSL is a C-like, low-level, statically-typed shading language that's a superior alternative to GLSL because WebGPU provides more helpful error messages and better performance.
+WGSL is a C-like, low-level, statically-typed shading language. It's a superior alternative to WebGL's GLSL because WebGPU provides more helpful error messages and better performance.
 
-The primary components of a shader are the vertex function, which is run for every vertex, and the fragment function, which computes the color of every pixel drawn on the canvas.
+The primary components of a shader are:
+
+- the vertex function, which is run for every vertex
+- the fragment function, which computes the color of every pixel
 
 Take Google's [Tour of WGSL](https://google.github.io/tour-of-wgsl/) to learn more.
 
@@ -16,7 +19,7 @@ When using q5's shader creation functions, be sure to start your shader code exc
 
 Shaders created with q5 can access the following data, which is updated every frame:
 
-- `q` struct variable with q5 instance data
+- `q` struct variable with q5 instance data members
 	- `width`, `height`, `halfWidth`, `halfHeight`, `frameCount`, `time`, `deltaTime`, `mouseX`, `mouseY`, `mouseIsPressed`, `keyCode`, `keyIsPressed`
 - `transforms` array of 4x4 transformation matrices
 - `colors` array of colors in [r, g, b, a] float format
@@ -25,7 +28,7 @@ Additionally, the `transformVertex` helper function can apply a transformation m
 
 ## Shapes Shader
 
-Source: https://github.com/q5js/q5.js/blob/main/src/q5-webgpu-shapes.js
+Source: https://github.com/q5js/q5.js/blob/main/shaders/shapes.wgsl
 
 Vertex parameters:
 
@@ -41,7 +44,7 @@ Fragment parameters:
 
 ## Image Shader
 
-Source: https://github.com/q5js/q5.js/blob/main/src/q5-webgpu-image.js
+Source: https://github.com/q5js/q5.js/blob/main/shaders/image.wgsl
 
 Vertex parameters:
 
@@ -66,7 +69,7 @@ Data:
 
 ## Text Shader
 
-Source: https://github.com/q5js/q5.js/blob/main/src/q5-webgpu-text.js
+Source: https://github.com/q5js/q5.js/blob/main/shaders/text.wgsl
 
 Vertex parameters:
 
