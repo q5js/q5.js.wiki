@@ -67,6 +67,10 @@ Data:
 - `samp`: sampler to use
 - `tex`: texture to sample
 
+Functions:
+
+- `applyTint`: applies the tint color to the sampled texture color
+
 ## Text Shader
 
 Source: https://github.com/q5js/q5.js/blob/main/src/shaders/text.wgsl
@@ -98,3 +102,9 @@ Data:
 	- `offset`: offset of the character
 	- `texExtent`: size of the character in the texture
 	- `texOffset`: position of the character in the texture
+
+Functions:
+
+- `calcPos`: calculates the vertex position in canvas pixel coordinates
+- `calcUV`: calculates the UV mapping coordinates of the character in the texture
+- `calcDist`: calculates the distance to the nearest edge of the glyph using the MSDF technique
