@@ -9,7 +9,7 @@ function draw() {
 }
 ```
 
-ChatGPT 4o excels at identifying the most common errors that beginners make: typos, missing syntax, incorrect arguments, and more.
+Deepseek, ChatGPT, and other LLMs excel at identifying the most common errors that beginners make: typos, missing syntax, incorrect arguments, and more.
 
 This feature can be disabled by setting `Q5.disableFriendlyErrors = true;`, though unlike in p5 this doesn't provide a performance boost from disabling argument validation because q5 mostly doesn't have any already.
 
