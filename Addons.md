@@ -15,6 +15,8 @@ To use addons, simply load them after q5.js:
 
 ## Developing Addons for q5.js
 
+Consider as a first step, posting your idea for a q5.js addon in the #dev channel of the q5 Discord Server. Check if other people would be interested in using it. For your addon to be featured on q5js.org, it needs to have broad appeal and good documentation.
+
 q5 is compatible with p5 Addons because it aliases `Q5` to `p5` and also implements the `p5.prototype.registerMethod` function, so you can develop addons for q5 the same way you would for p5.js v1.
 
 ```js
@@ -31,7 +33,7 @@ Q5.prototype.registerMethod('post', function() {
 });
 ```
 
-You can also develop an addon for q5.js that can be loaded the same way `q5-core` loads other q5 source modules. See the "Modular Use" wiki page for more info.
+You can also get `q5-core` to load your addon the same way it loads q5's source modules. See the "Modular Use" wiki page for more info.
 
 ```js
 Q5.modules.yourAddon = ($, q) => {
@@ -39,4 +41,8 @@ Q5.modules.yourAddon = ($, q) => {
 };
 ```
 
-Note the parameter `$` is the instance of q5. `q` is a proxy between the q5 instance and copies of non-Object properties in the global scope (if global mode is enabled). Only use `q` to update the value of non-Object properties.
+Note the parameter `$` is the instance of q5. When global mode is enabled, all q5 instance variables are made available in the global scope. If you'd like to keep a q5 instance property "private", prefix it's name with an underscore.
+
+`q` is a proxy between the q5 instance and copies of non-Object properties in the global scope (if global mode is enabled). Only use `q` to update the value of non-Object properties.
+
+Look at q5's source code as examples of how to make addons for q5.
