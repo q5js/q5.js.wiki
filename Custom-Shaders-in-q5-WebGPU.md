@@ -13,9 +13,7 @@ Take Google's [Tour of WGSL](https://google.github.io/tour-of-wgsl/) to learn mo
 
 ## How does q5 make writing shaders easier?
 
-q5's shader creation functions add code from q5's default shaders to your custom vertex and/or fragment functions. This makes it easier to get started with WGSL programming, without having to create the pipelines, data buffers, and all the other WebGPU stuff required to run shaders.
-
-When using q5's shader creation functions, be sure to start your shader code excerpts with "@vertex" or "@fragment".
+q5's shader creation functions enable users to override the vertex and/or fragment functions in a copy of the default shader for drawing shapes, images, videos, or text. This makes it easier to get started with WGSL programming, without having to create the pipelines, data buffers, and all the other WebGPU stuff required to run shaders that display stuff.
 
 Shaders created with q5 can access the following data, which is updated every frame:
 
