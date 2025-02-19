@@ -18,7 +18,7 @@ q5's shader creation functions enable users to override the vertex and/or fragme
 Shaders created with q5 can access the following data, which is updated every frame:
 
 - `q`: struct variable with q5 instance data members
-	- `width`, `height`, `halfWidth`, `halfHeight`, `frameCount`, `time`, `deltaTime`, `mouseX`, `mouseY`, `mouseIsPressed`, `keyCode`, `keyIsPressed`
+	- `width`, `height`, `halfWidth`, `halfHeight`, `pixelDensity`, `frameCount`, `time`, `deltaTime`, `mouseX`, `mouseY`, `mouseIsPressed`, `keyCode`, `keyIsPressed`
 - `transforms`: array of 4x4 transformation matrices
 - `colors`: array of colors in [r, g, b, a] float format
 
