@@ -22,7 +22,9 @@ Shaders created with q5 can access the following data, which is updated every fr
 - `transforms`: array of 4x4 transformation matrices
 - `colors`: array of colors in [r, g, b, a] float format
 
-Additionally, the `transformVertex` helper function can apply a transformation matrix to a vertex, then convert it from canvas pixel coordinates to [normalized device coordinates](https://www.w3.org/TR/webgpu/#coordinate-systems) (NDC).
+Helper function:
+
+- `transformVertex(pos: vec2f, matrixIndex: f32) -> vec4f` applies a transformation matrix to a vertex, then converts it from canvas pixel coordinates to [normalized device coordinates](https://www.w3.org/TR/webgpu/#coordinate-systems) (NDC).
 
 ## Shapes Shader
 
@@ -67,7 +69,7 @@ Data:
 
 Functions:
 
-- `applyTint`: applies the tint color
+- `applyTint(color: vec4f, tint: vec4f) -> vec4f`: applies a tint to a color, using the tint's alpha as tinting strength
 
 ## Text Shader
 
@@ -88,14 +90,18 @@ Fragment parameters:
 
 Data:
 
-- `textChars`: array of characters to render
-- `textMetadata`: array of text metadata
+- `textChars`: array of data for all the characters to render, stored in `vec4f` format
+	- 0: x position
+	- 1: y position
+	- 2: index of the character in the text
+	- 3: index of the text in `textMetadata`
+- `textMetadata`: array of `Text` text metadata
 	- `pos`: position of the text
 	- `scale`: scale of the text
 	- `fillIndex`: index of the fill color in the `colors` array
 	- `strokeIndex`: index of the stroke color in the `colors` array
 	- `strokeWeight`: stroke weight
-- `fontChars`: array of font character data
+- `fontChars`: array of `Char` font character data
 	- `size`: size of the character
 	- `offset`: offset of the character
 	- `texExtent`: size of the character in the texture
@@ -103,6 +109,6 @@ Data:
 
 Functions:
 
-- `calcPos`: calculates the vertex position in canvas pixel coordinates
-- `calcUV`: calculates the UV mapping coordinates of the character in the texture
-- `calcDist`: calculates the distance to the nearest edge of the glyph using the MSDF technique
+- `calcPos(i: u32, char: vec4f, fontChar: Char, text: Text) -> vec2f`: calculates the vertex position in canvas pixel coordinates, given `i` the current vertex index
+- `calcUV(i: u32, fontChar: Char) -> vec2f`: calculates the UV mapping coordinates of the character in the font texture, given `i` the current vertex index
+- `calcDist(texCoord: vec2f, edgeWidth: f32) -> f32`: calculates the distance from the texture coordinate to the nearest edge of the glyph using the MSDF technique, larger edgeWidth values soften the edge of the glyph
