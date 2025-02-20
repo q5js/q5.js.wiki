@@ -15,7 +15,9 @@ Take Google's [Tour of WGSL](https://google.github.io/tour-of-wgsl/) to learn mo
 
 q5's shader creation functions enable users to override the vertex and/or fragment functions in a copy of the respective default shader for drawing shapes, images, videos, or text. This makes it easier to get started with WGSL programming, without having to create the pipelines, data buffers, and all the other WebGPU stuff required to run shaders that render stuff.
 
-Shaders created with q5 can access the following data, which is updated every frame:
+Your custom shader code has access to the following data and helper function as part of every q5 default shader.
+
+Data (updated every frame):
 
 - `q`: struct variable with q5 instance data members
 	- `width`, `height`, `halfWidth`, `halfHeight`, `pixelDensity`, `frameCount`, `time`, `deltaTime`, `mouseX`, `mouseY`, `mouseIsPressed`, `keyCode`, `keyIsPressed`
@@ -112,3 +114,8 @@ Functions:
 - `calcPos(i: u32, char: vec4f, fontChar: Char, text: Text) -> vec2f`: calculates the vertex position in canvas pixel coordinates, given `i` the current vertex index
 - `calcUV(i: u32, fontChar: Char) -> vec2f`: calculates the UV mapping coordinates of the character in the font texture, given `i` the current vertex index
 - `calcDist(texCoord: vec2f, edgeWidth: f32) -> f32`: calculates the distance from the texture coordinate to the nearest edge of the glyph using the MSDF technique, larger edgeWidth values soften the edge of the glyph
+
+## Examples
+
+Check out some examples!
+https://q5js.org/learn/#shadersSection
