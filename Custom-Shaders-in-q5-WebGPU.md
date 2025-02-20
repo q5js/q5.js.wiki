@@ -2,7 +2,7 @@
 
 WebGPU shaders are programs written in WGSL (WebGPU Shading Language).
 
-WGSL is a C-like, low-level, statically-typed shading language. It's a superior alternative to WebGL's GLSL because WebGPU provides more helpful error messages and better performance.
+WGSL is a C-like, low-level, statically-typed shading language. It's a superior alternative to WebGL Shading Language (GLSL) because WebGPU provides more helpful error messages and better performance.
 
 The primary components of a shader are:
 
@@ -13,7 +13,7 @@ Take Google's [Tour of WGSL](https://google.github.io/tour-of-wgsl/) to learn mo
 
 ## How does q5 make writing shaders easier?
 
-q5's shader creation functions enable users to override the vertex and/or fragment functions in a copy of the default shader for drawing shapes, images, videos, or text. This makes it easier to get started with WGSL programming, without having to create the pipelines, data buffers, and all the other WebGPU stuff required to run shaders that display stuff.
+q5's shader creation functions enable users to override the vertex and/or fragment functions in a copy of the respective default shader for drawing shapes, images, videos, or text. This makes it easier to get started with WGSL programming, without having to create the pipelines, data buffers, and all the other WebGPU stuff required to run shaders that render stuff.
 
 Shaders created with q5 can access the following data, which is updated every frame:
 
@@ -67,7 +67,7 @@ Data:
 
 Functions:
 
-- `applyTint`: applies the tint color to the sampled texture color
+- `applyTint`: applies the tint color
 
 ## Text Shader
 
