@@ -1,3 +1,7 @@
+See my Substack for more recent writing on the development of q5.js.
+
+https://q5js.substack.com/
+
 ## Image Drawing Optimized : December 16, 2024
 
 So y'all know that q5.js is much faster than p5.js, but that was a low bar.
