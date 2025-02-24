@@ -75,6 +75,10 @@ Functions:
 
 ## Text Shader
 
+q5 WebGPU uses the MSDF technique to render text, more info:
+
+https://github.com/q5js/q5.js/wiki/q5-WebGPU-renderer#text-rendering
+
 Source: https://github.com/q5js/q5.js/blob/main/src/shaders/text.wgsl
 
 Vertex parameters:
