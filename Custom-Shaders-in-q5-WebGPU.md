@@ -1,6 +1,6 @@
 ## What's a shader?
 
-WebGPU shaders are programs written in WGSL (WebGPU Shading Language).
+WebGPU shaders are programs written in WGSL (WebGPU Shading Language) that draw shapes given an array of vertices. These shapes can be textured with an image or video frame. The color of pixels in the shape can also be determined by the result of an equation.
 
 WGSL is a C-like, low-level, statically-typed shading language. It's a superior alternative to WebGL Shading Language (GLSL) because WebGPU provides more helpful error messages and better performance.
 
