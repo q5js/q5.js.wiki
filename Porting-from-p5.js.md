@@ -8,8 +8,8 @@ Yet, q5 does not aim to be fully backwards compatible with the p5 or Java Proces
 - `fill`, `stroke`, and `background` can accept any CSS color string in c2d mode.
 - `color` function only parses numeric input, hex, and common named colors. In c2d mode, it will accept, but doesn't parse strings like `color('hsl(160, 100%, 50%)')` into Color objects with color components.
 - `colorMode` supports 'rgb', 'srgb', and 'oklch'. Other color modes, like hsv, are outdated and have been superseded by oklch.
-- `red`, `green`, and `blue` functions are deprecated, these exist in Processing Java because a color was stored a single `int` and bitwise operations were necessary to extract color components. In q5, colors are JS objects and their components can be accessed as properties like `myColor.red`, which is more idiomatic to JS.
-- `color.setRed`, `color.setGreen`, and `color.setRed` are deprecated. Set the color object's properties, for example `myColor.red = 200`.
+- `red`, `green`, and `blue` functions are deprecated. These functions were needed in Processing Java because a color was stored a single `int` and bitwise operations were necessary to extract color components. In q5, colors are JS objects and their components can be accessed as properties like `myColor.red`, which is more idiomatic to JS.
+- `color.setRed`, `color.setGreen`, and `color.setRed` are deprecated. Set color components directly, for example `myColor.red = 200`.
 - `noise` function's default noise algorithm is perlin noise. p5's default noise is called "blocky" noise in q5 and using it requires loading the src/q5-noisier.js module.
 - `tint` doesn't change the opacity of an image, instead the tint's alpha value specifies how strong the tint should be, which is more intuitive. To dynamically change the opacity of anything drawn to the canvas, use `opacity(globalAlpha)`.
 - `image` function displays images at their actual size when pixel density is 2 by default, when width and height are not specified as input parameters. This ensures that images look crisp on modern displays. Run `defaultImageScale(1)` to match the behavior of p5.js.
