@@ -25,6 +25,6 @@ Yet, q5 does not aim to be fully backwards compatible with the p5 or Java Proces
 ## Not implemented in q5
 
 - `focused` boolean is not implemented correctly in p5 as of v1.11 (it doesn't get updated after the sketch starts), use `document.hasFocus()` instead.
-- `image.blend`, instead use a graphics object: set `blendMode` and draw an image on top of another image
+- `image.blend` function, instead use a graphics object, set `blendMode`, and draw an image
 - `saveFrames` in p5 is terribly slow, by their own admission it can crash browsers if not severely limited. In q5, use `saveCanvas` each draw call to save frames as image files instead.
 - `saveGif()` see [issue 84](https://github.com/q5js/q5.js/issues/84)
