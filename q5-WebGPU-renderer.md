@@ -118,3 +118,7 @@ function draw() {
 ### Displaying Emojis
 
 Full color emoji characters can't be rendered using the MSDF technique, so draw them using [`textImage`](https://q5js.org/learn/#textImage).
+
+## Advanced Usage
+
+See the wiki page on ["Custom Shaders in q5 WebGPU"](https://github.com/q5js/q5.js/wiki/Custom-Shaders-in-q5-WebGPU)
