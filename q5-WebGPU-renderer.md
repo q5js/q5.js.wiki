@@ -62,6 +62,8 @@ q.draw = () => {
 };
 ```
 
+`createCanvas` should be called before any loading or rendering functions are used. 
+
 If you'd like to know the technical reasons why `Q5.webgpu` had to be an async function, it's because [`GPU.requestAdapter`](https://developer.mozilla.org/en-US/docs/Web/API/GPU/requestAdapter) and `GPUAdapter.requestDevice` are async functions. A [`GPUDevice`](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice) is needed before anything can be drawn to a WebGPU canvas.
 
 ## Text Rendering
