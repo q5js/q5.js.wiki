@@ -15,9 +15,10 @@ rect(50, 50, 100, 100);
 
 This is great because you don't have to declare variables on the file level and then define them in `preload` or `setup`. You can declare and define them at the same time!
 
+If you run `createCanvas` on the top level, it creates a new instance of Q5 and a canvas.
+
 ```js
-new Q5();
-createCanvas(200, 200);
+createCanvas(200);
 
 let cow = loadImage('cow.png');
 
