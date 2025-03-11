@@ -1,6 +1,6 @@
 If you're already familiar with p5.js, you'll find yourself right at home with q5.js!
 
-Yet, q5 does not aim to be fully backwards compatible with the p5 or Java Processing APIs. The creation of q5 was an opportunity to add new features, cut outdated cruft, fix misnaming, and modernize aspects of the API.
+Though q5 is largely backwards compatible with p5.js v1.11, we don't aim to fully replicate the p5 or Java Processing APIs. The creation of q5 was an opportunity to add new features, cut outdated cruft, fix misnaming, and modernize aspects of the API.
 
 ## Exclusive Features
 
@@ -9,13 +9,13 @@ Yet, q5 does not aim to be fully backwards compatible with the p5 or Java Proces
 - [Modular Use](https://github.com/q5js/q5.js/wiki/Modular-Use)
 - [WebGPU Renderer](https://github.com/q5js/q5.js/wiki/q5-WebGPU-renderer)
 
-## Differences between q5 and p5 v2
+## Differences between q5 and p5 v2.0 beta
 
 - q5 retains p5 v1's preload system and offers a function called [`load`][load] for awaitable loading. Use [`disablePreloadSystem`][disablePreloadSystem] to match p5 v2. See the article ["p5.js preload system REMOVED from v2?!"](https://q5js.substack.com/p/p5js-preload-system-removed-from) for more info.
 - q5's default color space is display-p3 on devices that support HDR. It can be changed via [`createCanvas`][createCanvas] options.
 - q5 automatically maps RGB, HSL, and HSB colors to the display-p3 gamut on devices that support HDR. Gamut can be specified in the [`colorMode`][colorMode] function.
 
-## Differences between q5 and p5 v1
+## Differences between q5 and p5 v1.11
 
 - q5's default renderer is called "c2d", it uses [CanvasRenderingContext2D](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D) (aka Canvas2D), just like P2D mode in p5.
 - If a canvas is not created by the user and [`noCanvas`][noCanvas] isn't run before the draw loop starts, then q5 will create a 200x200 canvas automatically. In p5 the default canvas size is 100x100.
