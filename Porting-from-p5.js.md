@@ -2,9 +2,18 @@ If you're already familiar with p5.js, you'll find yourself right at home with q
 
 Yet, q5 does not aim to be fully backwards compatible with the p5 or Java Processing APIs. The creation of q5 was an opportunity to add new features, cut outdated cruft, fix misnaming, and modernize aspects of the API.
 
+q5 has two renderers called "c2d" (Canvas2D backed, like P2D mode in p5) and "webgpu".
+
+## Exclusive Features
+
+- [Top-level Global Mode](https://github.com/q5js/q5.js/wiki/Top%E2%80%90Level-Global-Mode)
+- [Instance Mode](https://github.com/q5js/q5.js/wiki/Instance-Mode)
+- [Modular Use](https://github.com/q5js/q5.js/wiki/Modular-Use)
+- [WebGPU Renderer](https://github.com/q5js/q5.js/wiki/q5-WebGPU-renderer)
+
 ## Differences between q5 and p5
 
-- `createCanvas` used on the file level, creates a new instance of Q5 and a canvas. If you create an instance of Q5 with `new Q5()` or `await Q5.webgpu()`, then `createCanvas` should be called before any loading or rendering functions are used. If a canvas is not created by the user and `noCanvas` isn't run before the draw loop starts, then q5 will create a 200x200 canvas automatically.
+- If a canvas is not created by the user and `noCanvas` isn't run before the draw loop starts, then q5 will create a 200x200 canvas automatically. In p5 the default canvas size is 100x100.
 - `fill`, `stroke`, and `background` can accept any CSS color string in c2d mode.
 - `color` function only parses numeric input, hex, and common named colors. In c2d mode, it will accept, but doesn't parse strings like `color('hsl(160, 100%, 50%)')` into Color objects with color components.
 - `colorMode` supports 'rgb', 'srgb', and 'oklch'. Other color modes, like hsv, are outdated and have been superseded by oklch.
