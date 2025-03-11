@@ -26,13 +26,13 @@ Yet, q5 does not aim to be fully backwards compatible with the p5 or Java Proces
 - [`noise`][noise] function's default noise algorithm is perlin noise. p5's default noise is not real perlin noise, it's called blocky noise in q5 and using it requires loading the q5-noisier module.
 - [`tint`][tint] function's second parameter doesn't change the opacity of an image, instead the tint's alpha specifies how strong the tint should be. To dynamically change the opacity of an image, use [`opacity`][opacity](globalAlpha).
 - [`image`][image] function displays images at their actual size when pixel density is 2 and dimensions are not specified as input parameters. This ensures that images look crisp on modern displays. Run [`defaultImageScale`][defaultImageScale](1) to match the behavior of p5.
-- [`image.trim`][imageTrim] is a new q5 function that removes transparent pixels from the edges of an image. In p5 `trim(str)` removes whitespace from strings, use JavaScript's `string.trim` for that in q5.
-- [`image.copy`][imageCopy] creates a copy of an image, same as calling `image.get` with no parameters.
-- [`inset`][inset]/[`image.inset`][imageInset] is equivalent to the misnamed `copy`/`image.copy` in p5. It can be used to create detail insets, displaying a subsection of an image at a larger scale.
+- [`image.trim`][trim] is a new q5 function that removes transparent pixels from the edges of an image. In p5 `trim(str)` removes whitespace from strings, use JavaScript's `string.trim` for that in q5.
+- [`image.copy`][copy] creates a copy of an image, same as calling `image.get` with no parameters.
+- [`inset`][inset]/[`image.inset`][inset] is equivalent to the misnamed `copy`/`image.copy` in p5. It can be used to create detail insets, displaying a subsection of an image at a larger scale.
 - [`createImage`][createImage], [`loadImage`][loadImage], and [`createGraphics`][createGraphics]: as a last parameter to these functions, `opt` (options) object, users can specify canvas context attributes for an image or graphic. `opt.alpha` is set to true by default.
 - [`loadImage`][loadImage] and other loading functions don't support a failure callback. If an asset fails to load, q5 will simply throw an error and your sketch probably shouldn't run if it can't load its assets. Alternatively, you can check for if the intended asset loaded or not in setup and lazy load a backup asset.
 - `image.pixelDensity` is not a function. q5 images can have a pixelDensity but it must be set in the options object when the image is created or loaded.
-- `log` in q5 is a shortcut for `console.log`, not `Math.log`.
+- [`log`][log] in q5 is a shortcut for `console.log`, not `Math.log`.
 
 ## Not implemented in q5
 
@@ -41,7 +41,8 @@ Yet, q5 does not aim to be fully backwards compatible with the p5 or Java Proces
 - `saveFrames` function in p5 is terribly slow, by their own admission it can crash browsers if not severely limited. In q5, use [`saveCanvas`][saveCanvas] each draw call to save frames as image files instead.
 - `saveGif` function see [issue 84](https://github.com/q5js/q5.js/issues/84)
 
-[load]: https://q5js.org/learn/#disablePreloadSystem
+[log]: https://q5js.org/learn/#log
+[load]: https://q5js.org/learn/#load
 [disablePreloadSystem]: https://q5js.org/learn/#disablePreloadSystem
 [createCanvas]: https://q5js.org/learn/#createCanvas
 [colorMode]: https://q5js.org/learn/#colorMode
@@ -58,10 +59,9 @@ Yet, q5 does not aim to be fully backwards compatible with the p5 or Java Proces
 [opacity]: https://q5js.org/learn/#opacity
 [image]: https://q5js.org/learn/#image
 [defaultImageScale]: https://q5js.org/learn/#defaultImageScale
-[imageTrim]: https://q5js.org/learn/#image.trim
-[imageCopy]: https://q5js.org/learn/#image.copy
+[trim]: https://q5js.org/learn/#trim
+[copy]: https://q5js.org/learn/#copy
 [inset]: https://q5js.org/learn/#inset
-[imageInset]: https://q5js.org/learn/#image.inset
 [createImage]: https://q5js.org/learn/#createImage
 [loadImage]: https://q5js.org/learn/#loadImage
 [createGraphics]: https://q5js.org/learn/#createGraphics
