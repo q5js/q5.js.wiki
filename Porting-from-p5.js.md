@@ -12,7 +12,7 @@ Yet, q5 does not aim to be fully backwards compatible with the p5 or Java Proces
 ## Differences between q5 and p5 v2
 
 - q5 retains p5 v1's preload system and offers a function called [`load`](https://q5js.org/learn/#disablePreloadSystem) for awaitable loading. Use [`disablePreloadSystem`](https://q5js.org/learn/#disablePreloadSystem) to match p5 v2. See the article ["p5.js preload system REMOVED from v2?!"](https://q5js.substack.com/p/p5js-preload-system-removed-from) for more info.
-- q5 automatically sets canvas color space to display-p3 on devices that support HDR.
+- q5's default color space is display-p3 on devices that support HDR. It can be changed via [`createCanvas`](https://q5js.org/learn/#createCanvas) options.
 - q5 automatically maps RGB, HSL, and HSB colors to the display-p3 gamut on devices that support HDR. Gamut can be specified in the [`colorMode`](https://q5js.org/learn/#colorMode) function.
 
 ## Differences between q5 and p5 v1
