@@ -1,4 +1,4 @@
-An [addon](https://en.wikipedia.org/wiki/Plug-in_(computing)) is software that adds on functionality to an existing software system.
+An [addon](https://en.wikipedia.org/wiki/Plug-in_(computing)) is software that adds functionality to an existing software system.
 
 ## Using Addons with q5.js
 
@@ -45,4 +45,4 @@ Note the parameter `$` is the instance of q5. When global mode is enabled, all q
 
 `q` is a proxy between the q5 instance and copies of non-Object properties in the global scope (if global mode is enabled). Only use `q` to update the value of non-Object properties.
 
-Look at q5's source code as examples of how to make addons for q5.
+Look at q5's source code as examples of how to make module addons for q5.
