@@ -17,7 +17,7 @@ To use q5's WebGPU renderer, run `Q5.webgpu()` after the creation of any file le
 ```js
 let message = "Hello world!";
 
-Q5.webgpu();
+Q5.WebGPU();
 
 function setup() {
   createCanvas(200, 100);
@@ -51,7 +51,7 @@ Set the type of your sketch to "module" in your html.
 Await for `Q5.webgpu()` to return a Q5 instance (`q`), which you can then use to set q5 functions such as `draw`. This is necessary because q5 can not "see" functions created in a module's scope.
 
 ```js
-let q = await Q5.webgpu();
+let q = await Q5.WebGPU();
 
 createCanvas(200, 200);
 noStroke();
