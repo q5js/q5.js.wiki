@@ -6,7 +6,7 @@ import 'https://q5js.org/q5.js';
 
 q5 does not provide exports, `Q5` and `createCanvas` are added to the global scope.
 
-For modular use, meaning if you only want to load parts of q5 instead of the whole q5.js default bundle, the "q5-core.js" module must be loaded first.
+If you only want to load parts of q5 instead of the whole q5.js default bundle, "q5-core.js" must be loaded first.
 
 ```js
 import 'https://q5js.org/src/q5-core.js';
@@ -40,7 +40,7 @@ import 'https://q5js.org/src/q5-webgpu-image.js';
 import 'https://q5js.org/src/q5-webgpu-text.js';
 ```
 
-Additional q5 modules:
+Additional addons:
 
 ```js
 import 'https://q5js.org/src/q5-noisier.js';
