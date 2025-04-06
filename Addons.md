@@ -15,9 +15,25 @@ To use addons, simply load them after q5.js:
 
 ## Developing Addons for q5.js
 
-Consider as a first step, posting your idea for a q5.js addon in the #dev channel of the q5 Discord Server. Check if other people would be interested in using it. For your addon to be featured on q5js.org, it needs to have broad appeal and good documentation.
+Consider as a first step, posting your idea for a q5 addon in the #dev channel of the q5 Discord Server. Check if other people would be interested in using it. For your addon to be featured on q5js.org, it needs to have broad appeal and good documentation.
 
-q5 is compatible with p5 Addons because it aliases `Q5` to `p5` and also implements the `p5.prototype.registerMethod` function, so you can develop addons for q5 the same way you would for p5.js v1.
+You can get `q5-core` to load your addon the same way it loads q5's source modules. See the "Modular Use" wiki page for more info.
+
+```js
+Q5.modules.yourAddon = ($, q) => {
+  // your addon code
+};
+```
+
+Note the parameter `$` is the instance of q5. When global mode is enabled, all q5 instance variables are made available in the global scope. If you'd like to keep a q5 instance property "private", prefix its name with an underscore.
+
+`q` is a proxy between the q5 instance and copies of non-Object properties in the global scope (if global mode is enabled). For example, `q.frameCount++` updates the frame count number stored in `$.frameCount` and `window.frameCount`. For best performance, your addon should only use `q` to update the value of non-Objects.
+
+To implement a method that uses q5 v3's preload system, make it add a Promise to the `$._preloadPromises` array. Since v3, q5 uses `Promise.all` to wait until all preload promises are no longer pending before running `setup` and `draw`.
+
+### Legacy p5.js v1 Addon Support
+
+q5 is compatible with p5 Addons because it aliases `Q5` to `p5` and implements `p5.prototype.registerMethod`. You can develop addons for q5 the same way you would for p5.js v1.
 
 ```js
 Q5.prototype.registerMethod('init', function() {
@@ -33,16 +49,10 @@ Q5.prototype.registerMethod('post', function() {
 });
 ```
 
-You can also get `q5-core` to load your addon the same way it loads q5's source modules. See the "Modular Use" wiki page for more info.
+q5 also supports registering preload methods.
 
 ```js
-Q5.modules.yourAddon = ($, q) => {
-  // your addon code
-};
+Q5.prototype.registerPreloadMethod("functionName", objectWithFnProperty);
 ```
 
-Note the parameter `$` is the instance of q5. When global mode is enabled, all q5 instance variables are made available in the global scope. If you'd like to keep a q5 instance property "private", prefix it's name with an underscore.
-
-`q` is a proxy between the q5 instance and copies of non-Object properties in the global scope (if global mode is enabled). Only use `q` to update the value of non-Object properties.
-
-Look at q5's source code as examples of how to make module addons for q5.
+Note that legacy preload methods are responsible for calling `q._decrementPreload()`.
