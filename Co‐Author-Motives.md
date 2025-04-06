@@ -30,8 +30,6 @@ I also started working on q5 because unfortunately I had a bad experience with T
 
 For more info, see my Substack articles ["q5.js WebGPU: A Love Letter to Processing"](https://q5js.substack.com/p/q5js-webgpu-a-love-letter-to-processing) and ["The p5.js Reference Pages are Bad"](https://q5js.substack.com/p/the-p5js-reference-pages-are-bad).
 
-If the q5 project becomes as successful as The Processing Foundation, all contributing developers will be fairly paid for their work. The project will be run as a [worker co-op](https://en.wikipedia.org/wiki/Worker_cooperative).
-
 ## Motivation: Part 3
 
 > This section was written by @Tezumie
