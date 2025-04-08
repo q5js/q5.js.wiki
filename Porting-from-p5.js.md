@@ -11,7 +11,7 @@ Though q5 is largely backwards compatible with p5.js v1.11, we don't aim to full
 
 ## Differences between q5 and p5 v2.0 beta
 
-- q5 retains p5 v1's preload system and offers a function called [`load`][load] for awaitable loading. Use [`disablePreloadSystem`][disablePreloadSystem] to match p5 v2. See the article ["p5.js preload system REMOVED from v2?!"](https://q5js.substack.com/p/p5js-preload-system-removed-from) for more info.
+- q5 retains p5 v1's preload system and offers a function called [`load`][load] for await-able loading. Set [`usePreloadSystem(false)`][usePreloadSystem] to match p5 v2's behavior of having load* functions (such as `loadImage`) return promises.
 - q5's default color space is display-p3 on devices that support HDR. It can be changed via [`createCanvas`][createCanvas] options.
 - q5 automatically maps RGB, HSL, and HSB colors to the display-p3 gamut on devices that support HDR. Gamut can be specified in the [`colorMode`][colorMode] function.
 
@@ -32,7 +32,7 @@ Though q5 is largely backwards compatible with p5.js v1.11, we don't aim to full
 - [`createImage`][createImage], [`loadImage`][loadImage], and [`createGraphics`][createGraphics]: as a last parameter to these functions, `opt` (options) object, users can specify canvas context attributes for an image or graphic. `opt.alpha` is set to true by default.
 - [`loadImage`][loadImage] and other loading functions don't support a failure callback. If an asset fails to load, q5 will simply throw an error and your sketch probably shouldn't run if it can't load its assets. Alternatively, you can check for if the intended asset loaded or not in setup and lazy load a backup asset.
 - `image.pixelDensity` is not a function. q5 images can have a pixelDensity but it must be set in the options object when the image is created or loaded.
-- [`log`][log] in q5 is a shortcut for `console.log`, not `Math.log`.
+- [`log`][log] in q5 is a shortcut for `console.log`, not `Math.log` which is [`loge`](loge) in q5.
 
 ## Not implemented in q5
 
@@ -41,9 +41,7 @@ Though q5 is largely backwards compatible with p5.js v1.11, we don't aim to full
 - `saveFrames` function in p5 is terribly slow, by their own admission it can crash browsers if not severely limited. In q5, use [`saveCanvas`][saveCanvas] each draw call to save frames as image files instead.
 - `saveGif` function see [issue 84](https://github.com/q5js/q5.js/issues/84)
 
-[log]: https://q5js.org/learn/#log
-[load]: https://q5js.org/learn/#load
-[disablePreloadSystem]: https://q5js.org/learn/#disablePreloadSystem
+[usePreloadSystem]: https://q5js.org/learn/#usePreloadSystem
 [createCanvas]: https://q5js.org/learn/#createCanvas
 [colorMode]: https://q5js.org/learn/#colorMode
 [noCanvas]: https://q5js.org/learn/#noCanvas
@@ -64,6 +62,9 @@ Though q5 is largely backwards compatible with p5.js v1.11, we don't aim to full
 [inset]: https://q5js.org/learn/#inset
 [createImage]: https://q5js.org/learn/#createImage
 [loadImage]: https://q5js.org/learn/#loadImage
+[log]: https://q5js.org/learn/#log
+[loge]: https://q5js.org/learn/#loge
+[load]: https://q5js.org/learn/#load
 [createGraphics]: https://q5js.org/learn/#createGraphics
 [blendMode]: https://q5js.org/learn/#blendMode
 [saveCanvas]: https://q5js.org/learn/#saveCanvas
