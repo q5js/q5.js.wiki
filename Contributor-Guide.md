@@ -12,15 +12,15 @@ Code is a language art that can be subjectively judged by its effectiveness at c
 
 Therefore, the q5 team strives to balance code readability with brevity and performance!
 
-> "Make everything as simple as possible, but not simpler" - Albert Einstein
+### ___"Make everything as simple as possible, but not simpler" - Albert Einstein___
 
 Don't overcomplicate things that can be made simpler, but also don't oversimplify.
 
-> "So the writer who breeds more words than he needs, is making a chore for the reader who reads" - Dr. Seuss
+### ___"So the writer who breeds more words than he needs, is making a chore for the reader who reads" - Dr. Seuss___
 
-[Don't Repeat Yourself!](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself) keep code concise through reasonable use of abstractions instead of duplication.
+Less is more and [Don't Repeat Yourself](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself), keep code concise through reasonable use of abstractions instead of duplication.
 
-> "Good enough isn't good enough!" - Ole Kirk Christiansen, founder of LEGO
+### ___"Good enough isn't good enough!" - Ole Kirk Christiansen, founder of LEGO___
 
 I don't believe in skimping on quality to make something "just for kids". q5 should be a joy to use for all.
 
