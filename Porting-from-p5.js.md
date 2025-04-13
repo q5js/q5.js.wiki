@@ -11,9 +11,10 @@ Though q5 is largely backwards compatible with p5.js v1.11, we don't aim to full
 
 ## Differences between q5 and p5 v2.0 beta
 
-- q5 retains p5 v1's preload system and offers a function called [`load`][load] for await-able loading. Set [`usePreloadSystem(false)`][usePreloadSystem] to match p5 v2's behavior of having load* functions (such as `loadImage`) return promises.
-- q5's default color space is display-p3 on devices that support HDR. It can be changed via [`createCanvas`][createCanvas] options.
-- q5 automatically maps RGB, HSL, and HSB colors to the display-p3 gamut on devices that support HDR. Gamut can be specified in the [`colorMode`][colorMode] function.
+- q5 supports both p5 v1's `preload` system and p5 v2's `async setup` loading with promises. p5 v2 doesn't support `preload`. See [`usePreloadSystem`][usePreloadSystem] for more info.
+- In p5 v2 `P2D_HDR` must be passed as the renderer param to `createCanvas`, but in q5 this is unnecessary since q5's default color space is display-p3 on devices that support HDR. This can be changed via [`createCanvas`][createCanvas] options.
+- q5 automatically maps RGB, HSL, and HSB colors to the display-p3 gamut on devices that support HDR, p5 v2 lacks this capability.
+- In q5, gamut can be specified in the [`colorMode`][colorMode] function. In p5 v2, gamut can only specified for RGB formatted colors using the constant `RGB_HDR`.
 
 ## Differences between q5 and p5 v1.11
 
