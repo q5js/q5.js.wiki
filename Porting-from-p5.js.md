@@ -11,7 +11,7 @@ Though q5 is largely backwards compatible with p5.js v1.11, we don't aim to full
 
 ## Differences between q5 and p5 v2.0 beta
 
-- q5 supports both p5 v1's `preload` system and p5 v2's `async setup` loading with promises. p5 v2 doesn't support `preload`. See [`usePreloadSystem`][usePreloadSystem] for more info.
+- q5 supports both p5 v1's `preload` system and p5 v2's `async setup` loading with promises. p5 v2 doesn't support `preload`. See [`usePromiseLoading`][usePromiseLoading] for more info.
 - In p5 v2 `P2D_HDR` must be passed as the renderer param to `createCanvas`, but in q5 this is unnecessary since q5's default color space is display-p3 on devices that support HDR. This can be changed via [`createCanvas`][createCanvas] options.
 - q5 automatically maps RGB, HSL, and HSB colors to the display-p3 gamut on devices that support HDR, p5 v2 lacks this capability.
 - In q5, gamut can be specified in the [`colorMode`][colorMode] function. In p5 v2, gamut can only specified for RGB formatted colors using the constant `RGB_HDR`.
@@ -31,7 +31,7 @@ Though q5 is largely backwards compatible with p5.js v1.11, we don't aim to full
 - [`image.copy`][copy] creates a copy of an image, same as calling `image.get` with no parameters.
 - [`inset`][inset]/[`image.inset`][inset] is equivalent to the misnamed `copy`/`image.copy` in p5. It can be used to create detail insets, displaying a subsection of an image at a larger scale.
 - [`createImage`][createImage], [`loadImage`][loadImage], and [`createGraphics`][createGraphics]: as a last parameter to these functions, `opt` (options) object, users can specify canvas context attributes for an image or graphic. `opt.alpha` is set to true by default.
-- [`loadImage`][loadImage] and other loading functions don't support a failure callback. If an asset fails to load, q5 will simply throw an error and your sketch probably shouldn't run if it can't load its assets. Alternatively, you can check for if the intended asset loaded or not in setup and lazy load a backup asset.
+- [`loadImage`][loadImage] and other load* loading functions do support success callbacks, but their use is deprecated and undocumented, and they don't support a failure callbacks. Use `then` and `catch` with promise based loading instead.
 - `image.pixelDensity` is not a function. q5 images can have a pixelDensity but it must be set in the options object when the image is created or loaded.
 - [`log`][log] in q5 is a shortcut for `console.log`, not `Math.log` which is [`loge`](loge) in q5.
 
@@ -42,7 +42,7 @@ Though q5 is largely backwards compatible with p5.js v1.11, we don't aim to full
 - `saveFrames` function in p5 is terribly slow, by their own admission it can crash browsers if not severely limited. In q5, use [`saveCanvas`][saveCanvas] each draw call to save frames as image files instead.
 - `saveGif` function see [issue 84](https://github.com/q5js/q5.js/issues/84)
 
-[usePreloadSystem]: https://q5js.org/learn/#usePreloadSystem
+[usePromiseLoading]: https://q5js.org/learn/#usePromiseLoading
 [createCanvas]: https://q5js.org/learn/#createCanvas
 [colorMode]: https://q5js.org/learn/#colorMode
 [noCanvas]: https://q5js.org/learn/#noCanvas
