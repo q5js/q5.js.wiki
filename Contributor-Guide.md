@@ -20,11 +20,9 @@ Don't overcomplicate things that can be made simpler, but also don't oversimplif
 
 Less is more and [Don't Repeat Yourself](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself), keep code concise through reasonable use of abstractions instead of duplication.
 
-### ___"Good enough isn't good enough!" - Ole Kirk Christiansen, founder of LEGO___
+### ___"Only the best is good enough!" - Ole Kirk Christiansen, founder of LEGO___
 
-I don't believe in skimping on quality to make something "just for kids". q5 should be a joy to use for all.
-
-Settling for mediocrity is unacceptable, one should always strive for better. Often during development you can start with some code that "just works" but should iterate on it until you find a more perfect solution through experimentation.
+Often during development you can start with some code that "just works" but should iterate on it until you find a more perfect solution through experimentation.
 
 ## Contributing to the Source Code of q5.js
 
