@@ -6,6 +6,8 @@ The easiest way to contribute to q5, or any other repo on GitHub, is by creating
 
 Would you like to contribute to q5.js itself, its documentation, or the q5js.org website? See the relevant sections on this page for more info.
 
+Please read the [Code of Conduct](https://github.com/q5js/q5.js/blob/main/CODE_OF_CONDUCT.md) before contributing. 🤝
+
 ## q5 Coding Principles
 
 Code is a language art that can be subjectively judged by its effectiveness at communicating its functionality to humans. Code can also be objectively measured by its performance. Since JavaScript is served over a network, size is a factor as well.
