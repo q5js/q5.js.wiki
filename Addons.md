@@ -15,44 +15,104 @@ To use addons, simply load them after q5.js:
 
 ## Developing Addons for q5.js
 
-Consider as a first step, posting your idea for a q5 addon in the #dev channel of the q5 Discord Server. Check if other people would be interested in using it. For your addon to be featured on q5js.org, it needs to have broad appeal and good documentation.
+Consider as a first step, posting your idea for an addon in the #dev channel of the q5 Discord Server. Check if other people would be interested in using it. For your addon to be featured on q5js.org, it needs to have broad appeal and good documentation.
 
-You can get `q5-core` to load your addon the same way it loads q5's source modules. See the "Modular Use" wiki page for more info.
+### q5's Addon System
 
-```js
-Q5.modules.yourAddon = ($, q) => {
-  // your addon code
-};
-```
-
-Note the parameter `$` is the instance of q5. When global mode is enabled, all q5 instance variables are made available in the global scope. If you'd like to keep a q5 instance property "private", prefix its name with an underscore.
-
-`q` is a proxy between the q5 instance and copies of non-Object properties in the global scope (if global mode is enabled). For example, `q.frameCount++` updates the frame count number stored in `$.frameCount` and `window.frameCount`. For best performance, your addon should only use `q` to update the value of non-Objects.
-
-To implement a method that uses q5 v3's preload system, make it add a Promise to the `$._preloadPromises` array. Since v3, q5 uses `Promise.all` to wait until all preload promises are no longer pending before running `setup` and `draw`.
-
-### Legacy p5.js v1 Addon Support
-
-q5 is compatible with p5 Addons because it aliases `Q5` to `p5` and implements `p5.prototype.registerMethod`. You can develop addons for q5 the same way you would for p5.js v1.
+Here's a simple example of how to add a lifecycle hook to q5 that runs before the user's `draw` function.
 
 ```js
-Q5.prototype.registerMethod('init', function() {
-  // runs upon the initialization of an instance of Q5, before `preload`
+/* addon.js */
+
+Q5.addHook('predraw', function ($) {
+  $.background('pink');
 });
 
-Q5.prototype.registerMethod('pre', function() {
-  // runs before each `draw` call
-});
+/* sketch.js */
 
-Q5.prototype.registerMethod('post', function() {
-  // runs after each `draw` call
-});
+function draw() {
+  circle(mouseX, mouseY, 50);
+}
 ```
 
-q5 also supports registering preload methods.
+There are 6 lifecycle hooks:
+
+- "init"
+- "presetup"
+- "postsetup"
+- "predraw"
+- "postdraw"
+- "remove"
+
+"init" hooks run when a new instance of q5 is created.
+
+Note the parameter `$` is the instance of q5 (equivalent to `this` inside a hook function). You can attach your module's user facing functions, Objects, and classes to it in an "init" hook.
+
+When global mode is enabled, all q5 instance variables are made available in the global scope (`window`). If you'd like to keep a q5 instance property private, no accessible in the global scope, prefix its name with an underscore.
+
+### Supporting both q5 and p5
+
+q5 can load addons made for p5 because it supports `p5.registerAddon` from v2 and `p5.prototype.registerMethod` from v1. q5 also adds `p5` to the global scope as an alias for `Q5`.
+
+p5 v1 had a great addon system but p5 v2.0 replaced it with a more cumbersome API that also offers less features (it's missing an "init" hook). `p5.registerAddon` requires that lifecycle hooks be defined on a `lifecyles` object, forcing most addon code to be written with two indentations. It sucks.
+
+So if you want to make an addon that supports q5, p5 v2, and p5 v1, then consider doing it the other way: adding support for `Q5.addHook` to p5 and making `Q5` an alias for `p5`.
+
+```js
+/* addon.js */
+
+// alias p5 to Q5 and add support for `addLifeCycleHook` to p5
+if (typeof window == 'object' && !window.Q5) {
+  window.Q5 = window.p5;
+  if (p5.registerAddon) {
+    p5.addLifecycleHook = (name, fn) => {
+      p5.registerAddon((a, b, lifecycles) => (lifecycles[name] = fn));
+    };
+  } else {
+    p5.addLifecycleHook = (name, fn) => {
+      p5.prototype.registerMethod(name, fn);
+    };
+  }
+}
+
+// your addon code
+Q5.addHook('predraw', function ($) {
+  $.background('pink');
+});
+
+/* sketch.js */
+
+function setup() {
+  createCanvas(200, 200);
+}
+
+function draw() {
+  circle(mouseX, mouseY, 50);
+}
+```
+
+This will work with q5 and p5!
+
+### Adding Preload-able Functions
+
+To implement a function, like `loadImage`, that uses q5 v3's preload system, make it add a Promise to the `$._preloadPromises` array. Since v3, q5 uses `Promise.all` to wait until all preload promises are no longer pending before running `setup` and `draw`.
+
+q5 also supports the legacy p5 v1 way of registering preload methods.
 
 ```js
 Q5.prototype.registerPreloadMethod("functionName", objectWithFnProperty);
 ```
 
-Note that legacy preload methods are responsible for calling `q._decrementPreload()`.
+Note that legacy preload methods are responsible for calling `$._decrementPreload()`.
+
+### Creating q5 Module Addons
+
+q5-core.js creates an instance of q5 by adding q5 modules, then q5 renderer modules, and then "init" lifecycle hooks.
+
+```js
+Q5.modules.yourModule = ($, q) => {
+  // your q5 module code
+};
+```
+
+`q` is a proxy between the q5 instance and copies of non-Object properties in the global scope (if global mode is enabled). For example, `q.frameCount++` updates the frame count number stored in `$.frameCount` and `window.frameCount`. For best performance, your addon should only use `q` to update the value of non-Objects.
