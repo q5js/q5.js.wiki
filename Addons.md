@@ -59,12 +59,11 @@ p5 v1 had a great addon system but p5 v2 replaced it with a more cumbersome API 
 
 So if you want to make an addon that supports q5 and p5 v2, consider doing it the q5 way. 
 
-This example provides code you can copy/paste into your own addon code, which adds the `addHook` function to `p5` and making `Q5` an alias for `p5`.
+This example provides code you can copy/paste into your own addon code, which adds the `addHook` function to `p5` and makes `Q5` an alias for `p5`.
 
 ```js
 /* addon.js */
 
-// alias p5 to Q5 and add support for `addLifeCycleHook` to p5
 if (typeof window == 'object' && !window.Q5) {
   window.Q5 = window.p5;
   p5.addLifecycleHook = (name, fn) => {
