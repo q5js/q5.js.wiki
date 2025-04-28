@@ -54,7 +54,7 @@ When global mode is enabled, all q5 instance variables are made available in the
 
 q5 can load addons made for p5 because it supports `p5.registerAddon` from v2 and `p5.prototype.registerMethod` from v1. q5 also adds `p5` to the global scope as an alias for `Q5`.
 
-p5 v1 had a great addon system but p5 v2.0 replaced it with a more cumbersome API that also offers less features (it's missing an "init" hook). `p5.registerAddon` requires that lifecycle hooks be defined on a `lifecyles` object, forcing most addon code to be written with two indentations. It sucks.
+p5 v1 had a great addon system but p5 v2.0 replaced it with a more cumbersome API that also offers less features (it's missing an "init" hook). `p5.registerAddon` requires that lifecycle hooks be defined on a `lifecyles` object, forcing most addon code to be written with two indentations. It's pretty bad.
 
 So if you want to make an addon that supports q5, p5 v2, and p5 v1, then consider doing it the other way: adding support for `Q5.addHook` to p5 and making `Q5` an alias for `p5`.
 
