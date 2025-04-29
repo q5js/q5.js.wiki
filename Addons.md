@@ -67,7 +67,7 @@ This example provides code you can copy/paste into your own addon code, which ad
 if (typeof window == 'object' && !window.Q5) {
   window.Q5 = window.p5;
   p5.addLifecycleHook = (name, fn) => {
-    p5.registerAddon((a, b, lifecycles) => (lifecycles[name] = fn));
+    p5.registerAddon((p5, proto, lifecycles) => (lifecycles[name] = fn));
   };
 }
 
@@ -89,6 +89,14 @@ function draw() {
 ```
 
 This will work with q5 and p5!
+
+### Proxy
+
+Note that this feature is not available in p5.
+
+In q5 an input param `q` is passed to lifecycle hook functions.
+
+`q` is a JS [Proxy](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Proxy) between the q5 instance and copies of non-Object properties in the global scope (if global mode is enabled). For example, `q.frameCount++` updates the frame count number stored in `$.frameCount` and `window.frameCount`. For best performance, your addon should only use `q` to update the value of non-Objects.
 
 ### Adding Preload-able Functions
 
@@ -112,4 +120,3 @@ Q5.modules.yourModule = ($, q) => {
 };
 ```
 
-`q` is a proxy between the q5 instance and copies of non-Object properties in the global scope (if global mode is enabled). For example, `q.frameCount++` updates the frame count number stored in `$.frameCount` and `window.frameCount`. For best performance, your addon should only use `q` to update the value of non-Objects. It's passed as an input param to lifecycle hook functions, but note that this feature is not available in p5.
