@@ -1,6 +1,6 @@
 First time coding? That's awesome! 🥳
 
-q5.js is a great place to start, but note that q5's Learn pages are a reference for using q5 and don't cover the absolute basics. So that's why I made this page.
+q5.js is a great place to start, but note that q5's Learn pages are a reference for using q5 and don't cover the absolute basics. So that's why I wrote this page.
 
 Programs that use q5.js are endearingly referred to as sketches. ✍️ They're written in JavaScript (JS), the most widely used programming language. It provides access to all the powerful tools inside your web browser. ⚡️
 
