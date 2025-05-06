@@ -29,7 +29,7 @@ Note that with this method of using q5 WebGPU, you can only use q5 functions and
 
 Try it out with the OpenProcessing online code editor!
 
-https://openprocessing.org/sketch/2471587
+https://openprocessing.org/sketch/2534845
 
 ## q5 WebGPU differences
 
@@ -56,7 +56,7 @@ let q = await Q5.WebGPU();
 createCanvas(200, 200);
 noStroke();
 
-q.draw = () => {
+q.draw = function () {
   clear();
   rect(50, 50, 100, 100);
 };
