@@ -1,0 +1,68 @@
+This wiki page contains a overview of why q5 was developed and chronicles the project's history.
+
+## q5xjs v0 : Sept 2020 - Aug 2021
+
+> This section was written by @LingDong-
+
+After having used many graphics libraries across many different languages, I have found that the Processing system has one huge advantage over others:
+
+It gets stuff drawn onto the screen quick and easy!
+
+This might sound silly, but it actually means a lot for people concerned with creative expression. The easier it is to try things out, before one's time and patience is up, the greater chance that you'll get something nice in the end. Therefore, although you can theoretically achieve the exact same result in any decent graphics system, the tool does matter in practice. Artists want more time to spend actually working on how their piece looks, instead of wondering why the computer doesn't work as intended.
+
+At [Carnegie Mellon University](https://www.cmu.edu/cfa/studio/index.html), where I studied computational art, p5.js is taught as _the_ framework for the web, and its been a great introduction. However, due to some of the ways in which p5.js is implemented, I found myself using it less and less as I made more and more projects. Lately, I've found that I'll reach directly for the standard JavaScript/Web APIs instead of p5.js. I sometimes think of this as shedding the training wheels on one's bicycle. But I missed the artist-centered logic of the p5 interface! I started thinking, "Is there a better way?"
+
+Just to clarify, I think the official p5.js implementation is perfectly justified for its philosophy and suitability for its intended purpose, but my own needs are different enough that I think they justify another implementation instead of pull requests to the official one.
+
+In fact, its not uncommon for successful software systems to have multiple implementations of the same spec (think: compilers of C, implementations of SQL, and engines of JavaScript). This allows the user to choose a backend that best suits their goals or needs. When one is using p5.js (or Processing or OpenFrameworks), what one is really using is the same set of commands, the intuitive way of describing drawings, that empowers creative expression. The actual way these commands are implemented internally is incidental; it should be possible to swap internal implementations as necessary.
+
+## q5 v1 : Feb 2023 - June 2024
+
+> This section was written by @quinton-ashley
+
+I thought @LingDong-'s work on q5 and the idea itself had great potential but the codebase was no longer being maintained and seemed abandoned. I fixed all the issues in q5xjs and [asked to become a project maintainer](https://github.com/LingDong-/q5xjs/issues/23) but never got a response.
+
+So I decided to fork q5xjs (public domain licensed) and implement more of the p5.js API. My initial goal was just to make it work with [p5play](https://p5play.org).
+
+An increase in performance of even a few frames per second can make a significant difference in the user experience of a work of interactive art or a game, especially on mobile devices.
+
+Thanks to @LingDong-'s design, q5 v1 was pretty well organized, super lightweight, and utilized many modern JS features!
+
+I got q5 v1 working with p5play and p5.sound by December of 2023.
+
+I started putting more serious work into q5 because unfortunately I'd been having a bad experience with The Processing Foundation. Simple bug fixes I contributed to p5.js took over 5 months to be released. I thought that was unacceptable given how well funded TPF is. I was also saddened by TPF's betrayal of Ben Fry, a co-author of Processing.
+
+For more info, see ["q5.js WebGPU: A Love Letter to Processing"](https://q5js.substack.com/p/q5js-webgpu-a-love-letter-to-processing).
+
+To entice people to switch from p5 to q5, I added exclusive new features like top level global mode, the q5 module system, and HDR support.
+
+## q5 v2 era : June 2024 - May 2025
+
+> This section was written by @Tezumie
+
+My journey into contributing to q5.js began with a deep passion for creative coding. I initially built my own library, T5.js, from scratch to learn more about the inner workings of a creative coding library. This project was driven by my desire to understand and enhance the process of creating visual art through code.
+
+The q5.js team took notice of my work on T5.js and reached out to suggest we combine our efforts to further develop q5. We shared similar goals: minimizing the size of the library, optimizing performance, and adding much-needed functionalities that p5.js had yet to implement.
+
+One of the aspects I love most about q5.js is its compatibility with p5.js add-ons, something my custom T5.js project lacked. Working with Quinton and the team has allowed me to get creative with new functionalities in q5 as well. We've collaborated on several features.
+
+I genuinely love creative coding and engage with it every day, giving me a deep insight into the needs and potential improvements for a library like q5. My hope is to bring this knowledge and enthusiasm to our work on q5, continually advancing the library to better serve the creative coding community.
+
+> This section was written by @quinton-ashley
+
+The p5js.org redesign in October 2024 left a lot of documentation pages in a broken state for months. I began to view p5play's dependence on p5 as a liability. I figured that I wouldn't be able to market p5play to a larger audience without having q5 form a more solid foundation.
+
+Tezumie's Simple Docs framework, modified to accept typescript declaration files, formed the basis for q5's Learn pages.
+
+By December 2024 I'd written a good portion of the documentation.
+
+For more info, see ["The p5.js Reference Pages are Bad"](https://q5js.substack.com/p/the-p5js-reference-pages-are-bad).
+
+## q5 v3 : May 2025 - Present
+
+The addition of WebGPU, a new HTML5 canvas backend, released in Chrome 113 two years prior, presented me with an exciting opportunity to create an entirely new renderer that could set q5 apart in a more significant way.
+
+Work on q5.js WebGPU began in May 2024, yet this "summer project" of mine ended up taking a whole year! I suppose I was a bit overly optimistic, considering I knew nothing about low-level graphics programming when I started.
+
+
+
