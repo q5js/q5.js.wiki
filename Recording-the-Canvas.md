@@ -13,8 +13,20 @@ You may want to consider using a screen capture tool like [OBS Studio](https://o
 
 HDR video encoding is not yet supported by any web browser.
 
-Consistent frame rates are not guaranteed. This means videos require re-encoding before they can be edited in QuickTime, Da Vinci Resolve, and other video editing software.
+The big problem is it records at a variable frame rate (VFR). This means videos require re-encoding before they can be edited in video editing software, such as QuickTime and Da Vinci Resolve.
 
 ## Re-Encoding
 
-To re-encode videos at a consistent frame rate and higher compression level (for a smaller file size), use a tool like ffmpeg or HandBrake.
+To re-encode videos at a consistent frame rate and higher compression level (for a smaller file size), use a tool like HandBrake or ffmpeg.
+
+Chat AI is good at explaining video encoding setting and can help you use ffmpeg.
+
+For example, this command takes an input file produced by MediaRecorder in Chrome and converts it to playback at 60fps with high visual quality with the h.265 (HVEC) compression format, with GPU hardware acceleration.
+
+```zsh
+ffmpeg -i input.mp4 \
+-c:v hevc_videotoolbox -q:v 50 \
+-r 60 \
+-tag:v hvc1 \
+output.mp4
+```
