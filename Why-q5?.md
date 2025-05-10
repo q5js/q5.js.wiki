@@ -16,7 +16,7 @@ Just to clarify, I think the official p5.js implementation is perfectly justifie
 
 In fact, its not uncommon for successful software systems to have multiple implementations of the same spec (think: compilers of C, implementations of SQL, and engines of JavaScript). This allows the user to choose a backend that best suits their goals or needs. When one is using p5.js (or Processing or OpenFrameworks), what one is really using is the same set of commands, the intuitive way of describing drawings, that empowers creative expression. The actual way these commands are implemented internally is incidental; it should be possible to swap internal implementations as necessary.
 
-## q5 v1 : Feb 2023 - June 2024
+## q5.js v1 : Feb 2023 - June 2024
 
 > This section was written by @quinton-ashley
 
@@ -34,9 +34,9 @@ I started putting more serious work into q5 because unfortunately I had a bad ex
 
 For more info, see ["q5.js WebGPU: A Love Letter to Processing"](https://q5js.substack.com/p/q5js-webgpu-a-love-letter-to-processing).
 
-To entice people to switch from p5 to q5, I added exclusive new features like top level global mode, the q5 module system, and HDR support.
+To entice people to switch from p5 to q5, for v2 I added exclusive new features like top level global mode, the q5 module system, and HDR support.
 
-## q5 v2 era : June 2024 - May 2025
+## q5.js v2 : June 2024 - May 2025
 
 > This section was written by @Tezumie
 
@@ -52,17 +52,22 @@ I genuinely love creative coding and engage with it every day, giving me a deep 
 
 The p5js.org redesign in October 2024 left a lot of documentation pages in a broken state for months. This vindicated my intuition that p5play's dependence on p5 was a liability. I figured that I wouldn't be able to market p5play to a larger audience without having q5 form a more solid foundation.
 
-Tezumie's Simple Docs framework, modified to accept typescript declaration files, formed the basis for q5's Learn pages.
+Tezumie's [Simple Docs framework](https://github.com/Tezumie/Simple-Docs) inspired the UI of q5's Learn pages. I modified it to have a unique q5 branded aesthetic and to accept typescript declaration files. The docs are generated on the fly from q5.d.ts.
 
 By December 2024 I'd written a good portion of the documentation and announced that q5 was ready for public use.
 
 For more info, see ["The p5.js Reference Pages are Bad"](https://q5js.substack.com/p/the-p5js-reference-pages-are-bad).
 
-## q5 v3 : May 2025 - Present
+Tezumie also helped with the [q5-record](https://q5js.org/learn/#recordSection) module.
 
-The addition of WebGPU, a new HTML5 canvas backend, released in Chrome 113 two years prior, presented me with an exciting opportunity to create an entirely new renderer that could set q5 apart in a more significant way.
+My most intensive work on q5 occurred during the beta phase of v3's development.
 
-Work on q5.js WebGPU began in May 2024, yet this "summer project" of mine ended up taking a whole year! I suppose I was a bit overly optimistic, considering I knew nothing about low-level graphics programming when I started.
+After p5 v2 was released in April 2025, nearly all its non-WebGL related new features were added to q5.
 
+## q5.js v3 : May 2025 - Present
 
+Two years prior in Chrome 113, a new HTML5 canvas backend, WebGPU, was released. This presented me with an exciting opportunity to create an entirely new renderer that could set q5 apart in a more significant way.
 
+My work on q5 WebGPU began in May 2024. I knew nothing about low-level graphics programming when I started, so my initial goal for it to be a "summer project" was a bit overly optimistic! It ended up taking a whole year full of experimentation and refactors in pursuit of highly optimized performance.
+
+q5 v3 is the fastest graphics library for creative coding on the web.
