@@ -21,7 +21,7 @@ To re-encode videos at a consistent frame rate and higher compression level (for
 
 Chat AI is good at explaining video encoding setting and can help you use ffmpeg.
 
-For example, this command takes an input file produced by MediaRecorder in Chrome and converts it to playback at 60fps with high visual quality with the h.265 (HVEC) compression format, with GPU hardware acceleration.
+This command takes an input file produced by MediaRecorder in Chrome and converts it to playback at 60fps with high visual quality with the h.265 (HVEC) compression format, with GPU hardware acceleration.
 
 ```zsh
 ffmpeg -i input.mp4 \
