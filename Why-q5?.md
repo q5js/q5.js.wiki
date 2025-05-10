@@ -20,17 +20,17 @@ In fact, its not uncommon for successful software systems to have multiple imple
 
 > This section was written by @quinton-ashley
 
-I thought @LingDong-'s work on q5 and the idea itself had great potential but the codebase was no longer being maintained and seemed abandoned. I fixed all the issues in q5xjs and [asked to become a project maintainer](https://github.com/LingDong-/q5xjs/issues/23) but never got a response.
-
-So I decided to fork q5xjs (public domain licensed) and implement more of the p5.js API. My initial goal was just to make it work with [p5play](https://p5play.org).
-
 An increase in performance of even a few frames per second can make a significant difference in the user experience of a work of interactive art or a game, especially on mobile devices.
 
-Thanks to @LingDong-'s design, q5 v1 was pretty well organized, super lightweight, and utilized many modern JS features!
+So I thought @LingDong-'s work on q5 and the idea itself had great potential but the codebase was no longer being maintained and seemed abandoned. I fixed all the issues in q5xjs and [asked to become a project maintainer](https://github.com/LingDong-/q5xjs/issues/23) but never got a response.
 
-I got q5 v1 working with p5play and p5.sound by December of 2023.
+Thus, I decided to fork q5xjs (public domain licensed) and implement more of the p5.js API. My initial goal was just to make it work with [p5play](https://p5play.org).
 
-I started putting more serious work into q5 because unfortunately I'd been having a bad experience with The Processing Foundation. Simple bug fixes I contributed to p5.js took over 5 months to be released. I thought that was unacceptable given how well funded TPF is. I was also saddened by TPF's betrayal of Ben Fry, a co-author of Processing.
+Thanks to @LingDong-'s design, q5 was pretty well organized, super lightweight, and utilized many modern JS features!
+
+I released q5 v1 in February 2023 and got it working with p5.sound and p5play shortly after.
+
+I started putting more serious work into q5 because unfortunately I had a bad experience with The Processing Foundation. Simple bug fixes I contributed to p5.js took over 5 months to be released. I thought that was unacceptable given how well funded TPF is. Ben Fry, a co-author of Processing, also left TPF in October 2023, claiming that they were wasting the $10 million they were gifted by NFT artists.
 
 For more info, see ["q5.js WebGPU: A Love Letter to Processing"](https://q5js.substack.com/p/q5js-webgpu-a-love-letter-to-processing).
 
@@ -50,11 +50,11 @@ I genuinely love creative coding and engage with it every day, giving me a deep 
 
 > This section was written by @quinton-ashley
 
-The p5js.org redesign in October 2024 left a lot of documentation pages in a broken state for months. I began to view p5play's dependence on p5 as a liability. I figured that I wouldn't be able to market p5play to a larger audience without having q5 form a more solid foundation.
+The p5js.org redesign in October 2024 left a lot of documentation pages in a broken state for months. This vindicated my intuition that p5play's dependence on p5 was a liability. I figured that I wouldn't be able to market p5play to a larger audience without having q5 form a more solid foundation.
 
 Tezumie's Simple Docs framework, modified to accept typescript declaration files, formed the basis for q5's Learn pages.
 
-By December 2024 I'd written a good portion of the documentation.
+By December 2024 I'd written a good portion of the documentation and announced that q5 was ready for public use.
 
 For more info, see ["The p5.js Reference Pages are Bad"](https://q5js.substack.com/p/the-p5js-reference-pages-are-bad).
 
