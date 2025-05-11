@@ -7,13 +7,13 @@ computer still may not be able to do it in real time. If real-time
 interaction while recording is a priority, consider reducing
 the canvas' size, frame rate, and/or recording bitrate.
 
-## Limitations
+## MediaRecorder Limitations
 
 You may want to consider using a screen capture tool like [OBS Studio](https://obsproject.com) instead, due to MediaRecorder's limitations.
 
 HDR video encoding is not yet supported by any web browser.
 
-The big problem is it records at a variable frame rate (VFR). This means videos require re-encoding before they can be edited in video editing software, such as QuickTime and Da Vinci Resolve.
+The big problem is it records at a variable frame rate (VFR), which means output video can't be used in popular video editing software like QuickTime and Da Vinci Resolve. The recordings requires re-encoding before they can be edited.
 
 ## Re-Encoding
 
@@ -30,3 +30,13 @@ ffmpeg -i input.mp4 \
 -tag:v hvc1 \
 output.mp4
 ```
+
+## Save Frames to Encode a Video
+
+To get even higher quality videos compared to the built-in MediaRecorder and screen recorder apps, try this technique.
+
+You can use the [`save`](https://q5js.org/learn/#save) function to save an image of the canvas after each draw cycle. Be sure to give the image a name that includes the value of `frameCount` at the end.
+
+Then use a tool like ffmpeg to create a video from the saved frames. For reference this is the same technique stop motion filmmakers use.
+
+Note that this method requires more memory than screen recording.
