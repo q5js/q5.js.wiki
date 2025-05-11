@@ -13,9 +13,9 @@ the canvas' size, frame rate, and/or recording bitrate.
 
 You may want to consider using a screen capture tool like [OBS Studio](https://obsproject.com) instead, due to MediaRecorder's limitations.
 
-HDR video encoding is not yet supported by any web browser.
+HDR video encoding is not yet supported by any web browser
 
-The big problem is it records at a variable frame rate (VFR), which means output video can't be used in popular video editing software like QuickTime and Da Vinci Resolve. The recordings requires re-encoding before they can be edited.
+Recordings are made at a variable frame rate (VFR), which means output videos need to be re-encoded before they can be used in popular video editing software like QuickTime and Da Vinci Resolve.
 
 ### Re-Encoding
 
