@@ -22,5 +22,5 @@ q5 is also available on [npm](https://www.npmjs.com/package/q5) and [jsr](https:
 
 q5 can also be used server side with node, bun, or deno!
 
-https://github.com/q5js/q5-node-template
+https://github.com/q5js/q5-node-template  
 https://github.com/q5js/q5-deno-template
