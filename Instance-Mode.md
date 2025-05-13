@@ -46,5 +46,5 @@ let sketch = (q) => {
 let q = new Q5(sketch);
 ```
 
-[p5's instance mode]: https://archive.p5js.org/examples/instance-mode-instantiation.html
+[p5's function-scoped instance mode]: https://archive.p5js.org/examples/instance-mode-instantiation.html
 [with statement]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/with
