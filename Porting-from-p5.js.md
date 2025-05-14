@@ -9,7 +9,7 @@ Though q5 is largely backwards compatible with p5.js v1.11, we don't aim to full
 - [Modular Use](https://github.com/q5js/q5.js/wiki/Modular-Use)
 - [WebGPU Renderer](https://github.com/q5js/q5.js/wiki/q5-WebGPU-renderer)
 
-## Differences between q5 and p5 v2.0 beta
+## Differences between q5 and p5 v2
 
 - q5 supports both p5 v1's `preload` system and p5 v2's `async setup` loading with promises. p5 v2 doesn't support `preload`. See [`usePromiseLoading`][usePromiseLoading] for more info.
 - In p5 v2 `P2D_HDR` must be passed as the renderer param to `createCanvas`, but in q5 this is unnecessary since q5's default color space is display-p3 on devices that support HDR. This can be changed via [`createCanvas`][createCanvas] options.
