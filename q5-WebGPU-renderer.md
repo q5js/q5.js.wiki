@@ -2,6 +2,8 @@ The [WebGPU](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API) graphi
 
 As of February 2025, WebGPU is fully supported in Google Chrome and Edge. 🎉
 
+In June 2025, Apple announced that Safari 26 will have default support for WebGPU.
+
 ## Why use q5 WebGPU?
 
 q5 WebGPU is many times faster than p5.js, in common use cases.
