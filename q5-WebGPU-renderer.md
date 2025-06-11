@@ -40,7 +40,7 @@ https://openprocessing.org/sketch/2534845
 
 ## Module Usage
 
-Note that `Q5.webgpu` is an async function, so [top level global mode](https://github.com/q5js/q5.js/wiki/Top%E2%80%90Level-Global-Mode) can only be achieved inside a JS module.
+Note that `Q5.WebGPU` is an async function, so [top level global mode](https://github.com/q5js/q5.js/wiki/Top%E2%80%90Level-Global-Mode) can only be achieved inside a JS module.
 
 Set the type of your sketch to "module" in your html.
 
@@ -48,7 +48,7 @@ Set the type of your sketch to "module" in your html.
 <script type="module" src="sketch.js">
 ```
 
-Await for `Q5.webgpu()` to return a Q5 instance (`q`), which you can then use to set q5 functions such as `draw`. This is necessary because q5 can not "see" functions created in a module's scope.
+Await for `Q5.WebGPU()` to return a Q5 instance (`q`), which you can then use to set q5 functions such as `draw`. This is necessary because q5 can not "see" functions created in a module's scope.
 
 ```js
 let q = await Q5.WebGPU();
@@ -64,7 +64,7 @@ q.draw = function () {
 
 `createCanvas` should be called before any loading or rendering functions are used. 
 
-If you'd like to know the technical reasons why `Q5.webgpu` had to be an async function, it's because [`GPU.requestAdapter`](https://developer.mozilla.org/en-US/docs/Web/API/GPU/requestAdapter) and `GPUAdapter.requestDevice` are async functions. A [`GPUDevice`](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice) is needed before anything can be drawn to a WebGPU canvas.
+If you'd like to know the technical reasons why `Q5.WebGPU` had to be an async function, it's because [`GPU.requestAdapter`](https://developer.mozilla.org/en-US/docs/Web/API/GPU/requestAdapter) and `GPUAdapter.requestDevice` are async functions. A [`GPUDevice`](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice) is needed before anything can be drawn to a WebGPU canvas.
 
 ## Text Rendering
 
@@ -99,7 +99,7 @@ Optionally, you can use q5's [msdf-minifier](https://github.com/q5js/q5.js/blob/
 Fonts must be in MSDF format with the file ending "-msdf.json".
 
 ```js
-Q5.webgpu();
+Q5.WebGPU();
 
 function preload() {
   loadFont('arial-msdf.json');
