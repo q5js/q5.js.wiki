@@ -11,20 +11,20 @@ Here's a brief overview of stuff you should know about JS before you start using
 Keywords:
 
 - `let` : creates a variable that stores data
-- `function` : stores a code block that can be run many times
+- `function` : a code block that can be run many times
 
 Syntax:
 
 - `*` : multiplication operator
 - `%` : modulo operator, gets the remainder of a division
-- `' '` : single quotes, contain text data (called a string)
+- `"`/`'` : quotes or single quotes, contain text data (called a string)
 - `( )` : function inputs go inside parentheses
 - `{ }` : code block, can contain multiple lines of code
 - `;` : used to end a line of code
 
 You probably can't memorize all this info in one read, so keep this tab open for reference as you look at q5's Learn Pages. 😅
 
-If you come across something you'd like a detailed explanation of, ask your teacher or an LLM chat AI. Note that although AI may know a lot about coding, only you have the ability to create your very own, genuinely new art that no one's ever imagined before. 🧠
+If you come across something you'd like a detailed explanation of, ask your teacher or chat AI. Note that although AI may know a lot about coding, only you have the ability to create your very own, genuinely new art that no one's ever imagined before. 🧠
 
 Many thousands of people started learned about programming using Processing, which q5.js is based on, and you can do it too! 🤝
 
