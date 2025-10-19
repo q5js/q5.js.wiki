@@ -10,7 +10,40 @@ q5's WebGPU renderer can perform over 32x faster than p5.js.
 
 When you intend for a q5 sketch to use WebGPU, but WebGPU is not supported on a viewer's browser, q5 will put a warning in the console, apply a compatibility layer, and display the sketch with the fallback Canvas2D renderer.
 
-## Basic Usage
+## q5 WebGPU differences
+
+- The origin of the canvas (0, 0) is in the center, not the top left.
+- The default color mode is RGB in 0-1 "float" format: `colorMode(RGB, 1)`.
+- Unlike in p5's WebGL mode, mouse and touch coordinates align with canvas pixel values.
+- Fonts must be loaded in [MSDF format](#text-rendering).
+
+## Module Usage
+
+I recommend using q5 WebGPU in an ESM (JavaScript module), which enables top-level global mode.
+
+Set the type of your sketch script to "module" in your html.
+
+```html
+<script type="module" src="sketch.js">
+```
+
+In your sketch, await for `createCanvas` to load WebGPU and create a canvas. Set functions like `draw` on `Q5` itself.
+
+```js
+await createCanvas(200);
+noStroke();
+
+Q5.draw = function () {
+  clear();
+  rect(50, 50, 100, 100);
+};
+```
+
+`createCanvas` should be called before any loading or rendering functions are used.
+
+Loading WebGPU is async because [`GPU.requestAdapter`](https://developer.mozilla.org/en-US/docs/Web/API/GPU/requestAdapter) and `GPUAdapter.requestDevice` are async functions. A [`GPUDevice`](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice) is needed before anything can be drawn to a WebGPU canvas.
+
+## Classic Script Usage
 
 To use q5's WebGPU renderer, run `Q5.webgpu()` after the creation of any file level variables.
 
@@ -30,37 +63,6 @@ Note that with this method of using q5 WebGPU, you can only use q5 functions and
 Try it out with the OpenProcessing online code editor!
 
 https://openprocessing.org/sketch/2534845
-
-## q5 WebGPU differences
-
-- The origin of the canvas (0, 0) is in the center, not the top left.
-- The default color mode is RGB in 0-1 "float" format: `colorMode(RGB, 1)`.
-- Unlike in p5's WebGL mode, mouse and touch coordinates align with canvas pixel values.
-- Fonts must be loaded in [MSDF format](#text-rendering).
-
-## Module Usage
-
-Set the type of your sketch to "module" in your html.
-
-```html
-<script type="module" src="sketch.js">
-```
-
-Await for `createCanvas` to load WebGPU and create a canvas. Set functions like `draw` on Q5 itself.
-
-```js
-await createCanvas(200);
-noStroke();
-
-Q5.draw = function () {
-  clear();
-  rect(50, 50, 100, 100);
-};
-```
-
-`createCanvas` should be called before any loading or rendering functions are used.
-
-Loading WebGPU is async because [`GPU.requestAdapter`](https://developer.mozilla.org/en-US/docs/Web/API/GPU/requestAdapter) and `GPUAdapter.requestDevice` are async functions. A [`GPUDevice`](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice) is needed before anything can be drawn to a WebGPU canvas.
 
 ## Text Rendering
 
