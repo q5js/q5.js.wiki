@@ -6,11 +6,9 @@ In June 2025, Apple announced that Safari 26 will have default support for WebGP
 
 ## Why use q5 WebGPU?
 
-q5 WebGPU is many times faster than p5.js, in common use cases.
+q5's WebGPU renderer can perform over 32x faster than p5.js.
 
-Comprehensive test results comparing q5.js to other graphics libraries is coming soon.
-
-When you intend for a q5.js sketch to use WebGPU, but WebGPU is not supported on a viewer's browser, q5 will put a warning in the console, apply a compatibility layer, and display the sketch with the fallback Canvas2D renderer.
+When you intend for a q5 sketch to use WebGPU, but WebGPU is not supported on a viewer's browser, q5 will put a warning in the console, apply a compatibility layer, and display the sketch with the fallback Canvas2D renderer.
 
 ## Basic Usage
 
@@ -42,31 +40,27 @@ https://openprocessing.org/sketch/2534845
 
 ## Module Usage
 
-Note that `Q5.WebGPU` is an async function, so [top level global mode](https://github.com/q5js/q5.js/wiki/Top%E2%80%90Level-Global-Mode) can only be achieved inside a JS module.
-
 Set the type of your sketch to "module" in your html.
 
 ```html
 <script type="module" src="sketch.js">
 ```
 
-Await for `Q5.WebGPU()` to return a Q5 instance (`q`), which you can then use to set q5 functions such as `draw`. This is necessary because q5 can not "see" functions created in a module's scope.
+Await for `createCanvas` to load WebGPU and create a canvas. Set functions like `draw` on Q5 itself.
 
 ```js
-let q = await Q5.WebGPU();
-
-createCanvas(200, 200);
+await createCanvas(200);
 noStroke();
 
-q.draw = function () {
+Q5.draw = function () {
   clear();
   rect(50, 50, 100, 100);
 };
 ```
 
-`createCanvas` should be called before any loading or rendering functions are used. 
+`createCanvas` should be called before any loading or rendering functions are used.
 
-If you'd like to know the technical reasons why `Q5.WebGPU` had to be an async function, it's because [`GPU.requestAdapter`](https://developer.mozilla.org/en-US/docs/Web/API/GPU/requestAdapter) and `GPUAdapter.requestDevice` are async functions. A [`GPUDevice`](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice) is needed before anything can be drawn to a WebGPU canvas.
+Loading WebGPU is async because [`GPU.requestAdapter`](https://developer.mozilla.org/en-US/docs/Web/API/GPU/requestAdapter) and `GPUAdapter.requestDevice` are async functions. A [`GPUDevice`](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice) is needed before anything can be drawn to a WebGPU canvas.
 
 ## Text Rendering
 
