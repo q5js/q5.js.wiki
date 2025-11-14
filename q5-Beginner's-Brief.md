@@ -11,7 +11,7 @@ Here's a brief overview of stuff you should know about JS before you start using
 Keywords:
 
 - `let` : creates a variable that stores data
-- `function` : a code block that can be run many times
+- `function` : a code block that can be run
 
 Syntax:
 
