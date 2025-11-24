@@ -2,6 +2,62 @@ See my Substack for more recent writing on the development of q5.js.
 
 https://q5js.substack.com/
 
+
+## q5 WebGPU in a JavaScript module : November 23, 2025
+
+Ideas for how to init q5 and create a canvas in an ESM context:
+
+```js
+// separate init of q5
+await q5();
+createCanvas(400);
+background(0.8, 0.3, 0.2);
+circle(100, 100, 140);
+
+// q5 init also creates canvas
+await q5(400);
+background(0.8, 0.3, 0.2);
+circle(100, 100, 140);
+
+// init q5 WebGPU inside createCanvas (current favorite)
+await createCanvas(400);
+background(0.8, 0.3, 0.2);
+circle(100, 100, 140);
+```
+
+Ideas for how to define the draw function in an ESM context:
+
+```js
+// local function declaration
+// not visible to q5 in an ESM (sad!)
+function draw() {
+  circle(0, 0, 100);
+}
+
+// to set users functions to the q5 instance
+// they could be exported later
+export default { draw };
+
+// or in a named export
+export const sketch = { draw };
+
+// or passed via a function call
+q5.userFns(draw);
+
+// or set to q5.sketch
+q5.sketch = { draw };
+
+// single export
+export function draw() {
+  circle(0, 0, 100);
+}
+
+// q5 property setter on a single-line (current favorite)
+q5.draw = function () {
+  circle(0, 0, 100);
+};
+```
+
 ## Image Drawing Optimized : December 16, 2024
 
 So y'all know that q5.js is much faster than p5.js, but that was a low bar.
