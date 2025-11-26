@@ -12,6 +12,7 @@ Keywords:
 
 - `let` : creates a variable that stores data
 - `function` : a code block that can be run
+- `await` : typically used to wait for something to load
 
 Syntax:
 
