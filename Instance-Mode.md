@@ -1,11 +1,8 @@
 **q5** introduces a new namspaced instance mode that enables multiple sketches to run on one page. You can call the instance variable whatever you like.
 
 ```js
-let q = new Q5('instance');
-
-q.setup = () => {
-  q.createCanvas(400, 400);
-};
+let q = new Q5('namespace');
+q.createCanvas(400);
 
 q.draw = () => {
   q.background(100);
@@ -15,12 +12,10 @@ q.draw = () => {
 This example shows how you can avoid prefacing every q5 function and variable with `q.` by using a JS [with statement][].
 
 ```js
-let q = new Q5('instance');
+let q = new Q5('namespace');
 
 with (q) {
-  q.setup = () => {
-    createCanvas(400, 400);
-  };
+  createCanvas(400, 400);
 
   q.draw = () => {
     background(100);
