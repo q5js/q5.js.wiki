@@ -2,7 +2,60 @@ See my Substack for more recent writing on the development of q5.js.
 
 https://q5js.substack.com/
 
-### New ESM Sketch Format : December 3, 2025
+## Eliminating `setup` and `preload` : December 1, 2025
+
+One of my goals with q5play (p5play v4), is to help users minimize game loading time and make their own animated loading screens.
+
+To achieve this, q5.js v3.6 fully eliminates the need for `preload` and `setup` functions in a way that builds upon the beginner friendly preloading system from p5.js v1, which p5 v2 removed.
+
+### Why Do Loading Times Matter?
+
+The longer users have to wait for a website to load, the more likely they give up and navigate away. This probability is called the bounce rate.
+
+Source: ThinkWithGoogle
+
+Loading times shouldn’t be an afterthought!
+
+### Three Approaches to Loading
+
+Before we examine recent upgrades to q5, let’s review.
+
+p5.js v1 has a preload function for loading assets (images, fonts, sounds) in parallel. Behind the scenes, p5 ensures those assets are loaded before the setup and draw functions are run. But what happens if you load assets in setup? Then p5 will run draw before those assets are loaded. This is called “lazy” loading, a technique used in games to reduce initial load times. Developers can choose to lazy load assets if they won’t be immediately viewable to the player anyway or if pop-ins (assets appearing in frame when loaded) are deemed acceptable.
+
+In p5.js v2, preload functionality was removed in favor of `async setup` and making `loadX` functions return JavaScript Promises. This was a welcome modernization of the API in regards to sequential loading, which previously required callbacks. Also if only a few assets need to be loaded, it’s not a big deal for the sketch to wait for one asset to load before starting to load the next.
+
+But how about loading 30-50 assets!?
+
+That’s actually pretty common among students using p5play to make games.
+
+All three approaches to loading are valuable!
+
+- sequential loading increases load times linearly, but is sometimes needed
+- parallel preloading only takes as long as the slowest loading asset
+- parallel lazy loading can significantly decrease time to interaction, but with uncertain completion
+
+### Limits of p5.js
+
+Last year I was shocked by the removal of preload functionality from p5 v2, but it’s not like p5 v1’s loading system was perfect.
+
+p5 v1 doesn’t allow a canvas to be created while preloading. So p5play displays the “made with p5play” intro (using html and css) to help hide loading time. Yet, if it ends and assets still haven’t been loaded yet, players are still faced with a pretty empty (and boring) “loading…” screen until preloading completes.
+
+p5 v2 kind of fixes this by enabling users to create and draw to a canvas right off the bat in async setup, enabling users to make custom loading screens. But awaiting for assets to load leaves the program stuck in setup, since it won’t run draw until setup is complete. Also since `loadX` functions always return promises, they need to be resolved in order to even get a variable reference to the loaded data. This makes preloading and lazy loading unintuitive and impractical.
+
+For examples and more in-depth discussion, see this issue: https://github.com/processing/p5.js/issues/8263
+
+Top-Level Setup
+
+q5 v3.0 didn’t truly eliminate the need for a `setup` function. It was still required for lazy loading. Also what if after preloading, users want to load more stuff in parallel with certainty of completion?
+
+In q5 v3.6, two new functions tie up these loose ends.
+
+- `await loadAll()` : Wait for any assets that started loading to finish loading. By default q5 runs this before looping `draw`, but it can be used even after `draw` starts looping.
+- `disablePreload()` : Users can disable q5’s default preloading to do lazy loading or use `loadAll` when they choose.
+
+This gives users total control, while keeping things beginner friendly by default.
+
+## New ESM Sketch Format : November 30, 2025
 
 In the [previous q5play progress report](https://q5js.substack.com/p/q5play-progress-report) I didn’t fully explain: why won't q5play work with classic scripts?
 
