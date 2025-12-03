@@ -2,61 +2,106 @@ See my Substack for more recent writing on the development of q5.js.
 
 https://q5js.substack.com/
 
+### New ESM Sketch Format : December 3, 2025
 
-## q5 WebGPU in a JavaScript module : November 23, 2025
+In the [previous q5play progress report](https://q5js.substack.com/p/q5play-progress-report) I didn’t fully explain: why won't q5play work with classic scripts?
 
-Ideas for how to init q5 and create a canvas in an ESM context:
-
-```js
-// separate init of q5
-await q5();
-createCanvas(400);
-background(0.8, 0.3, 0.2);
-circle(100, 100, 140);
-
-// q5 init also creates canvas
-await q5(400);
-background(0.8, 0.3, 0.2);
-circle(100, 100, 140);
-
-// init q5 WebGPU inside createCanvas (current favorite)
-await createCanvas(400);
-background(0.8, 0.3, 0.2);
-circle(100, 100, 140);
+```html
+<script type="module" src="sketch.js"></script>
 ```
 
-Ideas for how to define the draw function in an ESM context:
+Well firstly, by embracing JavaScript modules (ESM), it future-proofs q5play as a tool for teaching modern JavaScript!
+
+But also, WebGPU and Box2D v3 WASM need to load asynchronously before q5play is ready to use. That initialization process can happen before q5 runs `preload` and `setup` but I’d like to eliminate the need for these functions, enabling users to write file-level code that loads assets, creates sprites, etc. Use of `await` on the file level, to wait a few milliseconds while q5 initializes, is not allowed in classic scripts, only JavaScript modules (ESM).
+
+But in an ESM when functions like `draw` are declared in the usual way, they don’t get added to `window` (the global scope), so q5 can’t access or use them. Uh oh!
+
+“The impediment to action advances action, what stands in the way becomes the way.”- Marcus Aurelius
+
+Originally I went about solving this in a straight forward way, users create an instance of Q5 (`q`) and assign functions to it. But this is the kind of boilerplate code I dislike.
 
 ```js
-// local function declaration
-// not visible to q5 in an ESM (sad!)
-function draw() {
-  circle(0, 0, 100);
-}
+let q = await Q5.WebGPU();createCanvas(400);
 
-// to set users functions to the q5 instance
-// they could be exported later
+q.draw = function () {
+  circle(0, 0, 100);
+};
+```
+
+Then, Dave Pragurek had the idea to set functions like `draw` on `Q5`, these setters would set the functions on the global q5 instance, eliminating the need for users to have a reference to it. Genius! In q5 v3.6, I aliased `Q5` to `q5`, since the lowercase version is a bit more friendly.
+
+```js
+await createCanvas(400);
+
+q5.draw = function () {
+  circle(0, 0, 100);
+};
+```
+
+q5play users will always need to create a canvas and it’s easy to remember “await create” cause it rhymes!
+
+But it’d certainly be nice if somehow users could still declare `draw` like a normal function, so I’ve explored other options.
+
+```js
+// declare first, set later
+Q5.draw = draw;
+
+// or export a default object
 export default { draw };
 
-// or in a named export
-export const sketch = { draw };
-
-// or passed via a function call
-q5.userFns(draw);
+// or a named export
+export const sketch = { draw }; 
 
 // or set to q5.sketch
 q5.sketch = { draw };
+```
+
+I do kinda like this idea of passing them through a function:
+
+```js
+await createCanvas(400);
+
+function draw() {
+  background(0.8);
+}
+
+sketch(draw);
+```
+
+But I’m not a big fan of making function declaration and q5 access a two-step process.
+
+Here are some one-step options.
+
+```js
+await createCanvas(400);
 
 // single export
 export function draw() {
   circle(0, 0, 100);
 }
 
-// q5 property setter on a single-line (current favorite)
+// function passed as an input
+draw(function () {
+  circle(0, 0, 100);
+});
+
+// set globalThis.draw
+draw = function () {
+  circle(0, 0, 100);
+};
+```
+
+But I’d like to be able to set draw without having the user create a canvas, which enables simple q5 examples that only have a draw, mousePressed, etc. function and the default 200x200 canvas.
+
+```js
 q5.draw = function () {
   circle(0, 0, 100);
 };
 ```
+
+One quirk about this is that unlike normal function declarations which are hoisted (created at the beginning of a script regardless of where they're defined), setters are run at that point in the script execution. This is actually good cause if a script awaits loading something before setting `q5.draw`, q5 will not be able to access or run that `draw` function until loading is complete.
+
+Also, previously `draw` couldn't be declared twice but we can define and overwrite it later. This would be a convenient way to do custom loading screens and scene management.
 
 ## Image Drawing Optimized : December 16, 2024
 
