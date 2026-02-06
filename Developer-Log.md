@@ -44,7 +44,7 @@ p5 v2 kind of fixes this by enabling users to create and draw to a canvas right 
 
 For examples and more in-depth discussion, see this issue: https://github.com/processing/p5.js/issues/8263
 
-Top-Level Setup
+### Top-Level Setup
 
 q5 v3.0 didn’t truly eliminate the need for a `setup` function. It was still required for lazy loading. Also what if after preloading, users want to load more stuff in parallel with certainty of completion?
 
@@ -74,7 +74,8 @@ But in an ESM when functions like `draw` are declared in the usual way, they don
 Originally I went about solving this in a straight forward way, users create an instance of Q5 (`q`) and assign functions to it. But this is the kind of boilerplate code I dislike.
 
 ```js
-let q = await Q5.WebGPU();createCanvas(400);
+let q = await Q5.WebGPU();
+createCanvas(400);
 
 q.draw = function () {
   circle(0, 0, 100);
