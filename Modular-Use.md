@@ -17,27 +17,25 @@ These files are included in the default "q5.js" bundle:
 ```js
 import 'https://q5js.org/src/q5-core.js';
 import 'https://q5js.org/src/q5-canvas.js';
-import 'https://q5js.org/src/q5-2d-canvas.js';
-import 'https://q5js.org/src/q5-2d-shapes.js';
-import 'https://q5js.org/src/q5-2d-image.js';
-import 'https://q5js.org/src/q5-2d-soft-filters.js';
-import 'https://q5js.org/src/q5-2d-text.js';
+import 'https://q5js.org/src/q5-c2d-canvas.js';
+import 'https://q5js.org/src/q5-c2d-shapes.js';
+import 'https://q5js.org/src/q5-c2d-image.js';
+import 'https://q5js.org/src/q5-c2d-soft-filters.js';
+import 'https://q5js.org/src/q5-c2d-text.js';
 
 import 'https://q5js.org/src/q5-color.js';
 import 'https://q5js.org/src/q5-display.js';
 import 'https://q5js.org/src/q5-dom.js';
 import 'https://q5js.org/src/q5-fes.js';
 import 'https://q5js.org/src/q5-input.js';
+import 'https://q5js.org/src/q5-lang.js';
 import 'https://q5js.org/src/q5-math.js';
 import 'https://q5js.org/src/q5-record.js';
 import 'https://q5js.org/src/q5-sound.js';
 import 'https://q5js.org/src/q5-util.js';
 import 'https://q5js.org/src/q5-vector.js';
 
-import 'https://q5js.org/src/q5-webgpu-canvas.js';
-import 'https://q5js.org/src/q5-webgpu-shapes.js';
-import 'https://q5js.org/src/q5-webgpu-image.js';
-import 'https://q5js.org/src/q5-webgpu-text.js';
+import 'https://q5js.org/src/q5-webgpu.js';
 ```
 
 Additional addons:
