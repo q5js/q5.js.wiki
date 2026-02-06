@@ -2,11 +2,11 @@ The [WebGPU](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API) graphi
 
 As of February 2025, WebGPU is fully supported in Google Chrome and Edge. 🎉
 
-In June 2025, Apple announced that Safari 26 will have default support for WebGPU.
+In September 2025, Apple enabled support for WebGPU by default in Safari 26.
 
 ## Why use q5 WebGPU?
 
-q5's WebGPU renderer can perform over 32x faster than p5.js.
+q5's WebGPU renderer can perform 100x faster than p5.js.
 
 When you intend for a q5 sketch to use WebGPU, but WebGPU is not supported on a viewer's browser, q5 will put a warning in the console, apply a compatibility layer, and display the sketch with the fallback Canvas2D renderer.
 
@@ -30,22 +30,20 @@ Set the type of your sketch script to "module" in your html.
 In your sketch, await for `createCanvas` to load WebGPU and create a canvas. Set functions like `draw` on `Q5` itself.
 
 ```js
-await createCanvas(200);
-noStroke();
+await Canvas(200);
 
-Q5.draw = function () {
-  clear();
-  rect(50, 50, 100, 100);
-};
+q5.draw = function () {
+  circle(mouseX, mouseY, 55);
+}
 ```
 
-`createCanvas` should be called before any loading or rendering functions are used.
+`await Canvas()` should be called before any loading or rendering functions are used.
 
 Loading WebGPU is async because [`GPU.requestAdapter`](https://developer.mozilla.org/en-US/docs/Web/API/GPU/requestAdapter) and `GPUAdapter.requestDevice` are async functions. A [`GPUDevice`](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice) is needed before anything can be drawn to a WebGPU canvas.
 
 ## Classic Script Usage
 
-To use q5's WebGPU renderer, run `Q5.webgpu()` after the creation of any file level variables.
+To use q5's WebGPU renderer, run `Q5.WebGPU()` after the creation of any file level variables.
 
 ```js
 let message = "Hello world!";
@@ -97,17 +95,11 @@ Optionally, you can use q5's [msdf-minifier](https://github.com/q5js/q5.js/blob/
 Fonts must be in MSDF format with the file ending "-msdf.json".
 
 ```js
-Q5.WebGPU();
+await Canvas(200);
 
-function preload() {
-  loadFont('arial-msdf.json');
-}
+loadFont('arial-msdf.json');
 
-function setup() {
-  createCanvas(200, 200);
-}
-
-function draw() {
+q5.draw = function() {
   fill(0.71, 0.92, 1);
   text('Hello, World!', mouseX, mouseY);
 }
