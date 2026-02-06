@@ -27,7 +27,7 @@ Set the type of your sketch script to "module" in your html.
 <script type="module" src="sketch.js">
 ```
 
-In your sketch, await for `createCanvas` to load WebGPU and create a canvas. Set functions like `draw` on `Q5` itself.
+In your sketch, await for `createCanvas` to load WebGPU and create a canvas. Set functions like `draw` on `q5`.
 
 ```js
 await Canvas(200);
