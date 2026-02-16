@@ -123,3 +123,21 @@ Functions:
 
 Check out some examples!
 https://q5js.org/learn/#shadersSection
+
+## Fully Custom Shader
+
+This feature is for q5 experts only!
+
+Use `createShader` to create totally custom shaders, that can access q5's uniforms, transforms, and colors.
+
+Include this in your shader code:
+
+```wgsl
+@group(0) @binding(0) var<uniform> q: Q5;
+@group(0) @binding(1) var<storage> transforms: array<mat4x4<f32>>;
+@group(0) @binding(2) var<storage> colors: array<vec4f>;
+```
+
+Pass a `Float32Array` as the last param to `createShader`, which will be made available at group 1 binding 0.
+
+See my ["Custom WebGPU Shader Addon Demo"](https://codevre.com/q5-editor?project=bTC7gjpSpkTgfyD7VRiZdh3iJFw2_20260216142304011_6hgw), which shows how a highly efficient function for drawing stars could be added to q5 WebGPU using a totally custom shader.
