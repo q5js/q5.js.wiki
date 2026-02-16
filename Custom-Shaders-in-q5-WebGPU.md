@@ -124,7 +124,7 @@ Functions:
 Check out some examples!
 https://q5js.org/learn/#shadersSection
 
-## Fully Custom Shader
+## Fully Custom Shaders
 
 Use `createShader` to create totally custom shaders, that can still access q5's uniforms, transforms, and colors.
 
