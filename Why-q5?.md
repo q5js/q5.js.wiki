@@ -86,6 +86,8 @@ The initial release of q5 WebGPU was a bit rough around the edges, and it took 8
 
 ## q5.js v4 : Feb 2026 - Present
 
+After 2 years, my work on q5 seems complete.
+
 Now in v4.0, q5’s WebGPU renderer is the star of the show!
 
 - v4.1: expert users and addon developers can now make [fully custom shaders](https://github.com/q5js/q5.js/wiki/Custom-Shaders-in-q5-WebGPU#fully-custom-shaders)
