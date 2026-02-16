@@ -1,4 +1,17 @@
-I highly recommend using the [q5 Web Editor](https://codevre.com/q5-editor), which let's you create and share your q5 projects online! It also has advanced autocomplete and inline documentation.
+## q5 Web Editor
+
+I highly recommend using the [q5 Web Editor](https://codevre.com/q5-editor), which let's you create and share your q5 projects online!
+
+- easy to use minimalist interface
+- inline documentation for q5 WebGPU
+- advanced auto-complete
+- virtual file system with folders
+- top-notch JavaScript module support
+- no installation required
+
+Launch the q5 Web Editor:
+
+👉 <https://codevre.com/q5-editor> 🚀
 
 ## HTML
 
