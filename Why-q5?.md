@@ -64,10 +64,28 @@ My most intensive work on q5 occurred during the beta phase of v3's development.
 
 After p5 v2 was released in April 2025, nearly all its non-WebGL related new features were added to q5.
 
-## q5.js v3 : May 2025 - Present
+## q5.js v3 : May 2025 - Feb 2026
 
 Two years prior in Chrome 113, a new HTML5 canvas backend, WebGPU, was released. This presented me with an exciting opportunity to create an entirely new renderer that could set q5 apart in a more significant way.
 
-My work on q5 WebGPU began in May 2024. I knew nothing about low-level graphics programming when I started, so my initial goal for it to be a "summer project" was a bit overly optimistic! It ended up taking a whole year full of experimentation and refactors in pursuit of highly optimized performance.
+My work on q5 WebGPU began in May 2024. I knew nothing about low-level graphics programming when I started, so my initial goal for it to be a "summer project" was a bit overly optimistic!
 
-q5 v3 is the fastest graphics library for creative coding on the web.
+The initial release of q5 WebGPU was a bit rough around the edges, and it took 8 months to refine.
+
+- v3.1: added new shaders for highly efficient drawing of circles, ellipses, arcs, rects, rounded rects, lines, and capsules
+
+- v3.2: fixed performance issues and crashes by recycling memory, instead of creating and discarding buffers every frame
+
+- v3.3: added the ability to render to the canvas during preloading
+
+- [v3.5](https://q5js.substack.com/p/q5play-progress-report): introduced a better way to start WebGPU sketches in JavaScript modules
+
+- v3.6: added separate documentation for the WebGPU renderer and fully eliminated the need for setup and preload functions
+
+- v3.8: added Spanish translations of all descriptions and code examples in the docs
+
+## q5.js v4 : Feb 2026 - Present
+
+Now in v4.0, q5’s WebGPU renderer is the star of the show!
+
+- v4.1: expert users and addon developers can now make [fully custom shaders](https://github.com/q5js/q5.js/wiki/Custom-Shaders-in-q5-WebGPU#fully-custom-shaders)
