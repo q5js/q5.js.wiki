@@ -15,10 +15,12 @@ Launch the q5 Web Editor:
 
 ## HTML
 
-To use q5 in your own HTML, add this script tag:
+To use q5 WebGPU in your own HTML, be sure to set the script type to "module".
 
 ```html
 <script type="module" src="https://q5js.org/q5.js"></script>
+
+<script type="module" src="sketch.js"></script>
 ```
 
 ## Package Managers
