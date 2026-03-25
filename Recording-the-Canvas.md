@@ -4,20 +4,13 @@ q5's built-in canvas recorder provides a simple way to record videos of your can
 
 It's powered by [MediaRecorder](https://developer.mozilla.org/docs/Web/API/MediaRecorder/MediaRecorder), which prioritizes low-latency super fast recording.
 
-Yet, recording large canvases is an intensive process, so your
-computer still may not be able to do it in real time. If real-time
-interaction while recording is a priority, consider reducing
-the canvas' size, frame rate, and/or recording bitrate.
+Yet, recording large canvases is an intensive process, so your computer may not be able to do it in real time. If real-time interaction while recording is a priority, consider reducing the canvas' size, frame rate, and/or recording bitrate.
 
-### MediaRecorder Limitations
-
-You may want to consider using a screen capture tool like [OBS Studio](https://obsproject.com) instead, due to MediaRecorder's limitations.
-
-HDR video encoding is not yet supported by any web browser
-
-Recordings are made at a variable frame rate (VFR), which means output videos need to be re-encoded before they can be used in popular video editing software like QuickTime and Da Vinci Resolve.
+HDR video encoding is not yet supported by any web browser.
 
 ### Re-Encoding
+
+Recordings are made at a variable frame rate (VFR), which means output videos need to be re-encoded before they can be used in popular video editing software like QuickTime and Da Vinci Resolve.
 
 To re-encode videos at a consistent frame rate and higher compression level (for a smaller file size), use a tool like HandBrake or ffmpeg.
 
@@ -42,3 +35,7 @@ You can use the [`save`](https://q5js.org/learn/#save) function to save an image
 Then use a tool like ffmpeg to create a video from the saved frames. For reference this is the same technique stop motion filmmakers use.
 
 Note that this method requires more memory than screen recording.
+
+## Alternatives
+
+Consider using a screen capture tool like [OBS Studio](https://obsproject.com) instead.
