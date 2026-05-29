@@ -10,7 +10,7 @@ HDR video encoding is not yet supported by any web browser.
 
 ### Re-Encoding
 
-Recordings are made at a variable frame rate (VFR), which means output videos need to be re-encoded before they can be used in popular video editing software like QuickTime and Da Vinci Resolve.
+Recordings are made at a variable frame rate (VFR), which means output videos need to be re-encoded before they can be used in popular video editing software like Da Vinci Resolve (or even just trimming in QuickTime).
 
 To re-encode videos at a consistent frame rate and higher compression level (for a smaller file size), use a tool like HandBrake or ffmpeg.
 
