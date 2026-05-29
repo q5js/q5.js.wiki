@@ -1,24 +1,23 @@
 If you're already familiar with p5.js, you'll find yourself right at home with q5.js!
 
-Though q5 is largely backwards compatible with p5.js v1.11, we don't aim to fully replicate the p5 or Java Processing APIs. The creation of q5 was an opportunity to add new features, cut outdated cruft, fix misnaming, and modernize aspects of the API.
+Though q5 is largely backwards compatible with p5 v1, we don't aim to fully replicate the p5 or Processing APIs. The creation of q5 was an opportunity to add new features, cut outdated cruft, and modernize aspects of the API.
 
-## Exclusive Features
+## Differences between q5 WebGPU and p5 v2 P2D
 
-- [Top-level Global Mode](https://github.com/q5js/q5.js/wiki/Top%E2%80%90Level-Global-Mode)
-- [Instance Mode](https://github.com/q5js/q5.js/wiki/Instance-Mode)
-- [Modular Use](https://github.com/q5js/q5.js/wiki/Modular-Use)
-- [WebGPU Renderer](https://github.com/q5js/q5.js/wiki/q5-WebGPU-renderer)
+When q5 is loaded as a JavaScript Module, q5 WebGPU is the default renderer. It is also the default in q5's documentation.
 
-## Differences between q5 and p5 v2
-
-- q5 supports both p5 v1's `preload` system and p5 v2's `async setup` loading with promises. p5 v2 doesn't support `preload`.
-- In p5 v2 `P2D_HDR` must be passed as the renderer param to `createCanvas`, but in q5 this is unnecessary since q5's default color space is display-p3 on devices that support HDR. This can be changed via [`createCanvas`][createCanvas] options.
+- origin is in the center (not top-left)
+- mouse position correspond to canvas pixel coordinates
+- default color mode is RGB float 0-1 (not 0-255)
+- q5 supports both p5 v1's `preload` system and p5 v2's `async setup` loading with promises. p5 v2 doesn't support preloading.
+- In p5 v2 `P2D_HDR` must be passed as the renderer param to `createCanvas`, but in q5 this is unnecessary since q5's default color space is display-p3 on devices that support HDR. This can be changed via [`Canvas`][Canvas] options.
 - q5 automatically maps RGB, HSL, and HSB colors to the display-p3 gamut on devices that support HDR, p5 v2 lacks this capability.
 - In q5, gamut can be specified in the [`colorMode`][colorMode] function. In p5 v2, gamut can only specified for RGB formatted colors using the constant `RGB_HDR`.
 
-## Differences between q5 and p5 v1.11
+## Differences between q5 C2D and p5 v1 P2D
 
-- q5's default renderer is called "c2d", it uses [CanvasRenderingContext2D](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D) (aka Canvas2D), just like P2D mode in p5.
+q5's default renderer in classic scripts is called "c2d", it uses [CanvasRenderingContext2D](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D) (aka Canvas2D), just like P2D mode in p5.
+
 - If a canvas is not created by the user and [`noCanvas`][noCanvas] isn't run before the draw loop starts, then q5 will create a 200x200 canvas automatically. In p5 the default canvas size is 100x100.
 - [`fill`][fill], [`stroke`][stroke], and [`background`][background] can accept any CSS color string in c2d mode.
 - [`color`][color] function only parses numeric input, hex, and common named colors. In c2d mode, it will accept, but doesn't parse strings like `color('hsl(160, 100%, 50%)')` into Color objects with color components.
@@ -42,8 +41,8 @@ Though q5 is largely backwards compatible with p5.js v1.11, we don't aim to full
 - `saveFrames` function in p5 is terribly slow, by their own admission it can crash browsers if not severely limited. In q5, use [`saveCanvas`][saveCanvas] each draw call to save frames as image files instead.
 - `saveGif` function see [issue 84](https://github.com/q5js/q5.js/issues/84)
 
-[usePromiseLoading]: https://q5js.org/learn/#usePromiseLoading
-[createCanvas]: https://q5js.org/learn/#createCanvas
+
+[Canvas]: https://q5js.org/learn/#Canvas
 [colorMode]: https://q5js.org/learn/#colorMode
 [noCanvas]: https://q5js.org/learn/#noCanvas
 [fill]: https://q5js.org/learn/#fill
