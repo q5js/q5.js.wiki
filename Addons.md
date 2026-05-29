@@ -55,7 +55,7 @@ There are 6 lifecycle hooks:
 
 q5 can load addons made for p5 because it supports `p5.registerAddon` from v2 and `p5.prototype.registerMethod` from v1. q5 also adds `p5` to the global scope as an alias for `Q5`.
 
-For more info read: https://dev.to/limzykenneth/designing-an-addon-library-system-for-p5js-20-3d4p
+More info: https://dev.to/limzykenneth/designing-an-addon-library-system-for-p5js-20-3d4p
 
 ### Proxy
 
