@@ -18,7 +18,7 @@ Syntax:
 
 - `*` : multiplication operator
 - `%` : modulo operator, gets the remainder of a division
-- `"`/`'` : quotes or single quotes, contain text data (called a string)
+- `' '` : single quotes are placed around text data (called a string)
 - `( )` : function inputs go inside parentheses
 - `{ }` : code block, can contain multiple lines of code
 - `;` : used to end a line of code
