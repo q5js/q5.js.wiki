@@ -44,22 +44,18 @@ function draw() {
 
 There are 6 lifecycle hooks:
 
-- "init"
+- "init" (legacy hook, runs before preload)
 - "presetup"
 - "postsetup"
 - "predraw"
 - "postdraw"
 - "remove"
 
-"init" hooks run when a new instance of q5 is created.
-
-Note that inside a hook function `this`  is the instance of q5 and `$` is a shortcut for it. You can attach your module's user facing functions, Objects, and classes to it in an "init" hook.
-
-When global mode is enabled, all q5 instance variables are made available in the global scope (`window`). If you'd like to keep a q5 instance property private, not accessible in the global scope, prefix its name with an underscore.
-
 ### Supporting both q5 and p5
 
 q5 can load addons made for p5 because it supports `p5.registerAddon` from v2 and `p5.prototype.registerMethod` from v1. q5 also adds `p5` to the global scope as an alias for `Q5`.
+
+For more info read: https://dev.to/limzykenneth/designing-an-addon-library-system-for-p5js-20-3d4p
 
 ### Proxy
 
