@@ -27,6 +27,6 @@ You probably can't memorize all this info in one read, so keep this tab open for
 
 If you come across something you'd like a detailed explanation of, ask your teacher or chat AI. Note that although AI may know a lot about coding, only you have the ability to create your very own, genuinely new art that no one's ever imagined before. 🧠
 
-Many thousands of people started learned about programming using Processing, which q5 is based on. You can program too! 🤝
+Many thousands of people learned how to code using Processing, which q5 is based on. You can code too! 🤝
 
 Head back to [q5's Learn pages](https://q5js.org/learn). ⭐️
