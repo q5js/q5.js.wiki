@@ -1,6 +1,6 @@
 ## q5 Web Editor
 
-I highly recommend using the [q5 Web Editor](https://codevre.com/q5-editor), which lets you create and share your q5 projects online!
+With the [q5 Web Editor](https://codevre.com/q5-editor) you can create and share your q5 projects online!
 
 - easy to use minimalist interface
 - inline documentation for q5 WebGPU
