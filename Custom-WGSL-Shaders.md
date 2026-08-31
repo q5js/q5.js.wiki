@@ -19,7 +19,7 @@ Your custom shader code has access to the following data and helper function as 
 
 Data (updated every frame):
 
-- `q`: struct variable with q5 instance data members
+- `q`: struct with the following q5 instance data
 	- `width`, `height`, `halfWidth`, `halfHeight`, `pixelDensity`, `frameCount`, `time`, `deltaTime`, `mouseX`, `mouseY`, `mouseIsPressed`, `keyCode`, `keyIsPressed`
 - `transforms`: array of 4x4 transformation matrices
 - `colors`: array of colors in [r, g, b, a] float format
