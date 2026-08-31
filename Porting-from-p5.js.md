@@ -1,8 +1,6 @@
-If you're already familiar with p5.js, you'll find yourself right at home with q5.js!
+If you're already familiar with p5.js, you'll find yourself right at home with q5.js! 🏠
 
-q5 is largely backwards compatible with p5 v1, although we don't aim to offer full compatibility.
-
-The creation of q5 was an opportunity to add new features, cut outdated cruft, and modernize aspects of the API.
+q5 is largely backwards compatible with p5 v1, but we also took opportunities to add new features, cut outdated cruft, and modernize aspects of the API. 🤝
 
 ## Differences between q5 and p5 v2
 
@@ -10,8 +8,8 @@ When q5 is loaded as a JavaScript Module, q5 WebGPU is the default renderer. It 
 
 - In q5 WebGPU, the origin is in the center, not the top-left like in p5's default P2D renderer.
 - In q5 WebGPU, mouse position corresponds to canvas pixel coordinates. In p5's WebGPU mode the mouse origin is still top-left even though the canvas origin is in the center.
-- In q5 WebGPU, the default color mode is RGB float 0-1. In p5 it is RGB integer 0-255.
-- q5 supports both p5 v1's `preload` system and p5 v2's `async setup` loading with promises. p5 v2 doesn't support preloading.
+- In q5 WebGPU, the default color mode is HDR RGB float 0-1. In p5 it is RGB integer 0-255.
+- q5 supports both p5 v1's `preload` system and p5 v2's `async setup` loading with promises. p5 v2 doesn't support preloading without the preload compatibility addon.
 - In p5 v2 `P2D_HDR` must be passed as the renderer param to `createCanvas`, but in q5 this is unnecessary since q5's default color space is display-p3 on devices that support HDR. This can be changed via [`Canvas`][Canvas] options.
 - q5 automatically maps RGB, HSL, and HSB colors to the display-p3 gamut on devices that support HDR, p5 v2 lacks this capability.
 - In q5, gamut can be specified in the [`colorMode`][colorMode] function. In p5 v2, gamut can only specified for RGB formatted colors using the constant `RGB_HDR`.
