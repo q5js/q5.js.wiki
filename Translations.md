@@ -1,6 +1,15 @@
-¡Hola! Did you know that you can use q5 in Spanish?
+Run `Lienzo` to start using q5 in Spanish!
 
-Simply start your sketch with `await Lienzo()` and q5 will import the language support file for Spanish automatically.
+```js
+await Lienzo();
+fondo('silver');
+
+q5.dibujar = function () {
+	circulo(ratonX, ratonY, aleatorio(55));
+};
+```
+
+Inside `Lienzo`, q5 will automatically import the API translation file for Spanish.
 
 ## Contribute Translations
 
