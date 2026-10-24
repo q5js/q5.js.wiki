@@ -8,20 +8,20 @@ In programming languages, some words and symbols have special meanings. This all
 
 Here's a brief overview of stuff you should know before you start learning about q5.
 
-JavaScript:
+### JavaScript:
 
 - `let` : creates a variable that stores data
 - `function` : defines a function, a code block that can be run elsewhere
 - `{ }` : JS code block, can contain multiple lines of code
 - `;` : used to end a line of code in JS
 
-Python:
+### Python:
 
 - `def` : defines a function, a code block that can be run elsewhere
 - `int` : integer
 - `float` : decimal point
 
-General:
+### General:
 
 - `await` : often used to wait for something to load
 - `*` : multiplication operator
