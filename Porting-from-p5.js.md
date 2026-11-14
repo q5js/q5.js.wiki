@@ -59,7 +59,7 @@ q5's default renderer in classic scripts is called "c2d", it uses [CanvasRenderi
 [image]: https://q5js.org/learn/#image
 [defaultImageScale]: https://q5js.org/learn/#defaultImageScale
 [trim]: https://q5js.org/learn/#trim
-[copy]: https://q5js.org/learn/#clone
+[clone]: https://q5js.org/learn/#clone
 [inset]: https://q5js.org/learn/#inset
 [createImage]: https://q5js.org/learn/#createImage
 [loadImage]: https://q5js.org/learn/#loadImage
