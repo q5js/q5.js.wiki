@@ -28,8 +28,8 @@ q5's default renderer in classic scripts is called "c2d", it uses [CanvasRenderi
 - [`element.style`](https://q5js.org/learn/?webgpu#createEl) is not a function, it provides direct access to the [element's style property](https://developer.mozilla.org/docs/Web/API/HTMLElement/style).
 - [`image`][image] function displays images at their actual size when pixel density is 2 and dimensions are not specified as input parameters. This ensures that images look crisp on modern displays. Run [`defaultImageScale(1)`][defaultImageScale] to match the behavior of p5. See the ["Default Sizing of Images"](https://github.com/q5js/q5.js/wiki/Developer-Log#changing-the-default-display-size-for-images--october-23-2024) dev log for more info.
 - [`image.trim`][trim] is a new q5 function that removes transparent pixels from the edges of an image. In p5 `trim(str)` removes whitespace from strings, use JavaScript's `string.trim` for that in q5.
-- [`image.copy`][copy] creates a copy of an image, same as calling `image.get` with no parameters.
-- [`inset`][inset]/[`image.inset`][inset] is equivalent to the misnamed `copy`/`image.copy` in p5. It can be used to create detail insets, displaying a subsection of an image at a larger scale.
+- [`image.clone`][clone] creates a copy of an image, same as calling `image.get` with no parameters.
+- `copy`/`image.copy` is a deprecated alias for [`inset`][inset]/[`image.inset`][inset], which can be used to create detail insets, displaying a subsection of an image at a larger scale.
 - [`createImage`][createImage], [`loadImage`][loadImage], and [`createGraphics`][createGraphics]: as a last parameter to these functions, `opt` (options) object, users can specify canvas context attributes for an image or graphic. `opt.alpha` is set to true by default.
 - [`loadImage`][loadImage] and other load* loading functions do support success callbacks, but their use is deprecated and undocumented, and they don't support a failure callbacks. Use `then` and `catch` with promise based loading instead.
 - `image.pixelDensity` is not a function. q5 images can have a pixelDensity but it must be set in the options object when the image is created or loaded.
@@ -59,7 +59,7 @@ q5's default renderer in classic scripts is called "c2d", it uses [CanvasRenderi
 [image]: https://q5js.org/learn/#image
 [defaultImageScale]: https://q5js.org/learn/#defaultImageScale
 [trim]: https://q5js.org/learn/#trim
-[copy]: https://q5js.org/learn/#copy
+[copy]: https://q5js.org/learn/#clone
 [inset]: https://q5js.org/learn/#inset
 [createImage]: https://q5js.org/learn/#createImage
 [loadImage]: https://q5js.org/learn/#loadImage
